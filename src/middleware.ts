@@ -48,7 +48,7 @@ async function teamMemberAccess(id: string): Promise<string[] | null> {
 // Everything the dialer then calls (api/team/dialer/*) still needs the session.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|login|api/login|dialer|api/dialer|api/arc/sync|api/agent|api/proxe/briefs|investor|api/investor|api/public|studio/|reports/|manifest\\.webmanifest|sw\\.js|offline\\.html|.*\\.(?:png|jpg|jpeg|svg|ico|webp|woff2?)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|login|api/login|dialer|api/dialer|api/arc/sync|api/agent|api/proxe/briefs|investor|api/investor|api/public|vendor/|studio/|reports/|manifest\\.webmanifest|sw\\.js|offline\\.html|.*\\.(?:png|jpg|jpeg|svg|ico|webp|woff2?)$).*)",
   ],
 };
 
