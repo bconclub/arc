@@ -55,6 +55,9 @@ buy or upgrade.
   File) on `document.elementFromPoint` in the file list. Confirm with a connector search: `fileSize` must match.
 - 2026-11-25: there is no Google Sheets connector in this setup, so the BCON Video Library sheet row can't be written
   from here. Add the row to EDITR VIDEO-LIBRARY.md and tell the founder the sheet row is still pending.
+- 2026-11-29: `create_file` really tops out near 7 MB of file (10 MB payload after base64). When Chrome is not connected,
+  a two-pass 1080p copy at ~1.6 Mbps video + 112k audio fits a 30 s reel in 6.5 MB; upload that, say it is a reduced copy
+  in the Drive description, and put the master up through Chrome later.
 
 ## ARC Studio (sharing understanding with every agent)
 - No ingest secret on the Windows PC, so use the ops API from the logged-in arc.bconclub.com tab:
