@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ClipboardPaste, Delete, History as HistoryIcon, Loader2, LogOut, Phone, PhoneOff, X } from "lucide-react";
+import { ClipboardPaste, Delete, History as HistoryIcon, Laptop, Loader2, LogOut, Mic, MicOff, Phone, PhoneOff, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { clock, Guide, useDialer, useLive, useTick, type DialerCallRow, type LiveLine, type LiveScore } from "@/components/team/Dialer";
 
@@ -188,6 +188,31 @@ function History({ calls, onCall, canCall }: { calls: DialerCallRow[]; onCall: (
   );
 }
 
+/** Call from this browser: headset or laptop mic, no phone rings first. */
+function BrowserSwitch() {
+  const d = useDialer();
+  if (!d) return null;
+  const p = d.phone;
+  const on = p.status === "ready" || p.status === "starting";
+  const note = p.status === "starting" ? "Signing in…"
+    : p.status === "ready" ? "On. Calls use this browser's mic and speaker."
+    : p.error || "Off. Calls ring your phone first.";
+  return (
+    <div className="flex items-center gap-3 rounded-soft border border-[var(--border)] px-3 py-2.5">
+      <Laptop size={17} className="shrink-0 text-text-muted" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[13.5px] font-semibold text-text">Call from this browser</p>
+        <p className={`text-[12px] ${p.status === "error" ? "text-accent-red" : "text-text-muted"}`}>{note}</p>
+      </div>
+      <button type="button" role="switch" aria-checked={on} aria-label="Call from this browser" disabled={p.status === "starting"}
+        onClick={() => (on ? p.turnOff() : p.turnOn())}
+        className={`relative h-7 w-12 shrink-0 rounded-pill transition-colors disabled:opacity-60 ${on ? "bg-accent-green" : "bg-[var(--border)]"}`}>
+        <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-[left] ${on ? "left-6" : "left-1"}`} />
+      </button>
+    </div>
+  );
+}
+
 export default function Dialer() {
   const d = useDialer();
   const [phone, setPhone] = useState("");
@@ -223,7 +248,7 @@ export default function Dialer() {
   const connected = c?.status === "connected";
   const saving = Boolean(c && !active && !c.processed_at);
   const status = connected ? clock(c!.answered_at || c!.started_at)
-    : busy ? (d.starting || !s.live ? "Your phone is ringing. Pick up." : "PROXe dialing now…")
+    : busy ? (d.starting || !s.live ? (d.phone.status === "ready" ? "Connecting from this browser…" : "Your phone is ringing. Pick up.") : "PROXe dialing now…")
     : saving ? "Saving the recording…"
     : c && c.status === "no_answer" ? "No answer"
     : c && c.status === "failed" ? (c.error || "Did not go through")
@@ -264,9 +289,17 @@ export default function Dialer() {
                   ? <p className="flex items-center gap-1.5 text-[12.5px] text-accent-red"><span className="h-2 w-2 animate-pulse rounded-full bg-accent-red" /> Recording</p>
                   : <p className="text-[12.5px] text-text-muted">Stay on the call.</p>}
               </div>
-              <button onClick={d.end} disabled={!c} className="flex h-16 items-center justify-center gap-2 rounded-pill bg-accent-red text-[17px] font-semibold text-white disabled:opacity-50">
-                <PhoneOff size={20} /> End call
-              </button>
+              <div className="flex gap-2">
+                {d.phone.inCall && (
+                  <button onClick={d.phone.toggleMute} aria-pressed={d.phone.muted} aria-label={d.phone.muted ? "Unmute" : "Mute"}
+                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-pill border border-[var(--border)] ${d.phone.muted ? "bg-text text-[var(--bg)]" : "text-text hover:bg-[var(--surface-hover)]"}`}>
+                    {d.phone.muted ? <MicOff size={20} /> : <Mic size={20} />}
+                  </button>
+                )}
+                <button onClick={d.end} disabled={!c} className="flex h-16 flex-1 items-center justify-center gap-2 rounded-pill bg-accent-red text-[17px] font-semibold text-white disabled:opacity-50">
+                  <PhoneOff size={20} /> End call
+                </button>
+              </div>
             </>
           ) : (
             <>
@@ -289,9 +322,10 @@ export default function Dialer() {
               <p aria-live="polite" className={`min-h-[20px] text-center text-[13px] ${d.message || c?.status === "failed" ? "text-accent-red" : "text-text-muted"}`}>
                 {d.message
                   || (!me?.number ? "No company number is set for you yet."
-                    : !me.mobile ? "Your mobile is not set yet. Ask the owner to add it."
+                    : !me.mobile && d.phone.status !== "ready" ? "Turn on browser calling below, or ask the owner to add your mobile."
                     : status)}
               </p>
+              <BrowserSwitch />
             </>
           )}
         </div>

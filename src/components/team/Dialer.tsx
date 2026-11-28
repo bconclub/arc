@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ListChecks, Loader2, PhoneCall, PhoneOff, Radio } from "lucide-react";
+import { useBrowserPhone, type BrowserPhone } from "@/components/team/browserPhone";
 
 /**
  * The team dialer, client side. One provider in the team shell: it knows if the
@@ -38,6 +39,7 @@ type Ctx = {
   dial: (t: { id?: string; phone?: string; name: string }) => Promise<void>
   end: () => Promise<void>
   closeLine: () => Promise<void>
+  phone: BrowserPhone                     // call from this browser (WebRTC) instead of ringing the person's phone
   message: string
   reload: () => void
 };
@@ -55,6 +57,8 @@ export function DialerProvider({ children }: { children: React.ReactNode }) {
   const [watch, setWatch] = useState<string | null>(null); // the call this tab started
   const [starting, setStarting] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const phone = useBrowserPhone();
+  const pendingBrowser = useRef<string | null>(null); // the call waiting for this browser's line to open
 
   const load = useCallback(async () => {
     try {
@@ -83,14 +87,24 @@ export function DialerProvider({ children }: { children: React.ReactNode }) {
   const dial = useCallback(async (t: { id?: string; phone?: string; name: string }) => {
     setMessage("");
     setStarting(t.name); // the call screen opens on the tap, not when the server answers
-    const r = await post("/api/team/dialer/connect", t.id ? { target_id: t.id } : { phone: t.phone }).catch(() => null);
+    // No line open and this browser can call: the browser opens the line, nobody's phone rings.
+    const viaBrowser = phone.status === "ready" && !state?.live;
+    const r = await post("/api/team/dialer/connect", { ...(t.id ? { target_id: t.id } : { phone: t.phone }), ...(viaBrowser ? { via: "browser" } : {}) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (!r || !r.ok) { setStarting(null); setMessage(j.error || "Could not start the call."); return; }
+    if (j.browser) {
+      pendingBrowser.current = j.id;
+      if (!phone.openLine()) {
+        pendingBrowser.current = null;
+        await post("/api/team/dialer/end", { id: j.id }).catch(() => null);
+        setStarting(null); setMessage("This browser could not open the line. Turn browser calling off and on again."); load(); return;
+      }
+    }
     setNames((n) => ({ ...n, [j.id]: t.name }));
     setWatch(j.id);
     await load();
     setStarting(null);
-  }, [load]);
+  }, [load, phone, state?.live]);
 
   const end = useCallback(async () => {
     if (!current) return;
@@ -103,10 +117,22 @@ export function DialerProvider({ children }: { children: React.ReactNode }) {
     load();
   }, [load]);
 
-  const ready = Boolean(state?.configured && state.me?.number && (state.me?.mobile || state.live));
+  // The browser's line dropped (hung up, network, or it never opened): drop the call waiting on it.
+  useEffect(() => {
+    phone.onLineEnded(() => {
+      const id = pendingBrowser.current;
+      pendingBrowser.current = null;
+      if (id) post("/api/team/dialer/end", { id }).catch(() => null).finally(() => load());
+      else load();
+    });
+    return () => phone.onLineEnded(null);
+  }, [phone, load]);
+  useEffect(() => { if (state?.live) pendingBrowser.current = null; }, [state?.live]);
+
+  const ready = Boolean(state?.configured && state.me?.number && (state.me?.mobile || state.live || phone.status === "ready"));
   const withName = current && !current.target_name && names[current.id] ? { ...current, target_name: names[current.id] } : current;
-  const value: Ctx = { state, ready, current: withName, starting, dial, end, closeLine, message, reload: load };
-  return <DialerContext.Provider value={value}>{children}</DialerContext.Provider>;
+  const value: Ctx = { state, ready, current: withName, starting, dial, end, closeLine, phone, message, reload: load };
+  return <DialerContext.Provider value={value}>{children}<audio id="remoteAudio" autoPlay hidden /></DialerContext.Provider>;
 }
 
 export const clock = (from: string) => {

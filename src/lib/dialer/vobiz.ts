@@ -75,11 +75,11 @@ export const APP_NAME = "ARC-team-dialer"
 
 type App = { app_id: string; app_name: string; answer_url?: string; hangup_url?: string }
 
-export async function ensureApplication(answerUrl: string, hangupUrl: string): Promise<string> {
+export async function ensureApplication(answerUrl: string, hangupUrl: string, name: string = APP_NAME): Promise<string> {
   let found: App | undefined
   for (let offset = 0; offset < 1000 && !found; offset += 100) {
     const page = await vobiz<{ objects?: App[]; meta?: { next?: string | null } }>(`Application/?limit=100&offset=${offset}`)
-    found = (page?.objects || []).find((a) => a.app_name === APP_NAME)
+    found = (page?.objects || []).find((a) => a.app_name === name)
     if (!page?.meta?.next) break
   }
   const urls = { answer_url: answerUrl, answer_method: "POST", hangup_url: hangupUrl, hangup_method: "POST" }
@@ -89,7 +89,7 @@ export async function ensureApplication(answerUrl: string, hangupUrl: string): P
     }
     return found.app_id
   }
-  const made = await vobiz<{ app_id?: string }>("Application/", { method: "POST", body: JSON.stringify({ app_name: APP_NAME, ...urls }) })
+  const made = await vobiz<{ app_id?: string }>("Application/", { method: "POST", body: JSON.stringify({ app_name: name, ...urls }) })
   if (!made?.app_id) throw new Error("Vobiz did not return an application id.")
   return String(made.app_id)
 }
@@ -97,6 +97,26 @@ export async function ensureApplication(answerUrl: string, hangupUrl: string): P
 /** Point an owned number at the application (re-attaching overwrites the old binding). */
 export async function attachNumber(number: string, appId: string) {
   return vobiz(`numbers/${encodeURIComponent(number)}/application`, { method: "POST", body: JSON.stringify({ application_id: appId }) })
+}
+
+// ── Browser calling (WebRTC) ───────────────────────────────────────────
+// Each person who turns on "Call from this browser" gets one Vobiz SIP
+// endpoint on the "ARC-browser-dialer" application. The browser signs in to
+// it with the Vobiz WebRTC SDK; its outgoing leg lands on api/agent/dialer/browser.
+export const BROWSER_APP_NAME = "ARC-browser-dialer"
+
+export async function createEndpoint(input: { username: string; password: string; alias: string; appId: string }) {
+  const d = await vobiz<{ endpoint_id?: string | number; username?: string }>("Endpoint/", {
+    method: "POST",
+    body: JSON.stringify({ username: input.username, password: input.password, alias: input.alias, app_id: input.appId }),
+  })
+  if (!d?.endpoint_id) throw new Error("Vobiz did not return an endpoint id.")
+  // The API may add digits to the username: the browser must sign in with the one it returns.
+  return { endpointId: String(d.endpoint_id), username: String(d.username || input.username) }
+}
+
+export async function deleteEndpoint(endpointId: string) {
+  try { await vobiz(`Endpoint/${encodeURIComponent(endpointId)}/`, { method: "DELETE" }); return true } catch { return false }
 }
 
 // ── XML ───────────────────────────────────────────────────────────────

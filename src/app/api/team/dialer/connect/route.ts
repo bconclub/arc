@@ -22,7 +22,9 @@ export async function POST(req: Request) {
   const actor = await actorFor(viewer);
   if (!actor) return Response.json({ error: "Dialer is not set up for this login." }, { status: 409 });
 
-  const body = await req.json().catch(() => null) as { target_id?: string; phone?: string } | null;
+  const body = await req.json().catch(() => null) as { target_id?: string; phone?: string; via?: string } | null;
+  // "browser": this tab opens the line itself (WebRTC), so nobody's phone is rung.
+  const viaBrowser = body?.via === "browser";
   const from = e164(actor.dialer_caller_id);
   if (!from) return Response.json({ error: "You have no company number yet. Ask the owner to set it." }, { status: 409 });
 
@@ -47,7 +49,7 @@ export async function POST(req: Request) {
   if (busy?.length) return Response.json({ error: "You are already on a call. End it first." }, { status: 409 });
 
   const session = await liveSession(actor.id);
-  if (!session && !e164(actor.dialer_phone)) {
+  if (!session && !viaBrowser && !e164(actor.dialer_phone)) {
     return Response.json({ error: "Add your mobile number on the Dialer page first, so the dialer can ring you." }, { status: 409 });
   }
 
@@ -65,6 +67,8 @@ export async function POST(req: Request) {
     if (!res.ok) return Response.json({ error: "Vobiz could not place the call. " + res.error.slice(0, 160) }, { status: 502 });
     return Response.json({ ok: true, id: row.id });
   }
+  // The browser calls in next (api/agent/dialer/browser) and the lead is dialled then.
+  if (viaBrowser) return Response.json({ ok: true, id: row.id, browser: true });
   try {
     await ringAgent(actor); // the lead is dialled when they pick up (api/agent/dialer/agent)
     return Response.json({ ok: true, id: row.id, ringing_you: true });
