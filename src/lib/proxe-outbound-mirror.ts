@@ -163,7 +163,13 @@ export async function mirrorCallToProxe(input: MirrorInput): Promise<MirrorResul
     // answered). Only a day with no time keeps those gates.
     const slot = input.slotOverride || exact
       || (demoAgreed && !frontDesk && dayOnly ? { date: dayOnly.date, time: dayTime, at: new Date(Date.parse(`${dayOnly.date}T${dayTime}:00+05:30`)).toISOString() } : null)
-    if (slot && Date.parse(slot.at) > Date.now()) {
+    // Z, 30 Nov 2026: AI cold calls do not book demos any more ("Stop booking
+    // calls by this"): "call me after 10 tonight" went out as "Your demo is
+    // confirmed, Mon 10 am" (Bastian Hospitality). An agreed time now lands as
+    // a PROXe lead with a follow-up at that time for the team, and no WhatsApp.
+    // Turn booking back on only with OUTBOUND_AI_BOOKING=on in ARC's env.
+    const bookingOn = process.env.OUTBOUND_AI_BOOKING === "on"
+    if (bookingOn && slot && Date.parse(slot.at) > Date.now()) {
       booking = await bookInProxe(target, prospect.id, input, slot)
       if (!("error" in booking)) { leadId = booking.lead_id; promoted = !booking.duplicate }
     // A front desk that says "interested" (an explicit ask: "ask your founder to
