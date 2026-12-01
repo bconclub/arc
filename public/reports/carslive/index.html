@@ -501,26 +501,112 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .hist.livehist div{display:flex;justify-content:space-between}
 .hist.livehist div:first-child{color:#fff}
 @media (max-width:980px){.s-bar nav a:not(:first-child):not(:last-child){display:inline}.s-bar nav{gap:16px}.vch{grid-template-columns:1fr}.vnums{grid-template-columns:1fr}}
+
+.s-split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hcard{border-radius:24px;overflow:hidden;background:var(--ink);color:#fff;max-width:520px;justify-self:end;width:100%}
+.hcard .photo{height:260px}
+.hb2{padding:20px 24px 24px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.hl{font-size:13px;color:rgba(255,255,255,.6);line-height:1.4}
+.hfig{font-size:clamp(36px,4.4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.gal{height:232px}
+.vrow{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vrow svg{width:16px;height:16px;margin-top:2px;color:var(--ok)}
+.vrow.att svg{color:var(--warn)}
+.vrow b{font-weight:500;display:block;font-size:14px}
+.vrow small{font-size:13px;color:var(--ink2)}
+.vnums.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.s-split{grid-template-columns:1fr;gap:28px}.hcard{justify-self:stretch;max-width:none}.hcard .photo{height:200px}.vnums.three{grid-template-columns:1fr}}
+
+/* ===== v6: colour and presence ===== */
+:root{--brand:#E24A17;--brand-deep:#C23E12;--brand-soft:#FCE9E1}
+.word{white-space:nowrap;flex:none}
+.word em{font-style:normal;color:var(--brand)}
+.s-bar nav{scrollbar-width:none}
+.s-bar nav::-webkit-scrollbar{display:none}
+.s-bar nav a{text-decoration:none}
+/* hero */
+.s-hero{background:var(--ink);color:#fff;padding:72px 0 72px}
+.s-hero .s-k{color:rgba(255,255,255,.55)}
+.s-hero h1 em{font-style:normal;color:var(--brand)}
+.s-hero .s-lead{color:rgba(255,255,255,.74)}
+.s-hero .btn{background:var(--brand)}
+.s-hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+.hcard{background:#242321;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.hcard .btn.live{background:var(--brand)}
+.hstats{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
+.hstats div b{display:block;font-size:28px;font-weight:500;letter-spacing:-.02em;color:#fff}
+.hstats div span{font-size:13px;color:rgba(255,255,255,.6)}
+/* section accents */
+.s-sec .s-k{color:var(--brand-deep)}
+.s-dark .s-k{color:var(--brand)}
+.vt:not(.k) .w{color:var(--brand-deep)}
+.vnums{background:var(--brand-deep);color:#fff;border-radius:24px;border-top:0;padding:4px 32px 24px}
+.vnums div{border-right-color:rgba(255,255,255,.25)}
+.vnums small{color:rgba(255,255,255,.86)}
+.cbars i.f{background:repeating-linear-gradient(135deg,var(--brand) 0 6px,#EE7248 6px 12px)}
+.tech svg,.pay4 div:not(.k) svg{color:var(--brand-deep)}
+.s-seg button.on{background:var(--ink);color:#fff;box-shadow:none}
+.jn.on .c{background:var(--brand);border-color:var(--brand)}
+.jd .n{color:var(--brand-deep)}
+/* phone and panels: colour in the UI */
+.phone .btn:not(.ghost),.desk .btn:not(.ghost),.btn.live,.timer{background:var(--brand)}
+.phone .btn.ghost{color:var(--brand-deep);border-color:var(--brand)}
+.tabs .on,.dtabs .on{box-shadow:inset 0 -2px 0 var(--brand)}
+.tabbar .on{color:var(--brand-deep)}
+.tabbar .on svg{stroke-width:2}
+.iconbtn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.phone .insp:not(.t3),.desk .tools .insp{background:#E2F0E7;color:#1F5E3E;padding:4px 8px;border-radius:6px;font-weight:500}
+.phone .insp:not(.t3) svg{color:#1F5E3E}
+.hero .big{color:var(--brand-deep)}
+.mini .mprice{font-weight:600}
+.steps i.on{background:var(--brand)}
+.opt.on{background:var(--brand-soft)}
+.opt.on .radio{border-color:var(--brand)}
+.dot.live{background:var(--brand)}
+.nav a.on svg{color:var(--brand)}
+.lbanner{margin:12px 16px 0;border-radius:14px;background:var(--brand);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.lbanner b{font-weight:500;display:block;font-size:14px}
+.lbanner small{font-size:12px;color:rgba(255,255,255,.86)}
+.lbanner .pl{width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.hero{margin-top:12px}
+.cats{display:flex;gap:8px;padding:12px 16px 0;overflow:hidden}
+.cats span{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.cats span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cats svg{width:16px;height:16px}
+@media (max-width:980px){.s-hero{padding:40px 0 48px}.vnums{padding:0 20px 8px}.hstats{gap:20px;margin-top:28px;flex-wrap:nowrap}.hstats div b{font-size:22px}.hstats div span{font-size:12px}}
 </style>
 </head>
 <body>
 
 <header class="s-bar"><div class="s-wrap">
-  <span class="word">Cars Live</span>
+  <span class="word">Cars <em>Live</em></span>
   <nav><a href="#demo">Demo</a><a href="#idea">Why</a><a href="#market">Gap</a><a href="#system">Journey</a><a href="#flow">Data flow</a><a href="#stack">Stack</a><a href="#money">Money</a><a href="#plan">Plan</a><a href="#decide">Decisions</a><a href="Cars-Live-Presentation.pdf">PDF</a></nav>
 </div></header>
 
 <main>
-<section class="s-hero"><div class="s-wrap">
-  <span class="s-k">Bengaluru only · working concept · December 2026</span>
-  <h1>Bengaluru’s used cars, live every day</h1>
-  <p class="s-lead">Bid on a car, see what came in today, or watch the day’s auctions live. Every car is backed by an inspection and a one-year warranty.</p>
-  <div class="s-cta"><a class="btn" href="#demo">Open the live demo</a><a class="btn ghost" href="#flow">See where the data goes</a></div>
+<section class="s-hero"><div class="s-wrap s-split">
+  <div>
+    <span class="s-k">Bengaluru only · working concept · December 2026</span>
+    <h1>Bengaluru’s used cars, <em>live</em> every day</h1>
+    <p class="s-lead">Bid on a car, see what came in today, or watch the day’s auctions live. Every car is backed by an inspection, a full vehicle check and a one-year warranty.</p>
+    <div class="s-cta"><a class="btn" href="#demo">Open the live demo</a><a class="btn ghost" href="#flow">See where the data goes</a></div>
+    <div class="hstats"><div><b class="num">31</b><span>auctions open now</span></div><div><b class="num">46</b><span>cars listed today</span></div><div><b>8 pm</b><span>tonight’s live show</span></div></div>
+  </div>
+  <div class="hcard">
+    <div class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt="2021 Hyundai Creta parked on a street"><span class="tl plate">KA 03 MX 4521</span><span class="tr tag"><span class="dot live"></span><span class="mono tmr">02:14:09</span></span></div>
+    <div class="hb2">
+      <div class="hrow"><div><div class="hl">2021 Hyundai Creta SX(O) · current bid</div><div class="hfig num livebid">₹9,12,000</div></div><div class="hl" style="text-align:right"><span class="livecount">14</span> bids<br>Inspected 8.2</div></div>
+      <div class="hist num livehist"></div>
+      <button class="btn live" style="width:100%;margin-top:16px" data-act="bid">Place the next bid</button>
+    </div>
+  </div>
 </div></section>
 
 <section class="s-sec" id="demo" style="padding-top:28px;scroll-margin-top:56px"><div class="s-wrap">
   <div class="s-demohead">
-    <div><span class="s-k">Live demo · 10 screens</span><h2 class="sm" style="margin-top:6px">Tap around, every screen works</h2></div>
+    <div><span class="s-k">Live demo · 11 screens</span><h2 class="sm" style="margin-top:6px">Tap around, every screen works</h2></div>
     <div class="s-ctl">
       <button class="btn ghost sm" data-act="rival">Rival bids now</button>
       <button class="btn ghost sm" data-act="final">Final 2 minutes</button>
@@ -530,7 +616,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
     </div>
   </div>
   <div class="s-pick"><span class="lab">Phone</span><div class="s-seg" id="phoneseg">
-    <button data-act="go" data-arg="browse">Browse</button><button data-act="go" data-arg="live">Live show</button><button data-act="open" data-arg="creta" data-v="listing">Car and bidding</button><button data-act="go" data-arg="report">Inspection report</button><button data-act="go" data-arg="sell">Sell a car</button><button data-act="go" data-arg="bids">My bids</button><button data-act="go" data-arg="inspector">Inspector app</button></div></div>
+    <button data-act="go" data-arg="browse">Browse</button><button data-act="go" data-arg="live">Live show</button><button data-act="open" data-arg="creta" data-v="listing">Car and bidding</button><button data-act="go" data-arg="check">Vehicle check</button><button data-act="go" data-arg="report">Inspection report</button><button data-act="go" data-arg="sell">Sell a car</button><button data-act="go" data-arg="bids">My bids</button><button data-act="go" data-arg="inspector">Inspector app</button></div></div>
   <div class="s-pick"><span class="lab">Desktop</span><div class="s-seg" id="deskseg"><button data-act="desk" data-arg="auction">Admin · Auction control</button><button data-act="desk" data-arg="today">Admin · Today</button><button data-act="desk" data-arg="dealer">Dealer · Inventory</button></div></div>
   <div class="s-stage" id="stage">
     <div class="s-phonebox" id="phonebox"><div class="phone" id="phone"></div></div>
@@ -554,9 +640,10 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
     <div class="vt"><div class="vis"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt="" style="filter:brightness(.7)"><span class="tag" style="position:absolute;left:14px;top:14px;background:var(--live)"><span class="dot" style="background:#fff"></span>Live</span><span class="vplay"><i data-lucide="play"></i></span></div>
       <div class="txt"><div class="w">Watch</div><p>A daily live show, in the app and on YouTube</p></div></div>
   </div>
-  <div class="vnums">
+  <div class="vnums three">
     <div><b class="num">16</b><span>page inspection</span><small>₹2,499. Unlocks the badge and bidding.</small></div>
     <div><b class="num">1 yr</b><span>warranty, engine plus</span><small>On inspected cars sold on Cars Live</small></div>
+    <div><b class="num">8</b><span>record checks on every car</span><small>Challans, loan, owners, insurance, claims and more</small></div>
   </div>
 </div></section>
 
@@ -691,7 +778,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <template id="tpl-dealer">
   <aside class="side">
-    <span class="word">Cars Live</span>
+    <span class="word">Cars <em>Live</em></span>
     <div class="org"><div><b>Sri Sai Motors</b><small>HSR Layout</small></div><i data-lucide="chevrons-up-down" class="t3"></i></div>
     <nav class="nav">
       <a class="on"><i data-lucide="car"></i>Inventory<span class="c">46</span></a>
@@ -736,7 +823,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </template>
 <template id="tpl-today">
   <aside class="side">
-    <span class="word">Cars Live</span>
+    <span class="word">Cars <em>Live</em></span>
     <div class="org"><div><b>Operations</b><small>Bengaluru</small></div><i data-lucide="chevrons-up-down" class="t3"></i></div>
     <nav class="nav">
       <a class="on"><i data-lucide="layout-dashboard"></i>Today</a>
@@ -851,10 +938,12 @@ const tabbar=a=>`<div class="tabbar">${[['browse','search','Browse'],['live','ra
 const liveTag=()=>S.closed?`<span class="tr tag">Ended</span>`:`<span class="tr tag"><span class="dot live"></span><span class="mono tmr">${fmtT(left())}</span></span>`;
 
 function vBrowse(){const c=CARS.creta;return status+`
-  <div class="apptop"><span class="word">Cars Live</span><span class="loc">${ic('map-pin')}Bengaluru${ic('chevron-down')}</span></div>
+  <div class="apptop"><span class="word">Cars <em>Live</em></span><span class="loc">${ic('map-pin')}Bengaluru${ic('chevron-down')}</span></div>
   <div class="search"><div class="field">${ic('search')}Search make, model or budget</div><div class="iconbtn">${ic('sliders-horizontal')}</div></div>
   <div class="tabs"><span class="on">All cars</span><span>Live auctions<span class="c">31</span></span><span>New today<span class="c">46</span></span><span>Dealers</span></div>
   <div class="scroll" style="flex-shrink:1">
+  <div class="cats"><span class="on">${ic('flame')}Live now</span><span>${ic('shield-check')}Inspected</span><span>${ic('indian-rupee')}Under 5 lakh</span><span>${ic('car')}SUV</span></div>
+  <div class="lbanner" data-act="go" data-arg="live" role="button" tabindex="0"><span class="pl">${ic('play')}</span><div style="flex:1"><b>Tonight’s live show, 8 pm</b><small>6 cars on air · tap to watch</small></div>${ic('chevron-right')}</div>
   <div class="card hero" data-act="open" data-arg="creta" role="button" tabindex="0">
     <div class="photo"><img src="${c.photos[0].s}" alt=""><span class="tl plate">${c.plate}</span>${liveTag()}<span class="br tag light">1 / 24</span></div>
     <div class="body"><div class="title">${c.title}</div><div class="meta">${c.meta}</div>
@@ -884,8 +973,8 @@ function vListing(){const c=CARS[S.car],p=c.photos[S.photo]||c.photos[0];
   if(c.auction){
     const canBid=!S.closed&&!S.paused;
     return head+bidPanel()+`
-    <div class="rowlink" data-act="go" data-arg="report" role="button" tabindex="0"><div class="score num">8.2</div><div style="flex:1"><b style="font-weight:500">Inspection report</b><div class="t2" style="font-size:13px">16 pages · inspected 28 Nov</div></div>${ic('chevron-right','t3')}</div>
-    <div class="facts"><span>${ic('check')}No active loan</span><span>${ic('check')}No challans</span><span>${ic('check')}1-year warranty</span></div>
+    <div class="rowlink" style="padding:10px 14px" data-act="go" data-arg="report" role="button" tabindex="0"><div class="score num">8.2</div><div style="flex:1"><b style="font-weight:500">Inspection report</b><div class="t2" style="font-size:13px">16 pages · inspected 28 Nov</div></div>${ic('chevron-right','t3')}</div>
+    <div class="rowlink" style="margin-top:8px;padding:10px 14px" data-act="go" data-arg="check" role="button" tabindex="0"><div class="score" style="background:var(--bg);color:var(--ink)">${ic('search-check')}</div><div style="flex:1"><b style="font-weight:500">Vehicle check</b><div class="t2" style="font-size:13px">No loan · no challans · 1 owner</div></div>${ic('chevron-right','t3')}</div>
     <div class="bidbar"><div class="stepper num"><span data-act="dec" role="button" tabindex="0" aria-label="Lower bid">${ic('minus')}</span>${rs(Math.max(S.next,S.bid+STEP))}<span data-act="inc" role="button" tabindex="0" aria-label="Raise bid">${ic('plus')}</span></div><button class="btn live ${canBid?'':'off'}" data-act="bid">${S.closed?'Ended':S.paused?'Paused':'Place bid'}</button></div>`;
   }
   return head+`<div class="result"><div class="lab">${c.mode}</div><div class="big num" style="margin-top:2px">${rs(c.price)}</div><p class="t2" style="font-size:13px;margin-top:6px">${c.score?'Inspected '+c.score+' · report available':'Not inspected by Cars Live. Ask the dealer to book an inspection.'}</p></div>
@@ -942,6 +1031,14 @@ function vInspector(){const I=S.insp,done=I.filter(x=>x.s).length;
   <div class="card" style="margin:10px 16px 0;padding:12px 14px"><b style="font-weight:500">Required photo 2 of 4</b><div style="display:flex;gap:8px;margin-top:10px">${ph({s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg',z:'78% 62%'},'')}<div data-act="say" data-arg="The camera would open here. A photo is required before the next step" role="button" tabindex="0" style="flex:1;border:1.5px dashed var(--line2);border-radius:10px;display:grid;place-items:center;font-size:13px;color:var(--ink2);min-height:84px">${ic('camera')}</div></div></div>
   </div><div class="cta" style="margin-top:0"><button class="btn ${done===I.length?'':'off'}" data-act="say" data-arg="Saved on the phone. It syncs when there is signal">Save and next</button></div>`}
 
+function vCheck(){const rows=[['Registration','March 2021 · KA-03 Indiranagar RTO',0],['Owners','1 owner since new',0],['Loan on the car','None active',0],['Challans','None pending · 2 paid',0],['Insurance','Comprehensive, valid to March 2027',0],['Insurance claims','1 claim in 2023, rear right door',1],['Stolen or blacklisted','Not flagged',0],['Pollution certificate','Valid to June 2027',0]];
+  return status+`<div class="ptop"><span data-act="open" data-arg="creta" role="button" tabindex="0" aria-label="Back">${ic('arrow-left')}</span><b>Vehicle check</b><span class="t3" style="margin-left:auto;font-size:13px">Checked today</span></div>
+  <div class="scroll" style="flex-shrink:1">
+  <div class="card carline" style="margin-top:4px">${ph(CARS.creta.photos[0])}<div><span class="plate">KA 03 MX 4521</span><div style="font-weight:500;margin-top:6px">2021 Hyundai Creta SX(O)</div><div class="t2" style="font-size:13px">7 clear · 1 to note</div></div></div>
+  <div class="card" style="margin:12px 16px 0">${rows.map(r=>`<div class="vrow ${r[2]?'att':''}">${ic(r[2]?'circle-alert':'circle-check')}<div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('')}</div>
+  <p class="t3" style="font-size:12px;padding:12px 16px 0">From vehicle and insurance records, with the owner’s consent. The claim matches the repainted door in the inspection report.</p>
+  </div><div class="cta" style="margin-top:0"><button class="btn" data-act="go" data-arg="report">Open the inspection report</button></div>`}
+
 function vBids(){const c=CARS.creta,mineLead=S.leader===ME;
   const st=!S.mine?'':S.closed?(mineLead?'<span class="pill lead">Won</span>':'<span class="pill out">Lost</span>'):(mineLead?'<span class="pill lead">Leading</span>':'<span class="pill out">Outbid</span>');
   return status+`<div class="ptop"><b style="font-size:20px">My bids</b></div>
@@ -951,7 +1048,7 @@ function vBids(){const c=CARS.creta,mineLead=S.leader===ME;
   <div style="margin-top:auto"></div>`+tabbar('bids')}
 
 /* ---------- desk ---------- */
-const SIDE=`<aside class="side"><span class="word">Cars Live</span>
+const SIDE=`<aside class="side"><span class="word">Cars <em>Live</em></span>
   <div class="org"><div><b>Operations</b><small>Bengaluru</small></div>${ic('chevrons-up-down','t3')}</div>
   <nav class="nav"><a data-act="desk" data-arg="today">${ic('layout-dashboard')}Today</a><a>${ic('list-checks')}Listings review<span class="c">17</span></a><a>${ic('clipboard-check')}Inspections<span class="c">12</span></a><a class="on">${ic('gavel')}Auctions<span class="c">31</span></a><a>${ic('handshake')}Deals and payments<span class="c">8</span></a><a>${ic('scale')}Disputes<span class="c">3</span></a></nav>
   <div class="navlab">People</div><nav class="nav"><a>${ic('store')}Dealers</a><a>${ic('users')}Users and KYC</a><a>${ic('shield')}Warranty</a></nav>
@@ -996,7 +1093,7 @@ function dAuction(){const won=S.closed, lead=S.leader===ME?'Bidder 9':S.leader, 
 
 /* ---------- render ---------- */
 function render(){
-  const v={browse:vBrowse,live:vLive,listing:vListing,report:vReport,sell:vSell,bids:vBids,inspector:vInspector}[S.view]||vBrowse;
+  const v={browse:vBrowse,live:vLive,listing:vListing,report:vReport,sell:vSell,bids:vBids,inspector:vInspector,check:vCheck}[S.view]||vBrowse;
   $('#phone').innerHTML=v();
   const d=$('#desk');
   if(S.desk==='auction'){d.style.height='872px';d.innerHTML=dAuction()}
@@ -1028,7 +1125,7 @@ function fit(){
   dk.style.transform=`scale(${ds})`;db.style.height=(parseFloat(dk.style.height)||872)*ds+'px';
 }
 /* ---------- journey ---------- */
-const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from vehicle records.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','RTO transfer','Cars Live does the whole RTO transfer for about ₹10,000. Neither side has to visit the RTO.',1],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
+const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from records, and the vehicle check runs: challans, loan, owners, insurance.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','RTO transfer','Cars Live does the whole RTO transfer for about ₹10,000. Neither side has to visit the RTO.',1],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
 let JI=0;
 function journey(){
   $('#jr').innerHTML=JR.map((j,i)=>`<button class="jn ${j[3]?'pay':''} ${i===JI?'on':''}" data-act="jstep" data-arg="${i}"><span class="c">${ic(j[0])}</span><b>${j[1]}</b><small>${i+1}${j[3]?' · ₹':''}</small></button>`).join('');
@@ -1039,6 +1136,7 @@ function journey(){
 const SC=[
  ['A buyer places a bid',[['app','The buyer taps Place bid'],['auction','The auction engine checks the raise and the server clock'],['money','It confirms the deposit is held'],['log','The bid is written to the audit log'],['msg','Messaging pushes the new price to every screen'],['wa','The outbid buyer gets a WhatsApp alert'],['admin','The admin panel shows the bid live']]],
  ['An owner lists a car',[['app','The owner types the registration number'],['rc','Vehicle records return make, model, owner and loan status'],['list','A listing is created'],['media','Photos and video go to storage'],['admin','Admin reviews and approves'],['web','The car appears on the website and app']]],
+ ['A vehicle check runs',[['app','The registration number is entered'],['acct','The owner gives consent'],['rc','Vehicle records return owners, loan, challans and insurance'],['list','The results are attached to the listing'],['web','Buyers see them on the car page'],['log','The check is on record']]],
  ['An inspection is booked',[['app','The owner pays ₹2,499'],['pay','The payment partner collects it'],['inspect','A slot is booked and an inspector assigned'],['insp','The inspector completes the checklist with photos'],['admin','A reviewer approves the report'],['list','The listing gets its badge and bidding unlocks'],['wa','The owner is told on WhatsApp']]],
  ['A dealer gets a lead',[['web','A buyer enquires about a dealer car'],['acct','The buyer is verified by phone'],['leads','The enquiry becomes a lead'],['dealer','It lands in the dealer inbox'],['wa','The salesperson gets a WhatsApp alert']]],
  ['The live show goes on air',[['sched','The schedule sets the running order'],['show','The host goes live'],['yt','The stream runs on YouTube'],['app','Viewers see the car on air in the app'],['auction','They tap through and bid']]],
