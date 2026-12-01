@@ -228,7 +228,9 @@ td.pl,th.pl{padding-left:12px}
 .prog div.on{border-color:var(--ink);color:var(--ink)}
 
 /* ---------- site shell ---------- */
-html{scroll-behavior:smooth;background:var(--bg)}
+html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
+body{overflow-x:clip}
+.s-wrap>*,.vch>*,.v3>*{min-width:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);font-size:16px;line-height:1.5}
 a{color:inherit}
@@ -296,6 +298,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .pill{font-size:12px;font-weight:500;border-radius:6px;padding:2px 8px;display:inline-block}
 .pill.lead{background:#E4EFE8;color:#1F5E3E}.pill.out{background:#FBEDE7;color:var(--live-ink)}
 .btn[disabled],.btn.off{opacity:.4;pointer-events:none}
+.phone .card>div>.photo.zoom{width:112px;height:84px;border-radius:10px;flex:none}
 /* system diagrams */
 .s-layer{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:stretch}
 .s-layer .lab{font-family:var(--mono);font-size:12px;color:var(--ink3);display:flex;align-items:center}
@@ -331,6 +334,156 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .s-dec b{font-weight:500;font-size:24px;letter-spacing:-.01em;display:block;line-height:1.25}
 .s-dec span{font-size:15.5px;color:rgba(255,255,255,.62);display:block;margin-top:4px}
 .s-foot{padding:28px 0 56px;font-size:13px;color:var(--ink3);border-top:1px solid var(--line)}
+
+/* ===== v3: visual story + mobile ===== */
+.s-sec h2{font-size:clamp(34px,5.6vw,68px);letter-spacing:-.04em;line-height:1;max-width:15ch}
+.s-sec h2.sm{font-size:clamp(26px,3.4vw,40px);max-width:24ch;line-height:1.08}
+.s-sub{font-size:18px;color:var(--ink2);margin-top:14px;max-width:48ch}
+.s-pick{display:flex;gap:10px;align-items:center;margin-top:14px;min-width:0}
+.s-pick .lab{font-family:var(--mono);font-size:11px;color:var(--ink3);width:64px;flex:none}
+.s-seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.s-seg::-webkit-scrollbar{display:none}
+.s-seg button{white-space:nowrap;flex:none}
+.s-ctl{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}
+.s-ctl::-webkit-scrollbar{display:none}
+.s-ctl .btn{flex:none}
+.s-deskscroll{overflow-x:auto;margin-top:10px;border-radius:14px}
+.s-deskscroll .s-deskbox{margin-top:0}
+/* three reasons */
+.v3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.vt{border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-height:420px;position:relative}
+.vt .vis{flex:1;position:relative;min-height:230px;overflow:hidden}
+.vt .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vt .txt{padding:20px 22px 24px}
+.vt .w{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.vt p{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.4}
+.vt.k{background:var(--ink);border-color:var(--ink);color:#fff}
+.vt.k p{color:rgba(255,255,255,.7)}
+.vbid{padding:22px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.vbid .fig{font-size:clamp(34px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.vbars{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:18px}
+.vbars i{flex:1;background:rgba(255,255,255,.22);border-radius:3px 3px 0 0;display:block}
+.vbars i:last-child{background:var(--live)}
+.vgrid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.vgrid div{position:relative;overflow:hidden}
+.vgrid .plate{position:absolute;left:8px;top:8px;font-size:10px}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:32px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+/* big numbers band */
+.vnums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px;border-top:1px solid var(--line2)}
+.vnums div{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.vnums div:last-child{border:0;margin:0}
+.vnums b{display:block;font-size:clamp(56px,9vw,120px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+.vnums span{display:block;font-size:17px;margin-top:12px;font-weight:500}
+.vnums small{display:block;font-size:14px;color:var(--ink2);margin-top:4px;max-width:30ch}
+/* charts */
+.vch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.ch{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ch h3{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.ch .cap{font-size:13px;color:var(--ink3);margin-top:6px}
+.cbars{display:flex;align-items:flex-end;gap:16px;height:220px;margin-top:22px;border-bottom:1px solid var(--line2)}
+.cbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cbars i{display:block;width:100%;background:var(--ink);border-radius:6px 6px 0 0}
+.cbars i.f{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,#3a3936 6px 12px)}
+.cbars b{font-size:22px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.clab{display:flex;gap:16px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.clab span{flex:1;text-align:center}
+.hb{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:14px;padding:7px 0}
+.hb i{display:block;height:18px;border-radius:4px;background:var(--sunk);position:relative}
+.hb i u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ink3)}
+.hb.us{font-weight:500}.hb.us i u{background:var(--live)}
+.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.mx{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.mx th{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink3);padding:6px 4px;text-align:center;border:0}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.mx tr:last-child td{border:0}
+.mx i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line2)}
+.mx i.y{background:var(--ink);border-color:var(--ink)}
+.mx tr.us td{font-weight:500}.mx tr.us i.y{background:var(--live);border-color:var(--live)}
+/* journey */
+.jr{display:flex;gap:0;margin-top:36px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.jn{flex:1 0 108px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;scroll-snap-align:start;background:none;padding:0 4px}
+.jn::before{content:"";position:absolute;top:27px;left:-50%;width:100%;height:2px;background:var(--line2);z-index:0}
+.jn:first-child::before{display:none}
+.jn .c{width:56px;height:56px;border-radius:28px;background:var(--surface);border:1.5px solid var(--line2);display:grid;place-items:center;position:relative;z-index:1;transition:all .2s}
+.jn.pay .c{border-color:var(--live);color:var(--live-ink)}
+.jn.on .c{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.08)}
+.jn.pay.on .c{background:var(--live);border-color:var(--live)}
+.jn b{font-size:14px;font-weight:500;margin-top:10px;line-height:1.2}
+.jn small{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:2px}
+.jd{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;gap:20px;align-items:center;min-height:92px}
+.jd .n{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--ink3);font-variant-numeric:tabular-nums}
+.jd b{font-size:20px;font-weight:500;letter-spacing:-.01em;display:block}
+.jd p{font-size:15px;color:var(--ink2);margin-top:2px}
+/* data flow */
+.df{margin-top:28px;background:var(--ink);border-radius:24px;padding:28px;color:#fff}
+.dfbtn{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.dfbtn::-webkit-scrollbar{display:none}
+.dfbtn button{flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);font-size:14px;white-space:nowrap}
+.dfbtn button.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:500}
+.dfcap{margin-top:20px;min-height:64px;display:flex;gap:16px;align-items:center}
+.dfcap .n{width:40px;height:40px;border-radius:20px;background:var(--live);display:grid;place-items:center;font-family:var(--mono);font-size:15px;flex:none}
+.dfcap b{font-size:clamp(18px,2.2vw,24px);font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.lane{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-top:10px}
+.lane .ll{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5)}
+.lane .nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.nd{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.62);position:relative;line-height:1.2}
+.nd svg{width:16px;height:16px;flex:none}
+.nd.hit{background:#fff;color:var(--ink);border-color:#fff}
+.nd.now{background:var(--live);color:#fff;border-color:var(--live);transform:translateY(-2px)}
+.nd .o{position:absolute;right:-6px;top:-8px;width:20px;height:20px;border-radius:10px;background:var(--ink);border:1px solid #fff;color:#fff;font-family:var(--mono);font-size:10.5px;display:none;place-items:center}
+.nd.hit .o,.nd.now .o{display:grid}
+.pipe{height:22px;margin-left:124px;border-left:1px dashed rgba(255,255,255,.25);position:relative}
+/* stack slabs */
+.slabs{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+.slab{border-radius:20px;padding:24px;display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line)}
+.slab.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slab .t b{font-size:26px;font-weight:500;letter-spacing:-.02em;display:block;line-height:1.1}
+.slab .t span{font-size:13.5px;color:var(--ink2);display:block;margin-top:6px}
+.slab.k .t span{color:rgba(255,255,255,.6)}
+.techs{display:flex;flex-wrap:wrap;gap:8px}
+.tech{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);font-size:16px;font-weight:500}
+.slab.k .tech{border-color:rgba(255,255,255,.22)}
+.tech small{display:block;font-weight:400;font-size:12.5px;color:var(--ink2)}
+.slab.k .tech small{color:rgba(255,255,255,.6)}
+.tech svg{width:20px;height:20px}
+/* money */
+.split{display:flex;height:64px;border-radius:12px;overflow:hidden;margin-top:22px}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;font-size:14px}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:4px}
+.legend b{font-weight:500;display:block}
+.legend span{color:var(--ink2);font-size:13px}
+.pay4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.pay4 div{border-radius:16px;border:1px solid var(--line);padding:18px;background:var(--bg)}
+.pay4 div.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pay4 svg{width:22px;height:22px}
+.pay4 b{display:block;font-size:19px;font-weight:500;margin-top:14px;letter-spacing:-.01em;line-height:1.15}
+.pay4 span{font-size:13.5px;color:var(--ink2);display:block;margin-top:4px}
+.pay4 div.k span{color:rgba(255,255,255,.65)}
+.gscroll{overflow-x:auto}
+.gscroll .s-gantt{min-width:720px}
+@media (max-width:980px){
+  .s-hero{padding:40px 0 20px}
+  .s-sec{padding:52px 0}
+  .s-bar nav a:not(:first-child):not(:last-child){display:none}
+  .v3,.vch{grid-template-columns:1fr}
+  .vt{min-height:0}
+  .vnums{grid-template-columns:1fr}
+  .vnums div{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:22px 0}
+  .lane{grid-template-columns:1fr;gap:6px}
+  .pipe{margin-left:20px;height:14px}
+  .df{padding:20px 16px;border-radius:18px}
+  .slab{grid-template-columns:1fr;padding:20px}
+  .pay4{grid-template-columns:1fr 1fr}
+  .jd{padding:16px}
+  .jd .n{font-size:32px}
+  .s-pick .lab{display:none}
+  .s-stage{gap:20px}
+  .hb{grid-template-columns:92px 1fr 56px;font-size:13px}
+  .split div{font-size:11px}
+}
 @media (max-width:980px){
   .s-stage{flex-direction:column;align-items:center}
   .s-deskcol{width:100%}
@@ -344,7 +497,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 
 <header class="s-bar"><div class="s-wrap">
   <span class="word">Cars Live</span>
-  <nav><a href="#demo">Live demo</a><a href="#idea">The idea</a><a href="#system">System</a><a href="#stack">Stack</a><a href="#plan">Plan</a><a href="#decide">Decisions</a><a href="Cars-Live-Presentation.pdf">Presentation PDF</a></nav>
+  <nav><a href="#demo">Demo</a><a href="#idea">Why</a><a href="#market">Gap</a><a href="#system">Journey</a><a href="#flow">Data flow</a><a href="#stack">Stack</a><a href="#money">Money</a><a href="#plan">Plan</a><a href="#decide">Decisions</a><a href="Cars-Live-Presentation.pdf">PDF</a></nav>
 </div></header>
 
 <main>
@@ -352,142 +505,168 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
   <span class="s-k">BENGALURU ONLY · WORKING CONCEPT · DECEMBER 2026</span>
   <h1>Bengaluru’s used cars, live every day</h1>
   <p class="s-lead">Cars Live is the place Bengaluru opens to bid on a car, see what came in today and watch the day’s auctions live. Owners and dealers sell directly to buyers, and every car on it is backed by an inspection and a one-year warranty. Below is a working walkthrough.</p>
-  <div class="s-cta"><a class="btn" href="#demo">Open the live demo</a><a class="btn ghost" href="#system">See how the system works</a></div>
+  <div class="s-cta"><a class="btn" href="#demo">Open the live demo</a><a class="btn ghost" href="#flow">See where the data goes</a></div>
 </div></section>
 
 <section class="s-sec" id="demo" style="padding-top:28px;scroll-margin-top:56px"><div class="s-wrap">
   <div class="s-demohead">
-    <div><span class="s-k">LIVE DEMO</span><h2 style="font-size:30px;margin-top:6px">One auction, seen from both sides</h2></div>
+    <div><span class="s-k">LIVE DEMO · 10 SCREENS</span><h2 class="sm" style="margin-top:6px">Tap around. Every screen works.</h2></div>
     <div class="s-ctl">
-      <span class="lab">Presenter controls</span>
       <button class="btn ghost sm" data-act="rival">Rival bids now</button>
-      <button class="btn ghost sm" data-act="final">Jump to final 2 minutes</button>
+      <button class="btn ghost sm" data-act="final">Final 2 minutes</button>
       <button class="btn ghost sm" data-act="end">End auction</button>
       <button class="btn ghost sm" data-act="sim" id="simbtn">Pause rival bidders</button>
       <button class="btn ghost sm" data-act="reset">Reset</button>
     </div>
   </div>
+  <div class="s-pick"><span class="lab">PHONE</span><div class="s-seg" id="phoneseg">
+    <button data-act="go" data-arg="browse">Browse</button><button data-act="go" data-arg="live">Live show</button><button data-act="open" data-arg="creta" data-v="listing">Car and bidding</button><button data-act="go" data-arg="report">Inspection report</button><button data-act="go" data-arg="sell">Sell a car</button><button data-act="go" data-arg="bids">My bids</button><button data-act="go" data-arg="inspector">Inspector app</button></div></div>
+  <div class="s-pick"><span class="lab">DESKTOP</span><div class="s-seg" id="deskseg"><button data-act="desk" data-arg="auction">Admin · Auction control</button><button data-act="desk" data-arg="today">Admin · Today</button><button data-act="desk" data-arg="dealer">Dealer · Inventory</button></div></div>
   <div class="s-stage" id="stage">
     <div class="s-phonebox" id="phonebox"><div class="phone" id="phone"></div></div>
     <div class="s-deskcol">
-      <div class="s-seg" id="deskseg"><button data-act="desk" data-arg="auction">Admin · Auction control</button><button data-act="desk" data-arg="today">Admin · Today</button><button data-act="desk" data-arg="dealer">Dealer · Inventory</button></div>
-      <div class="s-deskbox" id="deskbox"><div class="desk" id="desk"></div></div>
-      <p class="s-hint">The phone is the buyer and seller app. The screen beside it is what Cars Live staff and dealers see, and both share one live auction. Try it: open the Live tab, tap the Creta, raise the bid, then jump to the final 2 minutes and bid again to see the timer extend. End the auction while you lead to walk through token and handover.</p>
+      <div class="s-deskscroll"><div class="s-deskbox" id="deskbox"><div class="desk" id="desk"></div></div></div>
+      <p class="s-hint">Both screens share one live auction. Bid on the phone and the staff screen updates. Jump to the final 2 minutes and bid again to see the timer extend.</p>
     </div>
   </div>
 </div></section>
 
 <section class="s-sec" id="idea"><div class="s-wrap">
-  <span class="s-k">THE IDEA</span>
-  <h2>Three reasons to open Cars Live every day</h2>
-  <p class="s-lead">Cars Live is a platform, not a single service. People come back for different things, and each one feeds the others.</p>
-  <div class="s-g s-g3">
-    <div class="s-c k"><span class="n">01 · BID</span><h3>Live auctions</h3><p>Owners and dealers put inspected cars up for timed bidding. Buyers bid in the open and the highest bid above reserve wins.</p></div>
-    <div class="s-c"><span class="n">02 · BROWSE</span><h3>New cars every day</h3><p>Fresh listings from owners and dealers across the city, at a fixed price or open to offers, each with its plate, score and report.</p></div>
-    <div class="s-c"><span class="n">03 · WATCH</span><h3>The daily live show</h3><p>Every day on YouTube and in the app: which auctions are live, which cars are on, a host walking around the car. Viewers tap through to bid.</p></div>
+  <span class="s-k">01 · WHY PEOPLE COME</span>
+  <h2>Three reasons to open it every day</h2>
+  <div class="v3">
+    <div class="vt k"><div class="vis"><div class="vbid"><div><span class="tag" style="background:var(--live)"><span class="dot" style="background:#fff"></span><span class="mono tmr">02:14:09</span></span></div>
+      <div><div style="font-size:13px;color:rgba(255,255,255,.6)">2021 Hyundai Creta · current bid</div><div class="fig num livebid">₹9,12,000</div>
+      <div class="vbars"><i style="height:22%"></i><i style="height:30%"></i><i style="height:38%"></i><i style="height:47%"></i><i style="height:55%"></i><i style="height:63%"></i><i style="height:70%"></i><i style="height:78%"></i><i style="height:86%"></i><i style="height:100%"></i></div></div></div></div>
+      <div class="txt"><div class="w">Bid</div><p>Live auctions on inspected cars. Highest bid above reserve wins.</p></div></div>
+    <div class="vt"><div class="vis"><div class="vgrid"><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg" alt=""><span class="plate">KA 05 NB 2210</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png" alt=""><span class="plate">KA 53 MG 1187</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG" alt=""><span class="plate">KA 04 MC 5521</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg" alt=""><span class="plate">KA 51 MK 7743</span></div></div></div>
+      <div class="txt"><div class="w">Browse</div><p>New cars from owners and dealers, every day.</p></div></div>
+    <div class="vt"><div class="vis"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt="" style="filter:brightness(.7)"><span class="tag" style="position:absolute;left:14px;top:14px;background:var(--live)"><span class="dot" style="background:#fff"></span>LIVE</span><span class="vplay"><i data-lucide="play"></i></span></div>
+      <div class="txt"><div class="w">Watch</div><p>A daily live show, in the app and on YouTube.</p></div></div>
   </div>
-  <h2 style="margin-top:72px">What stands behind every car</h2>
-  <div class="s-g s-g3">
-    <div class="s-c"><span class="n">INSPECTION</span><h3>₹2,499, 16 pages</h3><p>An inspector’s report in place of the seller’s word. It gives the listing its verified badge and unlocks bidding.</p></div>
-    <div class="s-c"><span class="n">WARRANTY</span><h3>One year, engine plus</h3><p>A one-year warranty on the engine and the major mechanical parts for inspected cars sold on Cars Live. The exact parts list is to be fixed.</p></div>
-    <div class="s-c"><span class="n">HANDOVER</span><h3>Token held until both confirm</h3><p>The buyer’s token sits with a payment partner until handover. Records are checked and the RC transfer is tracked.</p></div>
+  <div class="vnums">
+    <div><b class="num">16</b><span>page inspection</span><small>₹2,499. Unlocks the badge and bidding.</small></div>
+    <div><b class="num">1 yr</b><span>warranty, engine plus</span><small>On inspected cars sold on Cars Live.</small></div>
+    <div><b class="num">1</b><span>city</span><small>Bengaluru only. Every zone, every car.</small></div>
   </div>
-  <h2 style="margin-top:72px">Who pays, and what they get back</h2>
-  <div class="s-g s-g3">
-    <div class="s-c k"><span class="n">DEALERS</span><h3>A monthly plan, and leads in return</h3><p>Dealers pay to use the system: stock, photos and video, auctions and staff logins. In return every enquiry, offer and bid comes back to them as a lead in one inbox.</p></div>
-    <div class="s-c"><span class="n">OWNERS</span><h3>The inspection</h3><p>Listing is free. Owners pay ₹2,499 when they want the report, the badge and bidding.</p></div>
-    <div class="s-c"><span class="n">ONE CITY</span><h3>Bengaluru, completely</h3><p>No other city is planned. The goal is to cover every zone, get every available car listed, and sell what is listed.</p></div>
-  </div>
-  <div class="s-g s-g3">
-    <div class="s-c"><div class="s-big num">5.9M</div><p style="color:var(--ink);font-size:16px;margin-top:12px">used cars sold in India in FY25</p><p>Forecast to reach 9 to 10 million a year by FY31.</p></div>
-    <div class="s-c"><div class="s-big num">0</div><p style="color:var(--ink);font-size:16px;margin-top:12px">large players let consumers bid</p><p>CARS24, CarDekho and CarTrade keep bidding for dealers. We found no daily live show built around used cars.</p></div>
-    <div class="s-c"><div class="s-big num">1 year</div><p style="color:var(--ink);font-size:16px;margin-top:12px">warranty on an inspected car</p><p>Third-party plans we found in Bengaluru start at 3 months and are sold separately.</p></div>
+</div></section>
+
+<section class="s-sec" id="market"><div class="s-wrap">
+  <span class="s-k">02 · THE GAP</span>
+  <h2>Big market. Nobody does this.</h2>
+  <div class="vch">
+    <div class="ch"><h3>Used cars sold in India, millions a year</h3><p class="cap">FY31 is a forecast of 9 to 10 million</p>
+      <div class="cbars"><div><b class="num">5.9</b><i style="height:59%"></i></div><div><b class="num">6.0</b><i style="height:60%"></i></div><div><b class="num">9.5</b><i class="f" style="height:95%"></i></div></div>
+      <div class="clab"><span>FY25</span><span>FY26</span><span>FY31</span></div></div>
+    <div class="ch"><h3>Who offers what</h3><p class="cap">Filled means yes</p>
+      <table class="mx"><thead><tr><th></th><th>Direct</th><th>Buyers bid</th><th>Inspect</th><th>Warranty</th><th>Live show</th></tr></thead><tbody>
+        <tr><td>CARS24</td><td><i></i></td><td><i></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i></i></td></tr>
+        <tr><td>Spinny</td><td><i></i></td><td><i></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i></i></td></tr>
+        <tr><td>OLX</td><td><i class="y"></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+        <tr><td>CarDekho</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+        <tr><td>Droom</td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i></i></td><td><i></i></td></tr>
+        <tr class="us"><td>Cars Live</td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td></tr>
+      </tbody></table></div>
+    <div class="ch" style="grid-column:1/-1"><h3>What an inspection costs in Bengaluru</h3><p class="cap">At ₹2,499 the report has to look clearly deeper than the cheap ones</p>
+      <div style="margin-top:16px">
+        <div class="hb"><span>GoMechanic</span><i><u style="width:10%"></u></i><span>₹499</span></div>
+        <div class="hb"><span>Droom</span><i><u style="width:11%"></u></i><span>₹549</span></div>
+        <div class="hb"><span>Wisedrive</span><i><u style="width:26%"></u></i><span>₹1,300</span></div>
+        <div class="hb"><span>CARS24</span><i><u style="width:30%"></u></i><span>₹1,499</span></div>
+        <div class="hb us"><span>Cars Live</span><i><u style="width:50%"></u></i><span>₹2,499</span></div>
+        <div class="hb"><span>Local top end</span><i><u style="width:100%"></u></i><span>₹5,000</span></div>
+      </div></div>
   </div>
 </div></section>
 
 <section class="s-sec" id="system"><div class="s-wrap">
-  <span class="s-k">THE SYSTEM</span>
-  <h2>The whole system on one page</h2>
-  <p class="s-lead">Six things people use, one backend that holds the rules, and the outside services it plugs into. Everything anyone does becomes a record in one database, which is why the admin panel can see and control all of it.</p>
-  <div style="margin-top:28px">
-    <div class="s-layer"><div class="lab">What people use</div><div class="s-boxes">
-      <div class="s-box">User app<span>Android and iPhone</span></div><div class="s-box">Website<span>Public listings and search</span></div><div class="s-box">Dealer panel<span>Stock, leads, auctions</span></div><div class="s-box">Inspector app<span>Checklist and photos</span></div><div class="s-box">Admin panel<span>Operations team</span></div><div class="s-box">Live show<span>Daily stream, in app and on YouTube</span></div></div></div>
-    <div class="s-conn"></div>
-    <div class="s-layer"><div class="lab">Cars Live backend</div><div class="s-boxes">
-      <div class="s-box core">Accounts and roles<span>Phone login, identity, permissions</span></div><div class="s-box core">Listings and media<span>Details, photos, video, search</span></div><div class="s-box core">Inspection<span>Booking, checklist, report</span></div><div class="s-box core">Auction engine<span>Timers, bids, reserve, flags</span></div>
-      <div class="s-box core">Deals and money<span>Offers, deposits, tokens, payouts</span></div><div class="s-box core">Messaging<span>Chat, WhatsApp, SMS, push</span></div><div class="s-box core">After sale<span>Transfer, warranty, ratings</span></div><div class="s-box core">Live schedule<span>What is on air, running order, links to bid</span></div><div class="s-box core">Dealer leads<span>Enquiries, offers and bids routed to dealers</span></div><div class="s-box core">Audit log<span>Every bid, edit and admin action</span></div></div></div>
-    <div class="s-conn"></div>
-    <div class="s-layer"><div class="lab">Outside services</div><div class="s-boxes">
-      <div class="s-box ext">Payments<span>Collect, hold, split</span></div><div class="s-box ext">Vehicle records<span>RC, loan, challan</span></div><div class="s-box ext">Identity<span>DigiLocker</span></div><div class="s-box ext">WhatsApp, SMS<span>Alerts and OTP</span></div><div class="s-box ext">Warranty<span>Policies, claims</span></div><div class="s-box ext">Maps<span>Addresses, routing</span></div><div class="s-box ext">YouTube Live<span>The daily stream</span></div></div></div>
-  </div>
+  <span class="s-k">03 · THE JOURNEY</span>
+  <h2>Listing to keys in ten steps</h2>
+  <p class="s-sub">Tap a step. Orange is where money moves.</p>
+  <div class="jr" id="jr"></div>
+  <div class="jd" id="jd"></div>
+</div></section>
 
-  <h2 style="margin-top:72px">Every car moves through the same ten steps</h2>
-  <div class="s-track">
-    <div class="s-st"><span class="n">01</span><b>Draft</b><p>Seller enters the registration number. Details fill in from vehicle records.</p></div>
-    <div class="s-st"><span class="n">02</span><b>Listed</b><p>Live as an unverified listing. Buyers can view and enquire.</p></div>
-    <div class="s-st pay"><span class="n">03 · ₹</span><b>Inspection booked</b><p>Seller pays ₹2,499 and picks a slot.</p></div>
-    <div class="s-st"><span class="n">04</span><b>Inspected</b><p>Report published. Badge, priority, and bidding unlocked.</p></div>
-    <div class="s-st"><span class="n">05</span><b>Selling</b><p>Fixed price, offers or a timed auction.</p></div>
-    <div class="s-st pay"><span class="n">06 · ₹</span><b>Deal agreed</b><p>Offer accepted or auction closes above reserve. Buyer pays a token.</p></div>
-    <div class="s-st pay"><span class="n">07 · ₹</span><b>Handover</b><p>Buyer checks the car against the report, pays the balance, both confirm.</p></div>
-    <div class="s-st"><span class="n">08</span><b>Transfer</b><p>Forms 29 and 30, insurance and loan closure tracked.</p></div>
-    <div class="s-st"><span class="n">09</span><b>Warranty</b><p>The one-year warranty starts at handover. Policy sits in the app.</p></div>
-    <div class="s-st"><span class="n">10</span><b>Closed</b><p>Both sides rate each other. Sale price feeds pricing.</p></div>
-  </div>
-
-  <h2 style="margin-top:72px">What happens in the second after someone taps "Place bid"</h2>
-  <p class="s-lead">Place a bid in the demo above and these steps light up in order.</p>
-  <div class="s-flow" id="bidflow">
-    <div class="s-fl"><b>Buyer taps Place bid</b><p>The app sends the amount and the auction to the server.</p></div>
-    <div class="s-fl k"><b>Server checks the bid</b><p>Deposit held? Raise big enough? Auction still open by the server's clock?</p></div>
-    <div class="s-fl k"><b>Auction row is locked</b><p>Two bids in the same instant are handled one after the other.</p></div>
-    <div class="s-fl k"><b>Bid is written</b><p>Saved with time, bidder and device. Under 2 minutes left, the timer extends.</p></div>
-    <div class="s-fl"><b>Everyone sees it</b><p>New price and timer reach every open screen in under a second.</p></div>
-    <div class="s-fl"><b>The outbid buyer is told</b><p>A WhatsApp message and a push alert with a link back to the car.</p></div>
+<section class="s-sec" id="flow"><div class="s-wrap">
+  <span class="s-k">04 · WHERE THE DATA GOES</span>
+  <h2>Follow one action through the system</h2>
+  <div class="df">
+    <div class="dfbtn" id="dfbtn"></div>
+    <div class="dfcap"><span class="n" id="dfn">1</span><b id="dfc"></b></div>
+    <div class="lane"><span class="ll">PEOPLE USE</span><div class="nodes">
+      <div class="nd" data-n="app"><i data-lucide="smartphone"></i>User app<span class="o"></span></div><div class="nd" data-n="web"><i data-lucide="globe"></i>Website<span class="o"></span></div><div class="nd" data-n="dealer"><i data-lucide="store"></i>Dealer panel<span class="o"></span></div><div class="nd" data-n="insp"><i data-lucide="clipboard-check"></i>Inspector app<span class="o"></span></div><div class="nd" data-n="admin"><i data-lucide="layout-dashboard"></i>Admin panel<span class="o"></span></div><div class="nd" data-n="show"><i data-lucide="radio"></i>Live show<span class="o"></span></div></div></div>
+    <div class="pipe"></div>
+    <div class="lane"><span class="ll">CARS LIVE BACKEND</span><div class="nodes">
+      <div class="nd" data-n="acct"><i data-lucide="user-check"></i>Accounts<span class="o"></span></div><div class="nd" data-n="list"><i data-lucide="car"></i>Listings<span class="o"></span></div><div class="nd" data-n="inspect"><i data-lucide="file-check"></i>Inspection<span class="o"></span></div><div class="nd" data-n="auction"><i data-lucide="gavel"></i>Auction engine<span class="o"></span></div><div class="nd" data-n="money"><i data-lucide="wallet"></i>Deals and money<span class="o"></span></div><div class="nd" data-n="leads"><i data-lucide="inbox"></i>Dealer leads<span class="o"></span></div><div class="nd" data-n="sched"><i data-lucide="calendar-clock"></i>Live schedule<span class="o"></span></div><div class="nd" data-n="msg"><i data-lucide="bell"></i>Messaging<span class="o"></span></div><div class="nd" data-n="log"><i data-lucide="scroll-text"></i>Audit log<span class="o"></span></div></div></div>
+    <div class="pipe"></div>
+    <div class="lane"><span class="ll">OUTSIDE SERVICES</span><div class="nodes">
+      <div class="nd" data-n="pay"><i data-lucide="credit-card"></i>Payments<span class="o"></span></div><div class="nd" data-n="rc"><i data-lucide="search-check"></i>Vehicle records<span class="o"></span></div><div class="nd" data-n="id"><i data-lucide="fingerprint"></i>Identity<span class="o"></span></div><div class="nd" data-n="media"><i data-lucide="image"></i>Photo storage<span class="o"></span></div><div class="nd" data-n="wa"><i data-lucide="message-circle"></i>WhatsApp<span class="o"></span></div><div class="nd" data-n="yt"><i data-lucide="tv"></i>YouTube Live<span class="o"></span></div><div class="nd" data-n="warr"><i data-lucide="shield-check"></i>Warranty<span class="o"></span></div></div></div>
   </div>
 </div></section>
 
 <section class="s-sec" id="stack"><div class="s-wrap">
-  <span class="s-k">THE STACK</span>
-  <h2>What it is built on</h2>
-  <div style="margin-top:28px">
-    <div class="s-layer"><div class="lab">Apps and web</div><div class="s-boxes">
-      <div class="s-box">React Native with Expo<span>User app and inspector app, one codebase for Android and iPhone</span></div><div class="s-box">Next.js<span>Website, dealer panel and admin panel as one web application with roles</span></div><div class="s-box">Vercel<span>Hosting for the website and panels</span></div></div></div>
-    <div class="s-conn"></div>
-    <div class="s-layer"><div class="lab">Backend on Supabase</div><div class="s-boxes">
-      <div class="s-box core">Postgres<span>All records, with access rules per role</span></div><div class="s-box core">Auth<span>Phone number and OTP login</span></div><div class="s-box core">Realtime<span>Live bid and timer updates</span></div><div class="s-box core">Server functions<span>Bid checks, payments, report builder</span></div></div></div>
-    <div class="s-conn"></div>
-    <div class="s-layer"><div class="lab">Connected services</div><div class="s-boxes">
-      <div class="s-box ext">Razorpay or Cashfree<span>Payments with hold and split payouts</span></div><div class="s-box ext">Cloudflare Images and Stream<span>Photo and video storage</span></div><div class="s-box ext">Gridlines, Surepass or IDfy<span>Vehicle records and identity checks</span></div><div class="s-box ext">WhatsApp, MSG91, Firebase<span>Alerts, OTP by SMS, push</span></div></div></div>
+  <span class="s-k">05 · THE STACK</span>
+  <h2>Built on three layers</h2>
+  <div class="slabs">
+    <div class="slab"><div class="t"><b>Apps and web</b><span>What people touch</span></div><div class="techs">
+      <div class="tech"><i data-lucide="smartphone"></i><div>React Native + Expo<small>User and inspector apps, Android and iPhone</small></div></div>
+      <div class="tech"><i data-lucide="globe"></i><div>Next.js<small>Website, dealer panel, admin panel</small></div></div>
+      <div class="tech"><i data-lucide="cloud"></i><div>Vercel<small>Hosting</small></div></div></div></div>
+    <div class="slab k"><div class="t"><b>Supabase backend</b><span>One database, live by default</span></div><div class="techs">
+      <div class="tech"><i data-lucide="database"></i><div>Postgres<small>Every record, role-based access</small></div></div>
+      <div class="tech"><i data-lucide="key-round"></i><div>Auth<small>Phone and OTP login</small></div></div>
+      <div class="tech"><i data-lucide="zap"></i><div>Realtime<small>Live bids and timers</small></div></div>
+      <div class="tech"><i data-lucide="cpu"></i><div>Server functions<small>Bid checks, payments, reports</small></div></div></div></div>
+    <div class="slab"><div class="t"><b>Connected services</b><span>Bought, not built</span></div><div class="techs">
+      <div class="tech"><i data-lucide="credit-card"></i><div>Razorpay or Cashfree<small>Payments, hold and split</small></div></div>
+      <div class="tech"><i data-lucide="image"></i><div>Cloudflare<small>Photos and video</small></div></div>
+      <div class="tech"><i data-lucide="search-check"></i><div>Gridlines or IDfy<small>Vehicle records, identity</small></div></div>
+      <div class="tech"><i data-lucide="message-circle"></i><div>WhatsApp, SMS, push<small>Alerts and OTP</small></div></div>
+      <div class="tech"><i data-lucide="tv"></i><div>YouTube Live<small>The daily show</small></div></div></div></div>
   </div>
-  <div class="s-g s-g3">
-    <div class="s-c"><h3>Why this stack</h3><p>One database with live updates built in, so bidding needs no separate system. Small team, fast to ship, scales by plan.</p></div>
-    <div class="s-c"><h3>Fixed software cost at launch</h3><p>Roughly $100 to $300 a month. Supabase $25, Vercel $20 a seat, Expo from $19, plus media and messaging plans.</p></div>
-    <div class="s-c"><h3>Costs that grow with volume</h3><p>Payments about 2% plus GST. WhatsApp about ₹0.115 an alert. Record checks about ₹4 each.</p></div>
+  <div class="vnums">
+    <div><b class="num">$300</b><span>a month, fixed software at launch</span><small>Upper end. Supabase, Vercel, Expo, media and messaging plans.</small></div>
+    <div><b class="num">2%</b><span>per payment</span><small>Plus GST. Grows with volume, like messages and record checks.</small></div>
+    <div><b class="num">1</b><span>database</span><small>Live updates built in, so bidding needs no separate system.</small></div>
   </div>
+</div></section>
+
+<section class="s-sec" id="money"><div class="s-wrap">
+  <span class="s-k">06 · THE MONEY</span>
+  <h2>Who pays, and where ₹2,499 goes</h2>
+  <div class="ch" style="margin-top:32px"><h3>Who pays Cars Live</h3>
+    <div class="pay4">
+      <div class="k"><i data-lucide="store"></i><b>Dealers</b><span>Monthly plan. Leads, offers and bids come back to them.</span></div>
+      <div><i data-lucide="user"></i><b>Owners</b><span>₹2,499 inspection. Listing is free.</span></div>
+      <div><i data-lucide="trending-up"></i><b>Boosts</b><span>Paid visibility. Price to set.</span></div>
+      <div><i data-lucide="file-text"></i><b>Transfer help</b><span>RC and insurance paperwork. Price to set.</span></div>
+    </div></div>
+  <div class="ch" style="margin-top:16px"><h3>One inspection, split</h3><p class="cap">Illustration at 5 cars a day per inspector, if ₹2,499 includes GST</p>
+    <div class="split"><div style="width:15.3%;background:#8D8A84">GST</div><div style="width:2.4%;background:#5B5954"></div><div style="width:10%;background:var(--live)">Inspector</div><div style="width:72.3%;background:var(--ink)">₹1,809 left</div></div>
+    <div class="legend">
+      <div><i style="background:#8D8A84"></i><div><b>₹381 GST</b><span>18%, if the price includes it</span></div></div>
+      <div><i style="background:#5B5954"></i><div><b>₹59 payment fee</b><span>About 2% plus GST</span></div></div>
+      <div><i style="background:var(--live)"></i><div><b>₹250 inspector</b><span>₹615 at only 2 cars a day</span></div></div>
+      <div><i style="background:var(--ink)"></i><div><b>₹1,809 left</b><span>For travel, reviewer, tools and margin</span></div></div>
+    </div></div>
 </div></section>
 
 <section class="s-sec" id="plan"><div class="s-wrap">
-  <span class="s-k">THE PLAN</span>
-  <h2>Four phases to covering Bengaluru</h2>
-  <div class="s-gantt">
-    <div><b>0 · Define</b><small>Decisions, brand, full designs, checklist</small></div><div class="bar"><i class="l3" style="left:0;width:11.1%">4 wks</i></div>
-    <div><b>1 · Listings and inspection</b><small>Apps, report, dealer and admin panels</small></div><div class="bar"><i style="left:11.1%;width:33.3%">12 weeks · first car listed, inspected and sold</i></div>
-    <div><b>2 · Bidding</b><small>Live auctions, deposits, token hold</small></div><div class="bar"><i class="l2" style="left:44.4%;width:22.2%">8 weeks · auctions close unaided</i></div>
-    <div><b>3 · Live and after sale</b><small>Daily live show, warranty, dealer plans</small></div><div class="bar"><i style="left:66.6%;width:22.2%">8 weeks · first daily live show</i></div>
-    <div><b>4 · All of Bengaluru</b><small>Zone by zone, live show at full schedule</small></div><div class="bar"><i class="l3" style="left:88.8%;width:11.2%">Ongoing</i></div>
-  </div>
-  <div class="s-g s-g3">
-    <div class="s-c"><h3>How Cars Live earns</h3><p>Dealer monthly plans first, then the ₹2,499 inspection, paid boosts and transfer help. A success fee on each sale is still an open question. Dealer plan prices are to be set.</p></div>
-    <div class="s-c"><h3>Before launch</h3><p>Hold buyer money through a licensed payment partner, confirm dealer authorisation rules in Karnataka, decide who carries the one-year warranty, and clear the name.</p></div>
-    <div class="s-c"><h3>Covering Bengaluru</h3><p>Dealers first for depth, then owners through the inspection. Start in a few zones and add the rest until any car in the city can be inspected the same week. The live show brings the buyers.</p></div>
-  </div>
-  <p class="s-hint">Planning estimates at the upper end of each range. The full detail is in the <a href="Cars-Live-Presentation.pdf">presentation PDF</a>.</p>
+  <span class="s-k">07 · THE PLAN</span>
+  <h2>32 weeks to a live city</h2>
+  <div class="gscroll"><div class="s-gantt">
+    <div><b>0 · Define</b><small>Decisions, brand, designs</small></div><div class="bar"><i class="l3" style="left:0;width:11.1%">4 wks</i></div>
+    <div><b>1 · List and inspect</b><small>Apps, report, panels</small></div><div class="bar"><i style="left:11.1%;width:33.3%">12 weeks · first car sold</i></div>
+    <div><b>2 · Bidding</b><small>Auctions, deposits, token</small></div><div class="bar"><i class="l2" style="left:44.4%;width:22.2%">8 weeks · live auctions</i></div>
+    <div><b>3 · Live show</b><small>Stream, warranty, dealer plans</small></div><div class="bar"><i style="left:66.6%;width:22.2%">8 weeks · daily show</i></div>
+    <div><b>4 · All of Bengaluru</b><small>Zone by zone</small></div><div class="bar"><i class="l3" style="left:88.8%;width:11.2%">Ongoing</i></div>
+  </div></div>
+  <p class="s-hint">Upper end of each estimate. Full detail in the <a href="Cars-Live-Presentation.pdf">presentation PDF</a>.</p>
 </div></section>
 
 <section class="s-sec s-dark" id="decide"><div class="s-wrap">
-  <span class="s-k">TO DECIDE</span>
-  <h2>Six decisions that shape everything else</h2>
+  <span class="s-k">08 · TO DECIDE</span>
+  <h2>Six calls to make</h2>
   <div class="s-dec">
     <div><i>01</i><p><b>Are bids binding?</b><span>And what deposit backs them. The plan assumes yes.</span></p></div>
     <div><i>02</i><p><b>What do dealers pay?</b><span>The monthly plan, and whether a success fee sits on top.</span></p></div>
@@ -636,7 +815,7 @@ function init(){
     ends:Date.now()+(2*3600+14*60+9)*1000,paused:false,pausedLeft:0,sim:true,rivalIn:14,closed:false,step:0,reserve:880000,mine:0,
     hist:[750000,780000,805000,822000,838000,851000,862000,874000,883000,892000,898000,902000,907000,912000],
     log:[{t:'21:42:10',w:'Bidder 7',a:912000},{t:'21:36:27',w:'Bidder 5',a:907000},{t:'21:28:03',w:'Bidder 3',a:902000},{t:'21:25:11',w:'Bidder 6',a:898000,flag:'Same device as Bidder 3'},{t:'21:20:49',w:'Bidder 2',a:892000}],
-    sell:{mode:'live'},booked:false};
+    sell:{mode:'live'},booked:false,insp:[{l:'Front left tread depth',v:'3 mm',s:'att'},{l:'Front right tread depth',v:'3 mm',s:'att'},{l:'Rear tyres',v:'6 mm',s:'ok'},{l:'Alloy wheels',v:'Minor scuffs',s:''},{l:'Spare wheel and tools',v:'Check and photograph',s:''}]};
 }
 const left=()=>S.paused?S.pausedLeft:(S.ends-Date.now())/1000;
 let toastT; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -654,7 +833,7 @@ function addBid(who,amt){
 }
 function rival(){const r=['Bidder 2','Bidder 3','Bidder 5','Bidder 7','Bidder 4'].filter(x=>x!==S.leader);addBid(r[Math.floor(Math.random()*r.length)],S.bid+STEP)}
 function closeAuction(){if(S.closed)return;S.closed=true;S.paused=false;S.step=0;render();toast(S.leader===ME?'Auction closed. You won at '+rs(S.bid):'Auction closed. '+S.leader+' won at '+rs(S.bid))}
-let flowT=[]; function flow(){const f=[...document.querySelectorAll('#bidflow .s-fl')];flowT.forEach(clearTimeout);f.forEach(x=>x.classList.remove('hot'));f.forEach((x,i)=>{flowT.push(setTimeout(()=>{f.forEach(y=>y.classList.remove('hot'));x.classList.add('hot')},i*450))});flowT.push(setTimeout(()=>f.forEach(y=>y.classList.remove('hot')),f.length*450+600))}
+let flowT=[]; function flow(){const f=[...document.querySelectorAll('#bidflow .s-fl')];if(!f.length)return;flowT.forEach(clearTimeout);f.forEach(x=>x.classList.remove('hot'));f.forEach((x,i)=>{flowT.push(setTimeout(()=>{f.forEach(y=>y.classList.remove('hot'));x.classList.add('hot')},i*450))});flowT.push(setTimeout(()=>f.forEach(y=>y.classList.remove('hot')),f.length*450+600))}
 
 /* ---------- phone ---------- */
 const ic=(n,c='')=>`<i data-lucide="${n}" class="${c}"></i>`;
@@ -747,6 +926,14 @@ function vLive(){const c=CARS.creta;const up=[['https://thumb.wikimedia.org/wiki
   ${up.map(u=>`<div class="card myb" style="margin-top:0;margin-bottom:8px">${ph({s:u[0]})}<div style="flex:1"><b style="font-weight:500">${u[1]}</b><div class="t2" style="font-size:13px">${u[2]} · ${u[3]}</div></div></div>`).join('')}
   </div>`+tabbar('live')}
 
+function vInspector(){const I=S.insp,done=I.filter(x=>x.s).length;
+  return status+`<div class="ptop" style="background:var(--ink);color:#fff;margin-top:-44px;padding-top:54px"><b>Inspection · KA 03 MX 4521</b></div>
+  <div class="scroll" style="flex-shrink:1">
+  <div style="padding:14px 16px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:500">Step 7 of 16 · Tyres and wheels</b><span class="t3 num">${done} of ${I.length}</span></div><div class="steps" style="padding:8px 0 0">${Array.from({length:16},(_,i)=>`<i class="${i<7?'on':''}"></i>`).join('')}</div></div>
+  <div class="card" style="margin:12px 16px 0">${I.map((x,i)=>`<div class="opt" style="align-items:flex-start"><div style="flex:1"><b>${x.l}</b><small>${x.v}</small></div><div style="display:flex;gap:4px">${[['ok','OK'],['att','Attention'],['fail','Fail']].map(([k,t])=>`<button data-act="mark" data-arg="${i}:${k}" style="height:28px;padding:0 9px;border-radius:7px;font-size:12px;border:1px solid var(--line2);${x.s===k?(k==='ok'?'background:var(--ok);color:#fff;border-color:var(--ok)':k==='att'?'background:var(--warn);color:#fff;border-color:var(--warn)':'background:var(--live);color:#fff;border-color:var(--live)'):''}">${t}</button>`).join('')}</div></div>`).join('')}</div>
+  <div class="card" style="margin:10px 16px 0;padding:12px 14px"><b style="font-weight:500">Required photo 2 of 4</b><div style="display:flex;gap:8px;margin-top:10px">${ph({s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg',z:'78% 62%'},'')}<div data-act="say" data-arg="The camera would open here. A photo is required before the next step" role="button" tabindex="0" style="flex:1;border:1.5px dashed var(--line2);border-radius:10px;display:grid;place-items:center;font-size:13px;color:var(--ink2);min-height:84px">${ic('camera')}</div></div></div>
+  </div><div class="cta" style="margin-top:0"><button class="btn ${done===I.length?'':'off'}" data-act="say" data-arg="Saved on the phone. It syncs when there is signal">Save and next</button></div>`}
+
 function vBids(){const c=CARS.creta,mineLead=S.leader===ME;
   const st=!S.mine?'':S.closed?(mineLead?'<span class="pill lead">Won</span>':'<span class="pill out">Lost</span>'):(mineLead?'<span class="pill lead">Leading</span>':'<span class="pill out">Outbid</span>');
   return status+`<div class="ptop"><b style="font-size:20px">My bids</b></div>
@@ -801,12 +988,13 @@ function dAuction(){const won=S.closed, lead=S.leader===ME?'Bidder 9':S.leader, 
 
 /* ---------- render ---------- */
 function render(){
-  const v={browse:vBrowse,live:vLive,listing:vListing,report:vReport,sell:vSell,bids:vBids}[S.view]||vBrowse;
+  const v={browse:vBrowse,live:vLive,listing:vListing,report:vReport,sell:vSell,bids:vBids,inspector:vInspector}[S.view]||vBrowse;
   $('#phone').innerHTML=v();
   const d=$('#desk');
   if(S.desk==='auction'){d.style.height='872px';d.innerHTML=dAuction()}
   else{d.style.height=S.desk==='today'?'860px':'960px';d.innerHTML=$('#tpl-'+S.desk).innerHTML;d.style.overflow='hidden'}
   document.querySelectorAll('#deskseg button').forEach(b=>b.classList.toggle('on',b.dataset.arg===S.desk));
+  document.querySelectorAll('#phoneseg button').forEach(b=>b.classList.toggle('on',(b.dataset.v||b.dataset.arg)===S.view));
   $('#simbtn').textContent=S.sim?'Pause rival bidders':'Resume rival bidders';
   S.log.forEach(l=>l.isNew=false);
   lucide.createIcons();tick(true);fit();
@@ -822,11 +1010,35 @@ function tick(only){
 }
 function fit(){
   const stage=$('#stage'),w=stage.clientWidth,narrow=innerWidth<=980;
-  const H=narrow?Math.min(844,(w)*844/390):Math.max(480,Math.min(780,innerHeight-190));
+  const H=narrow?844:Math.max(480,Math.min(780,innerHeight-230));
   const ps=Math.min(1,H/844,w/390),pb=$('#phonebox');
   $('#phone').style.transform=`scale(${ps})`;pb.style.width=390*ps+'px';pb.style.height=844*ps+'px';
-  const db=$('#deskbox'),dw=db.clientWidth,dk=$('#desk'),ds=dw/1440;
+  const db=$('#deskbox'),dk=$('#desk');
+  db.style.width=narrow?'820px':'';
+  const ds=db.clientWidth/1440;
   dk.style.transform=`scale(${ds})`;db.style.height=(parseFloat(dk.style.height)||872)*ds+'px';
+}
+/* ---------- journey ---------- */
+const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from vehicle records.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','Transfer','Forms 29 and 30, insurance and loan closure tracked.',0],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
+let JI=0;
+function journey(){
+  $('#jr').innerHTML=JR.map((j,i)=>`<button class="jn ${j[3]?'pay':''} ${i===JI?'on':''}" data-act="jstep" data-arg="${i}"><span class="c">${ic(j[0])}</span><b>${j[1]}</b><small>${pad(i+1)}${j[3]?' · ₹':''}</small></button>`).join('');
+  const j=JR[JI];$('#jd').innerHTML=`<span class="n">${pad(JI+1)}</span><div><b>${j[1]}</b><p>${j[2]}</p></div>`;
+  lucide.createIcons();
+}
+/* ---------- data flow ---------- */
+const SC=[
+ ['A buyer places a bid',[['app','The buyer taps Place bid'],['auction','The auction engine checks the raise and the server clock'],['money','It confirms the deposit is held'],['log','The bid is written to the audit log'],['msg','Messaging pushes the new price to every screen'],['wa','The outbid buyer gets a WhatsApp alert'],['admin','The admin panel shows the bid live']]],
+ ['An owner lists a car',[['app','The owner types the registration number'],['rc','Vehicle records return make, model, owner and loan status'],['list','A listing is created'],['media','Photos and video go to storage'],['admin','Admin reviews and approves'],['web','The car appears on the website and app']]],
+ ['An inspection is booked',[['app','The owner pays ₹2,499'],['pay','The payment partner collects it'],['inspect','A slot is booked and an inspector assigned'],['insp','The inspector completes the checklist with photos'],['admin','A reviewer approves the report'],['list','The listing gets its badge and bidding unlocks'],['wa','The owner is told on WhatsApp']]],
+ ['A dealer gets a lead',[['web','A buyer enquires about a dealer car'],['acct','The buyer is verified by phone'],['leads','The enquiry becomes a lead'],['dealer','It lands in the dealer inbox'],['wa','The salesperson gets a WhatsApp alert']]],
+ ['The live show goes on air',[['sched','The schedule sets the running order'],['show','The host goes live'],['yt','The stream runs on YouTube'],['app','Viewers see the car on air in the app'],['auction','They tap through and bid']]],
+ ['A car is sold',[['auction','The auction closes above reserve'],['money','The winner pays a token'],['pay','The payment partner holds it'],['app','Both sides confirm handover'],['warr','The one-year warranty starts'],['log','Everything is on record']]]];
+let SCI=0,SCT=[];
+function play(i){SCI=i;SCT.forEach(clearTimeout);SCT=[];
+  $('#dfbtn').innerHTML=SC.map((x,k)=>`<button class="${k===i?'on':''}" data-act="scen" data-arg="${k}">${x[0]}</button>`).join('');
+  const nodes=[...document.querySelectorAll('.nd')];nodes.forEach(n=>{n.classList.remove('hit','now');n.querySelector('.o').textContent=''});
+  SC[i][1].forEach((st,k)=>{SCT.push(setTimeout(()=>{nodes.forEach(n=>{if(n.classList.contains('now')){n.classList.remove('now');n.classList.add('hit')}});const n=document.querySelector(`.nd[data-n="${st[0]}"]`);n.classList.remove('hit');n.classList.add('now');n.querySelector('.o').textContent=k+1;$('#dfn').textContent=k+1;$('#dfc').textContent=st[1]},k*1300))});
 }
 const ACT={
   go(a){if(a==='account'){toast('Account, saved cars and documents live here');return}S.view=a;S.photo=0;render()},
@@ -848,13 +1060,19 @@ const ACT={
   unbook(){S.booked=false;render()},
   nextstep(){S.step=Math.min(3,S.step+1);render();toast(['','Token of ₹10,000 held by the payment partner','Viewing confirmed','Handover confirmed by both sides'][S.step])},
   warranty(){toast('1-year engine-plus warranty, valid to December 2027')},
-  say(a){toast(a)}
+  say(a){toast(a)},
+  mark(a){const [i,k]=a.split(':');S.insp[+i].s=S.insp[+i].s===k?'':k;render()},
+  jstep(a){JI=+a;journey()},
+  scen(a){play(+a)}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.arg)}});
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l)return;const el=document.getElementById(l.getAttribute('href').slice(1));if(el){e.preventDefault();el.scrollIntoView();history.replaceState(null,'','#'+el.id)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-act][role=button]')){e.preventDefault();e.target.click()}});
 addEventListener('resize',fit);
-init();render();setInterval(tick,1000);
+init();
+const Q=new URLSearchParams(location.search);if(Q.get('p'))S.view=Q.get('p');if(Q.get('d'))S.desk=Q.get('d');
+render();journey();play(0);setInterval(tick,1000);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play(SCI);o.disconnect()}},{threshold:.4}).observe($('#flow .df'));
 </script>
 </body>
 </html>
