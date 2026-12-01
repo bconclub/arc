@@ -642,12 +642,12 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 <section class="s-sec" id="money"><div class="s-wrap">
   <span class="s-k">6 · The money</span>
   <h2>Who pays, and where ₹2,499 goes</h2>
-  <div class="ch" style="margin-top:32px"><h3>Who pays Cars Live</h3>
+  <div class="ch" style="margin-top:32px"><h3>Who pays Cars Live</h3><p class="cap">The RTO fee is from memory and needs confirming</p>
     <div class="pay4">
       <div class="k"><i data-lucide="store"></i><b>Dealers</b><span>Monthly plan. Leads, offers and bids come back to them.</span></div>
       <div><i data-lucide="user"></i><b>Owners</b><span>₹2,499 inspection. Listing is free.</span></div>
       <div><i data-lucide="trending-up"></i><b>Boosts</b><span>Paid visibility. Price to set.</span></div>
-      <div><i data-lucide="file-text"></i><b>Transfer help</b><span>RC and insurance paperwork. Price to set.</span></div>
+      <div><i data-lucide="file-text"></i><b>RTO transfer</b><span>About ₹10,000. Cars Live does all the RTO work, and nobody has to visit.</span></div>
     </div></div>
   <div class="ch" style="margin-top:16px"><h3>One inspection, split</h3><p class="cap">Illustration at 5 cars a day per inspector, if ₹2,499 includes GST</p>
     <div class="split"><div style="width:15.3%;background:#8D8A84">GST</div><div style="width:2.4%;background:#5B5954"></div><div style="width:10%;background:var(--live)">Inspector</div><div style="width:72.3%;background:var(--ink)">₹1,809 left</div></div>
@@ -869,7 +869,7 @@ function bidPanel(){
       <div class="hist num">${S.log.slice(0,3).map(l=>`<div><span>${l.w}</span><span>${rs(l.a)}</span></div>`).join('')}</div></div>`;
   const won=S.leader===ME;
   if(!won) return `<div class="result"><div class="lab">Auction ended</div><div class="big num" style="margin-top:2px">${rs(S.bid)}</div><p class="t2" style="font-size:13px;margin-top:6px">${S.leader} won this car. Your deposit is released in full.</p></div>`;
-  const steps=[['Pay the token','₹10,000 held by the payment partner until handover','Pay token ₹10,000'],['View the car','Check it against the report within 48 hours','Confirm it matches the report'],['Handover','Pay the balance to the seller, then both confirm','Confirm handover'],['Done','Token released to the seller. RC transfer is tracked and the 1-year warranty has started','']];
+  const steps=[['Pay the token','₹10,000 held by the payment partner until handover','Pay token ₹10,000'],['View the car','Check it against the report within 48 hours','Confirm it matches the report'],['Handover','Pay the balance to the seller, then both confirm','Confirm handover'],['Done','Token released to the seller. Cars Live is doing the RTO transfer, and the 1-year warranty has started','']];
   const st=steps[S.step];
   return `<div class="result"><div class="lab">You won this auction</div><div class="big num" style="margin-top:2px">${rs(S.bid)}</div>
     <div class="steps" style="padding:12px 0 0">${steps.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>
@@ -1028,7 +1028,7 @@ function fit(){
   dk.style.transform=`scale(${ds})`;db.style.height=(parseFloat(dk.style.height)||872)*ds+'px';
 }
 /* ---------- journey ---------- */
-const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from vehicle records.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','Transfer','Forms 29 and 30, insurance and loan closure tracked.',0],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
+const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from vehicle records.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','RTO transfer','Cars Live does the whole RTO transfer for about ₹10,000. Neither side has to visit the RTO.',1],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
 let JI=0;
 function journey(){
   $('#jr').innerHTML=JR.map((j,i)=>`<button class="jn ${j[3]?'pay':''} ${i===JI?'on':''}" data-act="jstep" data-arg="${i}"><span class="c">${ic(j[0])}</span><b>${j[1]}</b><small>${i+1}${j[3]?' · ₹':''}</small></button>`).join('');
@@ -1042,7 +1042,7 @@ const SC=[
  ['An inspection is booked',[['app','The owner pays ₹2,499'],['pay','The payment partner collects it'],['inspect','A slot is booked and an inspector assigned'],['insp','The inspector completes the checklist with photos'],['admin','A reviewer approves the report'],['list','The listing gets its badge and bidding unlocks'],['wa','The owner is told on WhatsApp']]],
  ['A dealer gets a lead',[['web','A buyer enquires about a dealer car'],['acct','The buyer is verified by phone'],['leads','The enquiry becomes a lead'],['dealer','It lands in the dealer inbox'],['wa','The salesperson gets a WhatsApp alert']]],
  ['The live show goes on air',[['sched','The schedule sets the running order'],['show','The host goes live'],['yt','The stream runs on YouTube'],['app','Viewers see the car on air in the app'],['auction','They tap through and bid']]],
- ['A car is sold',[['auction','The auction closes above reserve'],['money','The winner pays a token'],['pay','The payment partner holds it'],['app','Both sides confirm handover'],['warr','The one-year warranty starts'],['log','Everything is on record']]]];
+ ['A car is sold',[['auction','The auction closes above reserve'],['money','The winner pays a token'],['pay','The payment partner holds it'],['app','Both sides confirm handover'],['warr','The one-year warranty starts'],['admin','Cars Live files the RTO transfer for both sides'],['log','Everything is on record']]]];
 let SCI=0,SCT=[];
 function play(i){SCI=i;SCT.forEach(clearTimeout);SCT=[];
   $('#dfbtn').innerHTML=SC.map((x,k)=>`<button class="${k===i?'on':''}" data-act="scen" data-arg="${k}">${x[0]}</button>`).join('');
