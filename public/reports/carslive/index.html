@@ -240,10 +240,10 @@ a{color:inherit}
 .s-bar nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink2);overflow-x:auto;white-space:nowrap}
 .s-bar nav a{text-decoration:none}
 .s-bar nav a:hover{color:var(--ink)}
-.s-k{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.02em;display:block}
+.s-k{font-family:var(--mono);font-size:12px;color:var(--ink3);display:block}
 .s-hero{padding:72px 0 28px}
-.s-hero h1{font-size:clamp(40px,6vw,76px);font-weight:500;letter-spacing:-.035em;line-height:1.02;max-width:17ch;margin-top:14px;text-wrap:balance}
-.s-lead{font-size:20px;color:var(--ink2);max-width:56ch;margin-top:18px;line-height:1.45}
+.s-hero h1{font-size:clamp(40px,6vw,76px);font-weight:500;letter-spacing:-.035em;line-height:1.02;max-width:17ch;margin-top:12px;text-wrap:balance}
+.s-lead{font-size:20px;color:var(--ink2);max-width:52ch;margin-top:16px;line-height:1.45}
 .s-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
 .s-sec{padding:72px 0;border-top:1px solid var(--line)}
 .s-sec h2{font-size:clamp(28px,3.6vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-top:10px;max-width:26ch;text-wrap:balance}
@@ -275,7 +275,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .s-deskcol{flex:1;min-width:0}
 .s-deskbox{position:relative;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg);margin-top:10px}
 .s-deskbox .desk{transform-origin:top left;position:absolute;left:0;top:0;display:flex}
-.s-hint{font-size:13px;color:var(--ink3);margin-top:10px}
+.s-hint{font-size:13px;color:var(--ink3);margin-top:12px}
 [data-act]{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -338,8 +338,8 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 /* ===== v3: visual story + mobile ===== */
 .s-sec h2{font-size:clamp(34px,5.6vw,68px);letter-spacing:-.04em;line-height:1;max-width:15ch}
 .s-sec h2.sm{font-size:clamp(26px,3.4vw,40px);max-width:24ch;line-height:1.08}
-.s-sub{font-size:18px;color:var(--ink2);margin-top:14px;max-width:48ch}
-.s-pick{display:flex;gap:10px;align-items:center;margin-top:14px;min-width:0}
+.s-sub{font-size:18px;color:var(--ink2);margin-top:12px;max-width:48ch}
+.s-pick{display:flex;gap:12px;align-items:center;margin-top:12px;min-width:0}
 .s-pick .lab{font-family:var(--mono);font-size:11px;color:var(--ink3);width:64px;flex:none}
 .s-seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .s-seg::-webkit-scrollbar{display:none}
@@ -354,12 +354,12 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .vt{border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-height:420px;position:relative}
 .vt .vis{flex:1;position:relative;min-height:230px;overflow:hidden}
 .vt .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vt .txt{padding:20px 22px 24px}
+.vt .txt{padding:20px 24px 24px}
 .vt .w{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1}
 .vt p{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.4}
 .vt.k{background:var(--ink);border-color:var(--ink);color:#fff}
 .vt.k p{color:rgba(255,255,255,.7)}
-.vbid{padding:22px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.vbid{padding:24px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
 .vbid .fig{font-size:clamp(34px,4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1}
 .vbars{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:18px}
 .vbars i{flex:1;background:rgba(255,255,255,.22);border-radius:3px 3px 0 0;display:block}
@@ -369,33 +369,33 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .vgrid .plate{position:absolute;left:8px;top:8px;font-size:10px}
 .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:32px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
 /* big numbers band */
-.vnums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px;border-top:1px solid var(--line2)}
+.vnums{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:32px;border-top:1px solid var(--line2)}
 .vnums div{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
 .vnums div:last-child{border:0;margin:0}
 .vnums b{display:block;font-size:clamp(56px,9vw,120px);font-weight:500;letter-spacing:-.05em;line-height:.95}
 .vnums span{display:block;font-size:17px;margin-top:12px;font-weight:500}
 .vnums small{display:block;font-size:14px;color:var(--ink2);margin-top:4px;max-width:30ch}
 /* charts */
-.vch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.vch{display:grid;grid-template-columns:5fr 7fr;gap:16px;margin-top:32px}
 .ch{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
 .ch h3{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
-.ch .cap{font-size:13px;color:var(--ink3);margin-top:6px}
-.cbars{display:flex;align-items:flex-end;gap:16px;height:220px;margin-top:22px;border-bottom:1px solid var(--line2)}
+.ch .cap{font-size:13px;color:var(--ink3);margin-top:4px}
+.cbars{display:flex;align-items:flex-end;gap:16px;height:220px;margin-top:24px;border-bottom:1px solid var(--line2)}
 .cbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
 .cbars i{display:block;width:100%;background:var(--ink);border-radius:6px 6px 0 0}
 .cbars i.f{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,#3a3936 6px 12px)}
-.cbars b{font-size:22px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.cbars b{font-size:22px;font-weight:500;letter-spacing:-.02em;margin-bottom:8px}
 .clab{display:flex;gap:16px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
 .clab span{flex:1;text-align:center}
-.hb{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:14px;padding:7px 0}
+.hb{display:grid;grid-template-columns:120px 1fr 64px;gap:12px;align-items:center;font-size:14px;padding:8px 0}
 .hb i{display:block;height:18px;border-radius:4px;background:var(--sunk);position:relative}
 .hb i u{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ink3)}
 .hb.us{font-weight:500}.hb.us i u{background:var(--live)}
 .hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .mx{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
-.mx th{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink3);padding:6px 4px;text-align:center;border:0}
+.mx th{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink3);padding:8px 4px;text-align:center;border:0}
 .mx th:first-child,.mx td:first-child{text-align:left}
-.mx td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.mx td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}
 .mx tr:last-child td{border:0}
 .mx i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line2)}
 .mx i.y{background:var(--ink);border-color:var(--ink)}
@@ -405,13 +405,13 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .jn{flex:1 0 108px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;scroll-snap-align:start;background:none;padding:0 4px}
 .jn::before{content:"";position:absolute;top:27px;left:-50%;width:100%;height:2px;background:var(--line2);z-index:0}
 .jn:first-child::before{display:none}
-.jn .c{width:56px;height:56px;border-radius:28px;background:var(--surface);border:1.5px solid var(--line2);display:grid;place-items:center;position:relative;z-index:1;transition:all .2s}
+.jn .c{width:56px;height:56px;border-radius:28px;background:var(--surface);border:1.5px solid var(--line2);display:grid;place-items:center;position:relative;z-index:1;transition:background-color .15s ease-out,border-color .15s ease-out}
 .jn.pay .c{border-color:var(--live);color:var(--live-ink)}
-.jn.on .c{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.08)}
+.jn.on .c{background:var(--ink);border-color:var(--ink);color:#fff}
 .jn.pay.on .c{background:var(--live);border-color:var(--live)}
-.jn b{font-size:14px;font-weight:500;margin-top:10px;line-height:1.2}
+.jn b{font-size:14px;font-weight:500;margin-top:12px;line-height:1.2}
 .jn small{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:2px}
-.jd{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;gap:20px;align-items:center;min-height:92px}
+.jd{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;gap:20px;align-items:center;min-height:92px}
 .jd .n{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--ink3);font-variant-numeric:tabular-nums}
 .jd b{font-size:20px;font-weight:500;letter-spacing:-.01em;display:block}
 .jd p{font-size:15px;color:var(--ink2);margin-top:2px}
@@ -424,7 +424,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .dfcap{margin-top:20px;min-height:64px;display:flex;gap:16px;align-items:center}
 .dfcap .n{width:40px;height:40px;border-radius:20px;background:var(--live);display:grid;place-items:center;font-family:var(--mono);font-size:15px;flex:none}
 .dfcap b{font-size:clamp(18px,2.2vw,24px);font-weight:500;letter-spacing:-.01em;line-height:1.2}
-.lane{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-top:10px}
+.lane{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;margin-top:12px}
 .lane .ll{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5)}
 .lane .nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
 .nd{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.62);position:relative;line-height:1.2}
@@ -433,33 +433,33 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .nd.now{background:var(--live);color:#fff;border-color:var(--live);transform:translateY(-2px)}
 .nd .o{position:absolute;right:-6px;top:-8px;width:20px;height:20px;border-radius:10px;background:var(--ink);border:1px solid #fff;color:#fff;font-family:var(--mono);font-size:10.5px;display:none;place-items:center}
 .nd.hit .o,.nd.now .o{display:grid}
-.pipe{height:22px;margin-left:124px;border-left:1px dashed rgba(255,255,255,.25);position:relative}
+.pipe{height:20px;margin-left:124px;border-left:1px dashed rgba(255,255,255,.25);position:relative}
 /* stack slabs */
-.slabs{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+.slabs{margin-top:32px;display:flex;flex-direction:column;gap:12px}
 .slab{border-radius:20px;padding:24px;display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line)}
 .slab.k{background:var(--ink);color:#fff;border-color:var(--ink)}
 .slab .t b{font-size:26px;font-weight:500;letter-spacing:-.02em;display:block;line-height:1.1}
 .slab .t span{font-size:13.5px;color:var(--ink2);display:block;margin-top:6px}
 .slab.k .t span{color:rgba(255,255,255,.6)}
 .techs{display:flex;flex-wrap:wrap;gap:8px}
-.tech{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);font-size:16px;font-weight:500}
+.tech{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);font-size:16px;font-weight:500}
 .slab.k .tech{border-color:rgba(255,255,255,.22)}
 .tech small{display:block;font-weight:400;font-size:12.5px;color:var(--ink2)}
 .slab.k .tech small{color:rgba(255,255,255,.6)}
 .tech svg{width:20px;height:20px}
 /* money */
-.split{display:flex;height:64px;border-radius:12px;overflow:hidden;margin-top:22px}
+.split{display:flex;height:64px;border-radius:12px;overflow:hidden;margin-top:24px}
 .split div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;font-size:14px}
-.legend div{display:flex;gap:10px;align-items:flex-start}
+.legend div{display:flex;gap:8px;align-items:flex-start}
 .legend i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:4px}
 .legend b{font-weight:500;display:block}
 .legend span{color:var(--ink2);font-size:13px}
-.pay4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-.pay4 div{border-radius:16px;border:1px solid var(--line);padding:18px;background:var(--bg)}
+.pay4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.pay4 div{border-radius:16px;border:1px solid var(--line);padding:20px;background:var(--bg)}
 .pay4 div.k{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pay4 svg{width:22px;height:22px}
-.pay4 b{display:block;font-size:19px;font-weight:500;margin-top:14px;letter-spacing:-.01em;line-height:1.15}
+.pay4 b{display:block;font-size:19px;font-weight:500;margin-top:12px;letter-spacing:-.01em;line-height:1.15}
 .pay4 span{font-size:13.5px;color:var(--ink2);display:block;margin-top:4px}
 .pay4 div.k span{color:rgba(255,255,255,.65)}
 .gscroll{overflow-x:auto}
@@ -491,6 +491,16 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
   .s-wrap{padding:0 16px}
   .s-gantt{grid-template-columns:1fr}
 }
+.s-seg{border-radius:10px}.s-seg button{border-radius:8px}
+.s-ctl .btn.sm{border-radius:10px}
+.dfbtn button{border-radius:10px}
+.s-dec i{color:rgba(255,255,255,.5)}
+.insp svg,.facts svg,.inv .foot svg,.inspcard li svg,.tech svg,.pay4 svg{width:16px;height:16px}
+.title,.card .title{letter-spacing:0}
+.hist.livehist{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:rgba(255,255,255,.72)}
+.hist.livehist div{display:flex;justify-content:space-between}
+.hist.livehist div:first-child{color:#fff}
+@media (max-width:980px){.s-bar nav a:not(:first-child):not(:last-child){display:inline}.s-bar nav{gap:16px}.vch{grid-template-columns:1fr}.vnums{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -502,15 +512,15 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 
 <main>
 <section class="s-hero"><div class="s-wrap">
-  <span class="s-k">BENGALURU ONLY · WORKING CONCEPT · DECEMBER 2026</span>
+  <span class="s-k">Bengaluru only · working concept · December 2026</span>
   <h1>Bengaluru’s used cars, live every day</h1>
-  <p class="s-lead">Cars Live is the place Bengaluru opens to bid on a car, see what came in today and watch the day’s auctions live. Owners and dealers sell directly to buyers, and every car on it is backed by an inspection and a one-year warranty. Below is a working walkthrough.</p>
+  <p class="s-lead">Bid on a car, see what came in today, or watch the day’s auctions live. Every car is backed by an inspection and a one-year warranty.</p>
   <div class="s-cta"><a class="btn" href="#demo">Open the live demo</a><a class="btn ghost" href="#flow">See where the data goes</a></div>
 </div></section>
 
 <section class="s-sec" id="demo" style="padding-top:28px;scroll-margin-top:56px"><div class="s-wrap">
   <div class="s-demohead">
-    <div><span class="s-k">LIVE DEMO · 10 SCREENS</span><h2 class="sm" style="margin-top:6px">Tap around. Every screen works.</h2></div>
+    <div><span class="s-k">Live demo · 10 screens</span><h2 class="sm" style="margin-top:6px">Tap around, every screen works</h2></div>
     <div class="s-ctl">
       <button class="btn ghost sm" data-act="rival">Rival bids now</button>
       <button class="btn ghost sm" data-act="final">Final 2 minutes</button>
@@ -519,9 +529,9 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
       <button class="btn ghost sm" data-act="reset">Reset</button>
     </div>
   </div>
-  <div class="s-pick"><span class="lab">PHONE</span><div class="s-seg" id="phoneseg">
+  <div class="s-pick"><span class="lab">Phone</span><div class="s-seg" id="phoneseg">
     <button data-act="go" data-arg="browse">Browse</button><button data-act="go" data-arg="live">Live show</button><button data-act="open" data-arg="creta" data-v="listing">Car and bidding</button><button data-act="go" data-arg="report">Inspection report</button><button data-act="go" data-arg="sell">Sell a car</button><button data-act="go" data-arg="bids">My bids</button><button data-act="go" data-arg="inspector">Inspector app</button></div></div>
-  <div class="s-pick"><span class="lab">DESKTOP</span><div class="s-seg" id="deskseg"><button data-act="desk" data-arg="auction">Admin · Auction control</button><button data-act="desk" data-arg="today">Admin · Today</button><button data-act="desk" data-arg="dealer">Dealer · Inventory</button></div></div>
+  <div class="s-pick"><span class="lab">Desktop</span><div class="s-seg" id="deskseg"><button data-act="desk" data-arg="auction">Admin · Auction control</button><button data-act="desk" data-arg="today">Admin · Today</button><button data-act="desk" data-arg="dealer">Dealer · Inventory</button></div></div>
   <div class="s-stage" id="stage">
     <div class="s-phonebox" id="phonebox"><div class="phone" id="phone"></div></div>
     <div class="s-deskcol">
@@ -532,28 +542,27 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </div></section>
 
 <section class="s-sec" id="idea"><div class="s-wrap">
-  <span class="s-k">01 · WHY PEOPLE COME</span>
+  <span class="s-k">1 · Why people come</span>
   <h2>Three reasons to open it every day</h2>
   <div class="v3">
     <div class="vt k"><div class="vis"><div class="vbid"><div><span class="tag" style="background:var(--live)"><span class="dot" style="background:#fff"></span><span class="mono tmr">02:14:09</span></span></div>
       <div><div style="font-size:13px;color:rgba(255,255,255,.6)">2021 Hyundai Creta · current bid</div><div class="fig num livebid">₹9,12,000</div>
-      <div class="vbars"><i style="height:22%"></i><i style="height:30%"></i><i style="height:38%"></i><i style="height:47%"></i><i style="height:55%"></i><i style="height:63%"></i><i style="height:70%"></i><i style="height:78%"></i><i style="height:86%"></i><i style="height:100%"></i></div></div></div></div>
+      <div class="hist num livehist" style="margin-top:16px"></div></div></div></div>
       <div class="txt"><div class="w">Bid</div><p>Live auctions on inspected cars. Highest bid above reserve wins.</p></div></div>
     <div class="vt"><div class="vis"><div class="vgrid"><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg" alt=""><span class="plate">KA 05 NB 2210</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png" alt=""><span class="plate">KA 53 MG 1187</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG" alt=""><span class="plate">KA 04 MC 5521</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg" alt=""><span class="plate">KA 51 MK 7743</span></div></div></div>
-      <div class="txt"><div class="w">Browse</div><p>New cars from owners and dealers, every day.</p></div></div>
-    <div class="vt"><div class="vis"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt="" style="filter:brightness(.7)"><span class="tag" style="position:absolute;left:14px;top:14px;background:var(--live)"><span class="dot" style="background:#fff"></span>LIVE</span><span class="vplay"><i data-lucide="play"></i></span></div>
-      <div class="txt"><div class="w">Watch</div><p>A daily live show, in the app and on YouTube.</p></div></div>
+      <div class="txt"><div class="w">Browse</div><p>New cars from owners and dealers, every day</p></div></div>
+    <div class="vt"><div class="vis"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt="" style="filter:brightness(.7)"><span class="tag" style="position:absolute;left:14px;top:14px;background:var(--live)"><span class="dot" style="background:#fff"></span>Live</span><span class="vplay"><i data-lucide="play"></i></span></div>
+      <div class="txt"><div class="w">Watch</div><p>A daily live show, in the app and on YouTube</p></div></div>
   </div>
   <div class="vnums">
     <div><b class="num">16</b><span>page inspection</span><small>₹2,499. Unlocks the badge and bidding.</small></div>
-    <div><b class="num">1 yr</b><span>warranty, engine plus</span><small>On inspected cars sold on Cars Live.</small></div>
-    <div><b class="num">1</b><span>city</span><small>Bengaluru only. Every zone, every car.</small></div>
+    <div><b class="num">1 yr</b><span>warranty, engine plus</span><small>On inspected cars sold on Cars Live</small></div>
   </div>
 </div></section>
 
 <section class="s-sec" id="market"><div class="s-wrap">
-  <span class="s-k">02 · THE GAP</span>
-  <h2>Big market. Nobody does this.</h2>
+  <span class="s-k">2 · The gap</span>
+  <h2>No large player offers all five</h2>
   <div class="vch">
     <div class="ch"><h3>Used cars sold in India, millions a year</h3><p class="cap">FY31 is a forecast of 9 to 10 million</p>
       <div class="cbars"><div><b class="num">5.9</b><i style="height:59%"></i></div><div><b class="num">6.0</b><i style="height:60%"></i></div><div><b class="num">9.5</b><i class="f" style="height:95%"></i></div></div>
@@ -580,7 +589,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </div></section>
 
 <section class="s-sec" id="system"><div class="s-wrap">
-  <span class="s-k">03 · THE JOURNEY</span>
+  <span class="s-k">3 · The journey</span>
   <h2>Listing to keys in ten steps</h2>
   <p class="s-sub">Tap a step. Orange is where money moves.</p>
   <div class="jr" id="jr"></div>
@@ -588,24 +597,24 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </div></section>
 
 <section class="s-sec" id="flow"><div class="s-wrap">
-  <span class="s-k">04 · WHERE THE DATA GOES</span>
+  <span class="s-k">4 · Where the data goes</span>
   <h2>Follow one action through the system</h2>
   <div class="df">
     <div class="dfbtn" id="dfbtn"></div>
     <div class="dfcap"><span class="n" id="dfn">1</span><b id="dfc"></b></div>
-    <div class="lane"><span class="ll">PEOPLE USE</span><div class="nodes">
+    <div class="lane"><span class="ll">People use</span><div class="nodes">
       <div class="nd" data-n="app"><i data-lucide="smartphone"></i>User app<span class="o"></span></div><div class="nd" data-n="web"><i data-lucide="globe"></i>Website<span class="o"></span></div><div class="nd" data-n="dealer"><i data-lucide="store"></i>Dealer panel<span class="o"></span></div><div class="nd" data-n="insp"><i data-lucide="clipboard-check"></i>Inspector app<span class="o"></span></div><div class="nd" data-n="admin"><i data-lucide="layout-dashboard"></i>Admin panel<span class="o"></span></div><div class="nd" data-n="show"><i data-lucide="radio"></i>Live show<span class="o"></span></div></div></div>
     <div class="pipe"></div>
-    <div class="lane"><span class="ll">CARS LIVE BACKEND</span><div class="nodes">
+    <div class="lane"><span class="ll">Cars Live backend</span><div class="nodes">
       <div class="nd" data-n="acct"><i data-lucide="user-check"></i>Accounts<span class="o"></span></div><div class="nd" data-n="list"><i data-lucide="car"></i>Listings<span class="o"></span></div><div class="nd" data-n="inspect"><i data-lucide="file-check"></i>Inspection<span class="o"></span></div><div class="nd" data-n="auction"><i data-lucide="gavel"></i>Auction engine<span class="o"></span></div><div class="nd" data-n="money"><i data-lucide="wallet"></i>Deals and money<span class="o"></span></div><div class="nd" data-n="leads"><i data-lucide="inbox"></i>Dealer leads<span class="o"></span></div><div class="nd" data-n="sched"><i data-lucide="calendar-clock"></i>Live schedule<span class="o"></span></div><div class="nd" data-n="msg"><i data-lucide="bell"></i>Messaging<span class="o"></span></div><div class="nd" data-n="log"><i data-lucide="scroll-text"></i>Audit log<span class="o"></span></div></div></div>
     <div class="pipe"></div>
-    <div class="lane"><span class="ll">OUTSIDE SERVICES</span><div class="nodes">
+    <div class="lane"><span class="ll">Outside services</span><div class="nodes">
       <div class="nd" data-n="pay"><i data-lucide="credit-card"></i>Payments<span class="o"></span></div><div class="nd" data-n="rc"><i data-lucide="search-check"></i>Vehicle records<span class="o"></span></div><div class="nd" data-n="id"><i data-lucide="fingerprint"></i>Identity<span class="o"></span></div><div class="nd" data-n="media"><i data-lucide="image"></i>Photo storage<span class="o"></span></div><div class="nd" data-n="wa"><i data-lucide="message-circle"></i>WhatsApp<span class="o"></span></div><div class="nd" data-n="yt"><i data-lucide="tv"></i>YouTube Live<span class="o"></span></div><div class="nd" data-n="warr"><i data-lucide="shield-check"></i>Warranty<span class="o"></span></div></div></div>
   </div>
 </div></section>
 
 <section class="s-sec" id="stack"><div class="s-wrap">
-  <span class="s-k">05 · THE STACK</span>
+  <span class="s-k">5 · The stack</span>
   <h2>Built on three layers</h2>
   <div class="slabs">
     <div class="slab"><div class="t"><b>Apps and web</b><span>What people touch</span></div><div class="techs">
@@ -627,12 +636,11 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
   <div class="vnums">
     <div><b class="num">$300</b><span>a month, fixed software at launch</span><small>Upper end. Supabase, Vercel, Expo, media and messaging plans.</small></div>
     <div><b class="num">2%</b><span>per payment</span><small>Plus GST. Grows with volume, like messages and record checks.</small></div>
-    <div><b class="num">1</b><span>database</span><small>Live updates built in, so bidding needs no separate system.</small></div>
   </div>
 </div></section>
 
 <section class="s-sec" id="money"><div class="s-wrap">
-  <span class="s-k">06 · THE MONEY</span>
+  <span class="s-k">6 · The money</span>
   <h2>Who pays, and where ₹2,499 goes</h2>
   <div class="ch" style="margin-top:32px"><h3>Who pays Cars Live</h3>
     <div class="pay4">
@@ -652,7 +660,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </div></section>
 
 <section class="s-sec" id="plan"><div class="s-wrap">
-  <span class="s-k">07 · THE PLAN</span>
+  <span class="s-k">7 · The plan</span>
   <h2>32 weeks to a live city</h2>
   <div class="gscroll"><div class="s-gantt">
     <div><b>0 · Define</b><small>Decisions, brand, designs</small></div><div class="bar"><i class="l3" style="left:0;width:11.1%">4 wks</i></div>
@@ -665,7 +673,7 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </div></section>
 
 <section class="s-sec s-dark" id="decide"><div class="s-wrap">
-  <span class="s-k">08 · TO DECIDE</span>
+  <span class="s-k">8 · To decide</span>
   <h2>Six calls to make</h2>
   <div class="s-dec">
     <div><i>01</i><p><b>Are bids binding?</b><span>And what deposit backs them. The plan assumes yes.</span></p></div>
@@ -916,7 +924,7 @@ function vLive(){const c=CARS.creta;const up=[['https://thumb.wikimedia.org/wiki
   return status+`<div class="ptop"><b style="font-size:20px">Live</b><span class="t3" style="margin-left:auto;font-size:13px">Every day, 8 pm</span></div>
   <div class="scroll" style="flex-shrink:1">
   <div class="card" style="margin:4px 16px 0" data-act="say" data-arg="The live stream would play here, in the app and on YouTube" role="button" tabindex="0">
-    <div class="photo" style="height:196px"><img src="${c.photos[0].s}" alt="" style="filter:brightness(.72)"><span class="tl tag" style="background:var(--live)"><span class="dot" style="background:#fff"></span>LIVE</span><span class="tr tag">${ic('eye')}1,204 watching</span>
+    <div class="photo" style="height:196px"><img src="${c.photos[0].s}" alt="" style="filter:brightness(.72)"><span class="tl tag" style="background:var(--live)"><span class="dot" style="background:#fff"></span>Live</span><span class="tr tag">${ic('eye')}1,204 watching</span>
       <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)">${ic('play')}</span>
       <span class="tag" style="position:absolute;left:10px;bottom:10px">Host walkaround · Creta SX(O)</span></div>
     <div class="body" style="padding:12px 14px 14px"><div class="title">Tonight on Cars Live</div><div class="meta">6 cars on air · 31 auctions open across the city</div></div></div>
@@ -1004,6 +1012,7 @@ function tick(only){
   document.querySelectorAll('.tmr').forEach(e=>{if(t!==null&&e.textContent!=='Closed'&&e.textContent!=='Ended')e.textContent=S.paused?'Paused':t});
   document.querySelectorAll('.livebid').forEach(e=>e.textContent=rs(S.bid));
   document.querySelectorAll('.livecount').forEach(e=>e.textContent=S.count);
+  document.querySelectorAll('.livehist').forEach(e=>e.innerHTML=S.log.slice(0,3).map(l=>`<div><span>${l.w}</span><span>${rs(l.a)}</span></div>`).join(''));
   if(only===true||S.closed||S.paused)return;
   if(left()<=0){closeAuction();return}
   if(S.sim&&S.bid<960000){S.rivalIn--;if(S.rivalIn<=0)rival()}
@@ -1022,8 +1031,8 @@ function fit(){
 const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from vehicle records.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','Transfer','Forms 29 and 30, insurance and loan closure tracked.',0],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
 let JI=0;
 function journey(){
-  $('#jr').innerHTML=JR.map((j,i)=>`<button class="jn ${j[3]?'pay':''} ${i===JI?'on':''}" data-act="jstep" data-arg="${i}"><span class="c">${ic(j[0])}</span><b>${j[1]}</b><small>${pad(i+1)}${j[3]?' · ₹':''}</small></button>`).join('');
-  const j=JR[JI];$('#jd').innerHTML=`<span class="n">${pad(JI+1)}</span><div><b>${j[1]}</b><p>${j[2]}</p></div>`;
+  $('#jr').innerHTML=JR.map((j,i)=>`<button class="jn ${j[3]?'pay':''} ${i===JI?'on':''}" data-act="jstep" data-arg="${i}"><span class="c">${ic(j[0])}</span><b>${j[1]}</b><small>${i+1}${j[3]?' · ₹':''}</small></button>`).join('');
+  const j=JR[JI];$('#jd').innerHTML=`<span class="n">${JI+1}</span><div><b>${j[1]}</b><p>${j[2]}</p></div>`;
   lucide.createIcons();
 }
 /* ---------- data flow ---------- */
