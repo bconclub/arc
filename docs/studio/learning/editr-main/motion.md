@@ -73,3 +73,21 @@ The flat tile version above was rejected. What replaced it:
   use only the clean seconds, stretched up to ~1.2x.
 - Edit-script trap: when cueing cuts from Whisper word times, a common word ("the") matches the first occurrence. Pick
   the nth occurrence explicitly for the cue you mean.
+
+
+## Motion Graphics Skill Pack (charlie947/motion-graphics-skills, MIT, read 2026-12-02)
+Markdown-only skills (no code), same method as ours: one HTML file, `window.seek(t)`, frames to MP4. Rules worth keeping:
+- **Premium = one object changing shape** (button to player, card to workspace, bars to line, dots to logo). A fade from
+  one picture to the next looks cheap. Leave a faint ghost of the start state so the eye follows the change.
+- **Stagger by a beat** (rows, letters, cards each start a fraction later); everything moving together reads as a slide.
+- **Something small stays alive in every hold** (cursor, progress tick, second wave of light).
+- **Springs, not tweens** for UI that opens and closes; compute motion from film start so a re-open continues from where it is.
+- **Typing only inside the product's input box**, never typewriter headlines. Glass UI panels with soft depth for product surfaces.
+- **Build the first 10 s in two or three styles, pick one, then build the rest.** No two beats share a layout.
+- **Every number on screen traces to a source**; sample numbers carry an "example" label on the frame.
+- Load fonts before `seek(0)` (frame 0 can paint in a fallback font). CTA holds 3 s or more.
+- Their 16 effect recipes (skills/motion-effects/references/effects.md): button to player, search to results, card to
+  workspace, tabs to panels, chart morph, dashboard zoom, spring stack, magnetic dock, masked type, elastic type, text to
+  layout, image reveal, perspective shift, glass focus, flowing paths, particle logo. 8 s loop: move 0-2.2, hold to 6.6, return by 8.
+- PROXe brand film v03 plan from it: card-to-workspace (lead card opens into the Dialer), dashboard zoom (one KPI lifts
+  out of Team), flowing paths (channels into one list), particle logo end card, glass panels.
