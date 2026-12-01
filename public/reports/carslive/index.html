@@ -606,6 +606,72 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .mini .was{font-size:12px;color:var(--ink3);text-decoration:line-through;margin-left:6px;font-weight:400}
 .phone .dtag{height:22px;font-size:11px;padding:0 8px;border-radius:6px}
 @media (max-width:980px){.dc{flex-basis:264px}.dc .photo{height:168px}}
+
+/* ===== v8: white, orange and charcoal, frosted glass over soft gradients ===== */
+:root{--bg:#F6F6F8;--surface:#FFFFFF;--sunk:#ECECEF;--ink:#0F1014;--ink2:#565A63;--ink3:#8C9099;
+  --line:rgba(15,16,20,.08);--line2:rgba(15,16,20,.16);
+  --brand:#F2591F;--brand-deep:#C9400E;--brand-soft:#FFEDE4;
+  --grad:linear-gradient(135deg,#FF9A5C 0%,#F2591F 48%,#C9400E 100%);
+  --glow:radial-gradient(120% 140% at 100% 0%,rgba(255,122,61,.42),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,122,61,.16),transparent 60%),#0F1014;
+  --glass:rgba(255,255,255,.62)}
+html{background:#F6F6F8}
+body{background:
+  radial-gradient(900px 620px at 100% 0%,rgba(255,138,76,.26),transparent 62%),
+  radial-gradient(760px 560px at 0% 38%,rgba(255,196,160,.30),transparent 62%),
+  radial-gradient(820px 600px at 100% 78%,rgba(255,154,92,.20),transparent 62%),
+  #F6F6F8;background-attachment:fixed}
+.s-bar{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+/* hero: light, gradient mesh, glass card */
+.s-hero{background:transparent;color:var(--ink);position:relative;overflow:hidden}
+.s-hero::before{content:"";position:absolute;inset:0;z-index:0;background:
+  radial-gradient(58% 80% at 88% 18%,rgba(255,122,61,.62),transparent 62%),
+  radial-gradient(46% 70% at 62% 96%,rgba(255,200,166,.85),transparent 62%),
+  radial-gradient(38% 60% at 104% 104%,rgba(15,16,20,.30),transparent 62%),
+  radial-gradient(40% 50% at 0% 0%,rgba(255,255,255,.9),transparent 70%)}
+.s-hero>.s-wrap{position:relative;z-index:1}
+.s-hero .s-k{color:var(--ink3)}
+.s-hero .s-lead{color:var(--ink2)}
+.s-hero .btn{background:var(--grad);color:#fff}
+.s-hero .btn.ghost{background:var(--glass);color:var(--ink);border-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hstats div b{color:var(--ink)}
+.hstats div span{color:var(--ink2)}
+.hcard{background:rgba(255,255,255,.5);color:var(--ink);border:1px solid rgba(255,255,255,.85);box-shadow:0 40px 70px -36px rgba(201,64,14,.55),0 0 0 1px rgba(255,255,255,.4) inset;-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);padding:10px}
+.hcard .photo{border-radius:16px}
+.hb2{padding:16px 14px 14px}
+.hl{color:var(--ink2)}
+.hist.livehist{border-top-color:var(--line);color:var(--ink2)}
+.hist.livehist div:first-child{color:var(--ink)}
+.dc.k .hist.livehist,.vt.k .hist.livehist{color:rgba(255,255,255,.72)}
+/* gradient accents */
+.phone .btn:not(.ghost),.desk .btn:not(.ghost),.btn.live,.hcard .btn.live,.timer,.lbanner,.dtag.hot,.dfcap .n,.nd.now,.jn.on .c,.dc.of.o1,.s-seg button.on{background:var(--grad);border-color:transparent;color:#fff}
+.vnums{background:var(--grad);position:relative;overflow:hidden;border-radius:28px}
+.vnums::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 12% 0%,rgba(255,255,255,.34),transparent 60%),radial-gradient(40% 90% at 100% 100%,rgba(15,16,20,.28),transparent 60%);pointer-events:none}
+.vnums>div{position:relative}
+/* charcoal blocks with an orange glow */
+.df,.s-dark,.bidcard,.abid,.dc.k,.slab.k,.pay4 div.k,.dc.of.o2,.dc.of.o4,.cats span.on,.iconbtn{background:var(--glow);border-color:transparent}
+.nd{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nd.hit{background:rgba(255,255,255,.94)}
+.dfbtn button{background:rgba(255,255,255,.06)}
+.dfbtn button.on{background:#fff}
+.dc.of.o3{background:var(--glass);color:var(--ink);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.dc.of.o3 p,.dc.of.o3 small{color:var(--ink2)}
+.dc.of.o3 .big{color:var(--brand-deep)}
+/* frosted cards on the page */
+.ch,.dc:not(.k):not(.of),.slab:not(.k),.jd,.s-c:not(.k),.pay4 div:not(.k),.s-seg{background:var(--glass);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 18px 40px -28px rgba(15,16,20,.35)}
+.jn .c{background:rgba(255,255,255,.8)}
+.s-seg{box-shadow:none}
+.s-sec{border-top-color:rgba(15,16,20,.06)}
+/* phone: light with a warm glow */
+.phone{background:radial-gradient(120% 34% at 100% 0%,rgba(255,138,76,.34),transparent 62%),radial-gradient(90% 30% at 0% 100%,rgba(255,196,160,.35),transparent 62%),#F6F6F8}
+.phone .card,.phone .field,.phone .specs,.phone .rowlink,.phone .result{background:rgba(255,255,255,.78);border-color:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 24px -18px rgba(15,16,20,.3)}
+.tabbar,.bidbar{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.cats span{background:rgba(255,255,255,.78);border-color:rgba(255,255,255,.95)}
+.s-deskbox{background:#F6F6F8;border-color:rgba(255,255,255,.9);box-shadow:0 30px 60px -40px rgba(15,16,20,.4)}
+.desk{background:radial-gradient(70% 50% at 100% 0%,rgba(255,138,76,.16),transparent 62%),#F6F6F8}
+.cbars i.f{background:var(--grad)}
+.hb.us i u{background:var(--grad)}
+.split div:nth-child(3){background:var(--grad)}
+@media (max-width:980px){.s-hero::before{background:radial-gradient(90% 46% at 100% 0%,rgba(255,122,61,.55),transparent 62%),radial-gradient(90% 40% at 0% 100%,rgba(255,200,166,.85),transparent 62%),radial-gradient(60% 30% at 100% 100%,rgba(15,16,20,.26),transparent 62%)}}
 </style>
 </head>
 <body>
@@ -1026,7 +1092,7 @@ function vSell(){const c=CARS.creta,m=S.sell.mode,live=m==='live';
   <div class="flabel">Asking price</div>
   <div class="card price"><b class="num">₹9,40,000</b><span class="t2" style="font-size:12px">Similar cars sold at ₹8.9L to ₹9.6L</span></div>
   <div class="flabel">How do you want to sell</div>
-  <div class="card opts">${[['fixed','Fixed price','Buyers pay the asking price'],['offers','Accept offers','Buyers can offer below asking'],['live','Live bidding','Runs 5 days · needs an inspection']].map(([k,t,d])=>`<div class="opt ${m===k?'on':''}" data-act="mode" data-arg="${k}" role="button" tabindex="0"><span class="radio"></span><div style="flex:1"><b>${t}</b><small>${d}</small></div>${k==='live'?'<span class="dot live"></span>':''}</div>`).join('')}</div>
+  <div class="card opts">${[['fixed','Fixed price','Buyers pay the asking price'],['offers','Accept offers','Buyers can offer below asking'],['live','Live auction','Any owner can run one · 5 days · needs an inspection']].map(([k,t,d])=>`<div class="opt ${m===k?'on':''}" data-act="mode" data-arg="${k}" role="button" tabindex="0"><span class="radio"></span><div style="flex:1"><b>${t}</b><small>${d}</small></div>${k==='live'?'<span class="dot live"></span>':''}</div>`).join('')}</div>
   <div class="card inspcard"><div class="top"><b style="font-weight:500">Inspection${live?'':' (optional)'}</b><b class="num" style="font-weight:500">₹2,499</b></div>
     <ul><li>${ic('check')}16-page report with photos</li><li>${ic('check')}Verified badge on your listing</li><li>${ic('check')}Priority placement${live?' in bidding':' in search'}</li></ul>
     <div class="slot"><span>Sat 5 Dec · 10:00 am · your address</span><span class="act">Change</span></div></div>
@@ -1160,7 +1226,7 @@ const DEALS={
   ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2023_Mahindra_XUV700_AX7L_rear.jpg/960px-2023_Mahindra_XUV700_AX7L_rear.jpg','KA 41 MD 3075','2022 Mahindra XUV700 AX5','29,400 km · Petrol AT · Inspected 9.0',50000,1725000],
   ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','KA 04 MC 5521','2016 Maruti Swift VDi','78,400 km · Diesel',25000,410000],
   ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Maruti_Suzuki_Swift_4456.JPG/960px-Maruti_Suzuki_Swift_4456.JPG','KA 50 MA 9981','2015 Maruti Swift ZXi','84,100 km · Petrol',25000,360000]]},
- live:{l:'Live now',i:'radio',n:'Auctions running right now',c:[
+ live:{l:'Live now',i:'radio',n:'Auctions running right now. Any owner or dealer can put an inspected car up for live auction',c:[
   ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg','KA 03 MX 4521','2021 Hyundai Creta SX(O)','42,300 km · Diesel · Inspected 8.2',null,0,'creta'],
   ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','KA 04 MC 5521','2016 Maruti Swift VDi','78,400 km · Diesel','03:40:51',395000,7],
   ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png','KA 53 MG 1187','2021 Mahindra XUV700 AX7','38,700 km · Diesel AT','05:02:33',1820000,21],
@@ -1181,7 +1247,7 @@ function deals(){
   $('#rail').innerHTML=h;$('#rail').scrollLeft=0;$('#railnote').textContent=D.n;lucide.createIcons();
 }
 /* ---------- journey ---------- */
-const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from records, and the vehicle check runs: challans, loan, owners, insurance.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','RTO transfer','Cars Live does the whole RTO transfer for about ₹10,000. Neither side has to visit the RTO.',1],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
+const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from records, and the vehicle check runs: challans, loan, owners, insurance.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Any owner or dealer chooses: a fixed price, offers, or a live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','RTO transfer','Cars Live does the whole RTO transfer for about ₹10,000. Neither side has to visit the RTO.',1],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
 let JI=0;
 function journey(){
   $('#jr').innerHTML=JR.map((j,i)=>`<button class="jn ${j[3]?'pay':''} ${i===JI?'on':''}" data-act="jstep" data-arg="${i}"><span class="c">${ic(j[0])}</span><b>${j[1]}</b><small>${i+1}${j[3]?' · ₹':''}</small></button>`).join('');
