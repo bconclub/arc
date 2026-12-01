@@ -5,251 +5,114 @@
 <base href="/reports/carslive/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Cars Live brand colours</title>
+<title>Cars Live colour options</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Brand colour board: three directions drawn from Pinterest references, each shown on a real Cars Live card. */
-:root{
-  --pearl:#F4F2F3; --white:#FFFFFF; --graphite:#111216; --steel:#2A2B30; --slate:#5E5F66; --mist:#9A9BA2;
-  --ignition:#FF5A1F; --flare:#FF8A3D; --ember:#D9430E; --apricot:#FFC6A0; --amber:#FBA21A;
-  --sans:"Geist","Segoe UI",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
-}
+/* Colour options board: competitor colour wheel, then three options shown as the real page. */
+:root{--bg:#F6F7F6;--ink:#0E1110;--ink2:#565A5F;--ink3:#8C9095;--line:rgba(14,17,16,.09);--sans:"Geist","Segoe UI",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--pearl)}
-body{font-family:var(--sans);color:var(--graphite);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;background:var(--pearl)}
+html,body{background:var(--bg)}
+body{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-.k{font-family:var(--mono);font-size:12px;color:var(--mist)}
-h1{font-size:clamp(40px,6vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin-top:12px;max-width:16ch}
-h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:8px}
-.lead{font-size:19px;color:var(--slate);max-width:56ch;margin-top:16px}
-header.top{padding:64px 0 40px}
-.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-.jump a{height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;font-weight:500;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 20px -16px rgba(17,18,22,.4)}
+.k{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+h1{font-size:clamp(38px,6vw,68px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin-top:12px;max-width:16ch}
+h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:6px}
+h3{font-size:16px;font-weight:500;margin-top:4px}
+.lead{font-size:19px;color:var(--ink2);max-width:56ch;margin-top:16px}
+header{padding:60px 0 32px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.jump a{height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;font-weight:500;background:#fff;border:1px solid var(--line)}
 .jump i{width:14px;height:14px;border-radius:4px;display:block}
-section.dir{padding:56px 0;border-top:1px solid rgba(17,18,22,.08)}
-.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.dhead p{font-size:17px;color:var(--slate);max-width:52ch;margin-top:10px}
-.tag{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:8px;background:var(--graphite);color:#fff;white-space:nowrap}
-.tag.rec{background:var(--ignition)}
-.row{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:28px;align-items:stretch}
-/* swatches */
-.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.s{border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(17,18,22,.08)}
-.s i{display:block;height:84px}
-.s div{padding:10px 12px 12px}
-.s b{display:block;font-size:14px;font-weight:500}
-.s code{font-family:var(--mono);font-size:12px;color:var(--slate)}
-.s small{display:block;font-size:12px;color:var(--mist);margin-top:2px}
-.grad{height:56px;border-radius:14px;margin-top:10px;display:flex;align-items:flex-end;padding:8px 12px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.92)}
-.refs{margin-top:14px;font-size:13px;color:var(--slate)}
-.refs a{color:var(--graphite)}
-/* stage: each direction's backdrop with the sample UI */
-.stage{border-radius:24px;position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:520px}
-.card{border-radius:22px;padding:10px;position:relative}
-.card .ph{height:190px;border-radius:14px;overflow:hidden;position:relative}
-.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.plate{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;background:#fff;color:#111216;border:1px solid rgba(17,18,22,.75);border-radius:4px;padding:2px 6px}
-.timer{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;padding:4px 8px;border-radius:7px;display:flex;align-items:center;gap:6px}
-.timer::before{content:"";width:6px;height:6px;border-radius:3px;background:#fff}
-.cb{padding:14px 10px 6px}
-.cb small{font-size:12.5px;display:block}
-.cb .fig{font-size:36px;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums}
-.btn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:23px;font-weight:500;font-size:15px;margin-top:12px;color:#fff}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{height:32px;padding:0 12px;border-radius:16px;display:inline-flex;align-items:center;font-size:13px;font-weight:500}
-.mini{display:flex;gap:10px}
-.mini div{flex:1;border-radius:16px;padding:14px}
-.mini b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.mini span{font-size:12px}
-
-/* A · Daylight glass */
-.A .stage{background:
-  radial-gradient(60% 55% at 92% 8%,rgba(255,106,43,.85),transparent 62%),
-  radial-gradient(55% 50% at 8% 96%,rgba(255,198,160,.95),transparent 62%),
-  radial-gradient(40% 40% at 100% 100%,rgba(17,18,22,.22),transparent 62%),
-  var(--pearl)}
-.A .card{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 40px 60px -40px rgba(217,67,14,.6)}
-.A .cb small{color:var(--slate)} .A .cb .fig{color:var(--graphite)}
-.A .timer{background:var(--graphite)}
-.A .btn{background:linear-gradient(135deg,#FFB27A 0%,#FF5A1F 52%,#D9430E 100%)}
-.A .chip{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);color:var(--graphite)}
-.A .chip.on{background:var(--graphite);color:#fff;border-color:var(--graphite)}
-.A .mini div{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.A .mini span{color:var(--slate)}
-.A .mini div.o{background:linear-gradient(135deg,#FF8A3D,#D9430E);color:#fff;border-color:transparent}
-.A .mini div.o span{color:rgba(255,255,255,.85)}
-
-/* B · Night glass */
-.B .stage{background:
-  radial-gradient(55% 45% at 50% 108%,rgba(255,106,26,.95),transparent 64%),
-  radial-gradient(45% 40% at 100% 0%,rgba(255,138,61,.38),transparent 62%),
-  #0B0C0F}
-.B .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset}
-.B .cb small{color:rgba(255,255,255,.6)}
-.B .timer{background:var(--ignition)}
-.B .btn{background:linear-gradient(135deg,#FFA24D 0%,#FF5A1F 55%,#D9430E 100%)}
-.B .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
-.B .chip.on{background:#fff;color:var(--graphite)}
-.B .mini div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.B .mini span{color:rgba(255,255,255,.6)}
-.B .mini div.o{background:linear-gradient(135deg,#FFA24D,#FF5A1F);border-color:transparent}
-.B .mini div.o span{color:rgba(255,255,255,.88)}
-
-/* C · Sunset glass */
-.C .stage{background:
-  radial-gradient(60% 60% at 15% 10%,#FCB42B,transparent 62%),
-  radial-gradient(70% 70% at 90% 90%,#D9430E,transparent 64%),
-  linear-gradient(160deg,#FBA21A 0%,#FF6A1F 55%,#E2470E 100%)}
-.C .card{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);color:#fff;box-shadow:0 30px 60px -30px rgba(120,30,0,.55)}
-.C .cb small{color:rgba(255,255,255,.82)}
-.C .timer{background:rgba(17,18,22,.82)}
-.C .btn{background:var(--graphite)}
-.C .chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff}
-.C .chip.on{background:#fff;color:var(--ember)}
-.C .mini div{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.C .mini span{color:rgba(255,255,255,.82)}
-.C .mini div.o{background:var(--graphite);border-color:transparent}
-
-/* system */
-.sys{padding:64px 0;border-top:1px solid rgba(17,18,22,.08)}
-.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
-.role{border-radius:18px;padding:18px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 40px -30px rgba(17,18,22,.35)}
-.role .bar{height:8px;border-radius:4px;margin-bottom:14px}
-.role b{display:block;font-size:17px;font-weight:500}
-.role p{font-size:14px;color:var(--slate);margin-top:4px}
-.ratio{display:flex;height:56px;border-radius:14px;overflow:hidden;margin-top:28px}
-.ratio div{display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:500;white-space:nowrap}
-.code{margin-top:20px;background:var(--graphite);color:#E9E9EC;border-radius:18px;padding:20px 22px;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
-.code span{color:var(--flare)}
-footer{padding:32px 0 56px;font-size:13px;color:var(--mist);border-top:1px solid rgba(17,18,22,.08)}
+.map{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center;padding:40px 0 56px;border-top:1px solid var(--line)}
+.wheel{position:relative;width:100%;aspect-ratio:1}
+.wheel .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,hsl(0 85% 55%),hsl(30 90% 55%),hsl(60 90% 52%),hsl(90 75% 48%),hsl(120 65% 42%),hsl(150 65% 40%),hsl(180 70% 40%),hsl(210 80% 52%),hsl(240 80% 60%),hsl(270 75% 55%),hsl(300 70% 55%),hsl(330 80% 55%),hsl(360 85% 55%));-webkit-mask:radial-gradient(closest-side,transparent 72%,#000 73%,#000 100%);mask:radial-gradient(closest-side,transparent 72%,#000 73%,#000 100%);opacity:.32}
+.wheel .mid{position:absolute;inset:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wheel .mid b{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.wheel .mid span{font-size:13px;color:var(--ink2);margin-top:6px;max-width:20ch}
+.cd,.od{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(14,17,16,.25);line-height:1}
+.od{width:40px;height:40px;border-radius:20px;font-size:15px;border:3px solid #0E1110}
+.cd.s{position:static;transform:none;flex:none;display:inline-grid}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:15px}
+.legend b{font-weight:500}
+.legend code{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-left:auto}
+.taken{margin-top:24px;font-size:16px;color:var(--ink2);max-width:52ch}
+.taken b{color:var(--ink);font-weight:500}
+.opt{padding:56px 0;border-top:1px solid var(--line)}
+.oh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.oh p{font-size:17px;color:var(--ink2);max-width:54ch;margin-top:8px}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.pv{display:block;margin-top:24px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(14,17,16,.45)}
+.pv img{display:block;width:100%;height:auto}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:20px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+.s{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);padding-bottom:10px}
+.s i{display:block;height:64px;margin-bottom:8px}
+.s b,.s code,.s small{display:block;padding:0 12px}
+.s b{font-size:14px;font-weight:500}
+.s code{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.s small{font-size:12px;color:var(--ink3)}
+.why{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.why p{font-size:15px;color:var(--ink2);margin:4px 0 14px}
+.why .refs{font-size:13px;margin:0}
+footer{padding:28px 0 56px;font-size:13px;color:var(--ink3);border-top:1px solid var(--line)}
 @media (max-width:900px){
-  .wrap{padding:0 16px}
-  header.top{padding:40px 0 28px}
-  .row{grid-template-columns:1fr}
-  .stage{min-height:0;padding:16px}
-  .roles{grid-template-columns:1fr 1fr}
-  .sw{grid-template-columns:repeat(3,1fr)}
-  .s i{height:60px}
-  .ratio div{font-size:11px;padding:0 8px}
+  .wrap{padding:0 16px} header{padding:36px 0 24px}
+  .map{grid-template-columns:1fr;gap:28px} .wheel{max-width:360px;margin:0 auto}
+  .cols{grid-template-columns:1fr} .sw{grid-template-columns:repeat(3,1fr)}
+  .legend{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <span class="k">Cars Live · brand colours · draft for a decision</span>
-  <h1>Pick the colours Cars Live is built in</h1>
-  <p class="lead">Three directions, each taken from glass and orange references on Pinterest. All three use the same orange family, white and a neutral graphite, with no brown. They differ in which of the three leads.</p>
+<header><div class="wrap">
+  <span class="k">Cars Live · colour options · not yet chosen</span>
+  <h1>A colour no car platform owns</h1>
+  <p class="lead">Orange is CarDekho’s. Red, blue, purple, pink and teal are taken too. Green is the open space. Three green options below, each shown as the real Cars Live page. Tap any of them to use the full demo in that colour.</p>
   <div class="jump">
-    <a href="#a"><i style="background:linear-gradient(135deg,#FFC6A0,#FF5A1F)"></i>A · Daylight glass</a>
-    <a href="#b"><i style="background:linear-gradient(135deg,#111216,#FF5A1F)"></i>B · Night glass</a>
-    <a href="#c"><i style="background:linear-gradient(135deg,#FBA21A,#E2470E)"></i>C · Sunset glass</a>
-    <a href="#system"><i style="background:#111216"></i>Recommended system</a>
-    <a href="./">Back to the demo</a>
+    <a href="#volt"><i style="background:#C4EE2E"></i>A · Volt</a>
+    <a href="#jade"><i style="background:#10A56F"></i>B · Jade</a>
+    <a href="#auto"><i style="background:linear-gradient(135deg,#16803F 50%,#FFCB05 50%)"></i>C · Namma Auto</a>
+    <a href="./">Current demo</a>
   </div>
 </div></header>
-
-<!-- A -->
-<section class="dir A" id="a"><div class="wrap">
-  <div class="dhead"><div><span class="k">Direction A</span><h2>Daylight glass</h2><p>A pearl-white page with orange light falling across it and frosted white cards on top. Graphite carries the text. Calm, trustworthy, easy to read in daylight on a phone.</p></div><span class="tag rec">Recommended base</span></div>
-  <div class="row">
-    <div>
-      <div class="sw">
-        <div class="s"><i style="background:#F4F2F3"></i><div><b>Pearl</b><code>#F4F2F3</code><small>Page background</small></div></div>
-        <div class="s"><i style="background:#FFFFFF"></i><div><b>White glass</b><code>#FFFFFF 55%</code><small>Cards, blur 26px</small></div></div>
-        <div class="s"><i style="background:#111216"></i><div><b>Graphite</b><code>#111216</code><small>Text, dark chips</small></div></div>
-        <div class="s"><i style="background:#FF5A1F"></i><div><b>Ignition</b><code>#FF5A1F</code><small>Main orange</small></div></div>
-        <div class="s"><i style="background:#FFC6A0"></i><div><b>Apricot</b><code>#FFC6A0</code><small>Soft light, tints</small></div></div>
-        <div class="s"><i style="background:#5E5F66"></i><div><b>Slate</b><code>#5E5F66</code><small>Secondary text</small></div></div>
-      </div>
-      <div class="grad" style="background:linear-gradient(135deg,#FFB27A 0%,#FF5A1F 52%,#D9430E 100%)">Button and badge gradient · #FFB27A → #FF5A1F → #D9430E</div>
-      <p class="refs">From: <a href="https://www.pinterest.com/pin/736620082850354256/">Futuristic orange glassmorphism</a> · <a href="https://www.pinterest.com/pin/681380618665961513/">Predict, prioritize, perform</a> · <a href="https://www.pinterest.com/pin/681380618665961504/">Let’s create intelligence</a></p>
-    </div>
-    <div class="stage">
-      <div class="card"><div class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt=""><span class="plate">KA 03 MX 4521</span><span class="timer">02:14:09</span></div>
-        <div class="cb"><small>2021 Hyundai Creta SX(O) · current bid</small><div class="fig">₹9,12,000</div><div class="btn">Place the next bid</div></div></div>
-      <div class="chips"><span class="chip on">Live now</span><span class="chip">Hot drops</span><span class="chip">Price drops</span><span class="chip">Offers</span></div>
-      <div class="mini"><div><b>31</b><span>auctions open</span></div><div class="o"><b>₹25,000 off</b><span>Baleno Alpha</span></div></div>
-    </div>
+<div class="wrap"><section class="map">
+  <div class="wheel"><div class="ring"></div><span class="cd" style="left:59.22%;top:10.05%;background:#F75D34">1</span><span class="cd" style="left:47.14%;top:9.10%;background:#FA2837">2</span><span class="cd" style="left:41.48%;top:9.90%;background:#ED264F">3</span><span class="cd" style="left:9.22%;top:45.71%;background:#6300A3">4</span><span class="cd" style="left:12.84%;top:67.33%;background:#4736FE">5</span><span class="cd" style="left:15.23%;top:71.73%;background:#171C8F">6</span><span class="cd" style="left:31.39%;top:86.53%;background:#2699FA">7</span><span class="cd" style="left:35.98%;top:88.53%;background:#0E3A50">8</span><span class="cd" style="left:45.71%;top:90.78%;background:#002F34">9</span><span class="od" style="left:89.21%;top:38.01%;background:#C4EE2E;color:#0E1110">A</span><span class="od" style="left:65.36%;top:88.01%;background:#10A56F;color:#fff">B</span><span class="od" style="left:74.67%;top:82.74%;background:#16803F;color:#fff">C</span><span class="od" style="left:80.47%;top:22.57%;background:#FFCB05;color:#0E1110">C</span><div class="mid"><b>Who owns which colour</b><span>Numbers are competitors. Letters are the Cars Live options.</span></div></div>
+  <div>
+    <div class="legend"><div><span class="cd s" style="background:#F75D34">1</span><b>CarDekho</b><code>#F75D34</code></div><div><span class="cd s" style="background:#FA2837">2</span><b>CarTrade</b><code>#FA2837</code></div><div><span class="cd s" style="background:#ED264F">3</span><b>Spinny</b><code>#ED264F</code></div><div><span class="cd s" style="background:#6300A3">4</span><b>Spinny</b><code>#6300A3</code></div><div><span class="cd s" style="background:#4736FE">5</span><b>Cars24</b><code>#4736FE</code></div><div><span class="cd s" style="background:#171C8F">6</span><b>True Value</b><code>#171C8F</code></div><div><span class="cd s" style="background:#2699FA">7</span><b>Droom</b><code>#2699FA</code></div><div><span class="cd s" style="background:#0E3A50">8</span><b>CarWale</b><code>#0E3A50</code></div><div><span class="cd s" style="background:#002F34">9</span><b>OLX</b><code>#002F34</code></div></div>
+    <p class="taken">Sampled from each site’s own pages on 2 December 2026. <b>Every colour from red through orange, and from teal round to pink, is taken.</b> The arc from yellow-green to emerald has no car platform in it.</p>
+  </div>
+</section></div>
+<section class="opt" id="volt"><div class="wrap">
+  <div class="oh"><div><span class="k">Option A</span><h2>Volt</h2><p>Electric lime on white glass and charcoal. Fast, young, impossible to mistake for anyone else in the category.</p></div>
+  <div class="ob"><a class="btn" href="opt-volt.html">Open the full demo in Volt</a></div></div>
+  <a class="pv" href="opt-volt.html"><img src="img/opt-volt.jpg" alt="The Cars Live page in Volt, on desktop and phone"></a>
+  <div class="cols">
+    <div class="sw"><div class="s"><i style="background:#C4EE2E"></i><b>Volt</b><code>#C4EE2E</code><small>Main colour, buttons</small></div><div class="s"><i style="background:#E9FF7A"></i><b>Spark</b><code>#E9FF7A</code><small>Light end of the gradient</small></div><div class="s"><i style="background:#4B7A0C"></i><b>Moss</b><code>#4B7A0C</code><small>Green text on white</small></div><div class="s"><i style="background:#0E1110"></i><b>Charcoal</b><code>#0E1110</code><small>Text, dark panels</small></div><div class="s"><i style="background:#F6F7F6"></i><b>Mist</b><code>#F6F7F6</code><small>Page background</small></div><div class="s"><i style="background:#FFFFFF 55%"></i><b>Glass</b><code>#FFFFFF 55%</code><small>Cards, blur 26px</small></div></div>
+    <div class="why"><h3>Why it works</h3><p>No Indian car platform uses lime, so it is the most distinctive of the three. Green also reads as go and as sold, which suits live auctions. On charcoal it glows like a live signal.</p><h3>Watch out</h3><p>Lime cannot carry white text, so buttons use charcoal text. It is the boldest choice and can feel like a fintech or crypto brand if overused; keep it to buttons, tags and the bid.</p><p class="refs">From: <a href="https://www.pinterest.com/pin/1020628334310451129/">3D glass abstract</a> · <a href="https://www.pinterest.com/pin/638385315978628526/">Glass icons, day 5</a> · <a href="https://www.pinterest.com/pin/1114852082763531867/">HAOS branding</a></p></div>
   </div>
 </div></section>
-
-<!-- B -->
-<section class="dir B" id="b"><div class="wrap">
-  <div class="dhead"><div><span class="k">Direction B</span><h2>Night glass</h2><p>Near-black graphite with orange glowing up from below and smoked glass panels. Dramatic and live-show-like. Best for the live auction and the live show, tiring as a whole app.</p></div><span class="tag">For live moments</span></div>
-  <div class="row">
-    <div>
-      <div class="sw">
-        <div class="s"><i style="background:#0B0C0F"></i><div><b>Night</b><code>#0B0C0F</code><small>Page background</small></div></div>
-        <div class="s"><i style="background:#2A2B30"></i><div><b>Steel</b><code>#2A2B30</code><small>Raised panels</small></div></div>
-        <div class="s"><i style="background:#FFFFFF"></i><div><b>Smoke glass</b><code>#FFFFFF 7%</code><small>Cards, blur 26px</small></div></div>
-        <div class="s"><i style="background:#FF5A1F"></i><div><b>Ignition</b><code>#FF5A1F</code><small>Timer, main orange</small></div></div>
-        <div class="s"><i style="background:#FFA24D"></i><div><b>Glow</b><code>#FFA24D</code><small>Light from below</small></div></div>
-        <div class="s"><i style="background:#9A9BA2"></i><div><b>Mist</b><code>#9A9BA2</code><small>Secondary text</small></div></div>
-      </div>
-      <div class="grad" style="background:linear-gradient(135deg,#FFA24D 0%,#FF5A1F 55%,#D9430E 100%)">Glow gradient · #FFA24D → #FF5A1F → #D9430E</div>
-      <p class="refs">From: <a href="https://www.pinterest.com/pin/1039839001493175364/">Glassmorphism toggle switch</a> · <a href="https://www.pinterest.com/pin/1045609238506666842/">Walk widget</a> · <a href="https://www.pinterest.com/pin/732679433167065105/">Recognito landing page</a></p>
-    </div>
-    <div class="stage">
-      <div class="card"><div class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt=""><span class="plate">KA 03 MX 4521</span><span class="timer">02:14:09</span></div>
-        <div class="cb"><small>2021 Hyundai Creta SX(O) · current bid</small><div class="fig">₹9,12,000</div><div class="btn">Place the next bid</div></div></div>
-      <div class="chips"><span class="chip on">Live now</span><span class="chip">Hot drops</span><span class="chip">Price drops</span><span class="chip">Offers</span></div>
-      <div class="mini"><div><b>31</b><span>auctions open</span></div><div class="o"><b>₹25,000 off</b><span>Baleno Alpha</span></div></div>
-    </div>
+<section class="opt" id="jade"><div class="wrap">
+  <div class="oh"><div><span class="k">Option B</span><h2>Jade</h2><p>Deep emerald and mint on white glass. Calm, premium and trustworthy, like a bank you would hand your car keys to.</p></div>
+  <div class="ob"><a class="btn" href="opt-jade.html">Open the full demo in Jade</a></div></div>
+  <a class="pv" href="opt-jade.html"><img src="img/opt-jade.jpg" alt="The Cars Live page in Jade, on desktop and phone"></a>
+  <div class="cols">
+    <div class="sw"><div class="s"><i style="background:#10A56F"></i><b>Jade</b><code>#10A56F</code><small>Main colour, buttons</small></div><div class="s"><i style="background:#5EE3A8"></i><b>Mint</b><code>#5EE3A8</code><small>Light end of the gradient</small></div><div class="s"><i style="background:#0B7A52"></i><b>Forest</b><code>#0B7A52</code><small>Green text on white</small></div><div class="s"><i style="background:#0E1110"></i><b>Charcoal</b><code>#0E1110</code><small>Text, dark panels</small></div><div class="s"><i style="background:#F6F7F6"></i><b>Mist</b><code>#F6F7F6</code><small>Page background</small></div><div class="s"><i style="background:#FFFFFF 55%"></i><b>Glass</b><code>#FFFFFF 55%</code><small>Cards, blur 26px</small></div></div>
+    <div class="why"><h3>Why it works</h3><p>Green is unclaimed in used cars, and emerald signals trust and money well spent. White text works on it, and it sits comfortably next to car photos of any colour.</p><h3>Watch out</h3><p>It is the safest of the three, so it is less loud. Green is also the usual colour for "inspected" and "verified" badges, so those need a different treatment to stand out.</p><p class="refs">From: <a href="https://www.pinterest.com/pin/1097259896742485780/">Dark emerald fintech UI</a> · <a href="https://www.pinterest.com/pin/996280748848205489/">Dark mode banking</a> · <a href="https://www.pinterest.com/pin/497507090112543066/">Liquid glass travel app</a></p></div>
   </div>
 </div></section>
-
-<!-- C -->
-<section class="dir C" id="c"><div class="wrap">
-  <div class="dhead"><div><span class="k">Direction C</span><h2>Sunset glass</h2><p>A full amber-to-orange gradient with clear frosted cards and graphite buttons. Loud and warm, like a poster. Strong for offers, drops and ads, too much behind a car you are trying to judge.</p></div><span class="tag">For promotions</span></div>
-  <div class="row">
-    <div>
-      <div class="sw">
-        <div class="s"><i style="background:#FBA21A"></i><div><b>Amber</b><code>#FBA21A</code><small>Gradient start</small></div></div>
-        <div class="s"><i style="background:#FF6A1F"></i><div><b>Sunset</b><code>#FF6A1F</code><small>Gradient middle</small></div></div>
-        <div class="s"><i style="background:#D9430E"></i><div><b>Ember</b><code>#D9430E</code><small>Gradient end, orange text</small></div></div>
-        <div class="s"><i style="background:#FFFFFF"></i><div><b>Clear glass</b><code>#FFFFFF 20%</code><small>Cards, blur 26px</small></div></div>
-        <div class="s"><i style="background:#111216"></i><div><b>Graphite</b><code>#111216</code><small>Buttons, timers</small></div></div>
-        <div class="s"><i style="background:#FFF4EC"></i><div><b>Cream</b><code>#FFF4EC</code><small>Text on orange</small></div></div>
-      </div>
-      <div class="grad" style="background:linear-gradient(160deg,#FBA21A 0%,#FF6A1F 55%,#E2470E 100%)">Sunset gradient · #FBA21A → #FF6A1F → #E2470E</div>
-      <p class="refs">From: <a href="https://www.pinterest.com/pin/868913321881074174/">Halix readiness score</a> · <a href="https://www.pinterest.com/pin/644507396713282534/">Your energy widget</a> · <a href="https://www.pinterest.com/pin/497507090112543197/">Credit score widgets</a></p>
-    </div>
-    <div class="stage">
-      <div class="card"><div class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt=""><span class="plate">KA 03 MX 4521</span><span class="timer">02:14:09</span></div>
-        <div class="cb"><small>2021 Hyundai Creta SX(O) · current bid</small><div class="fig">₹9,12,000</div><div class="btn">Place the next bid</div></div></div>
-      <div class="chips"><span class="chip on">Live now</span><span class="chip">Hot drops</span><span class="chip">Price drops</span><span class="chip">Offers</span></div>
-      <div class="mini"><div><b>31</b><span>auctions open</span></div><div class="o"><b>₹25,000 off</b><span>Baleno Alpha</span></div></div>
-    </div>
+<section class="opt" id="auto"><div class="wrap">
+  <div class="oh"><div><span class="k">Option C</span><h2>Namma Auto</h2><p>The green and yellow of a Bengaluru auto-rickshaw. Green for the brand and buttons, yellow for anything live: timers, hot drops, the live show.</p></div>
+  <div class="ob"><a class="btn" href="opt-auto.html">Open the full demo in Namma Auto</a></div></div>
+  <a class="pv" href="opt-auto.html"><img src="img/opt-auto.jpg" alt="The Cars Live page in Namma Auto, on desktop and phone"></a>
+  <div class="cols">
+    <div class="sw"><div class="s"><i style="background:#16803F"></i><b>Auto green</b><code>#16803F</code><small>Main colour, buttons</small></div><div class="s"><i style="background:#3FB46A"></i><b>Leaf</b><code>#3FB46A</code><small>Light end of the gradient</small></div><div class="s"><i style="background:#0F5E2D"></i><b>Deep green</b><code>#0F5E2D</code><small>Green text on white</small></div><div class="s"><i style="background:#FFCB05"></i><b>Auto yellow</b><code>#FFCB05</code><small>Live, timers, hot drops</small></div><div class="s"><i style="background:#0E1110"></i><b>Charcoal</b><code>#0E1110</code><small>Text, dark panels</small></div><div class="s"><i style="background:#FFFFFF 55%"></i><b>Glass</b><code>#FFFFFF 55%</code><small>Cards, blur 26px</small></div></div>
+    <div class="why"><h3>Why it works</h3><p>It is the only option with a story only Bengaluru has, which fits a brand that is Bengaluru only. Two colours give live moments their own signal: yellow means something is happening now.</p><h3>Watch out</h3><p>Yellow is used by Bengaluru mobility apps (Rapido and Namma Yatri, from memory, not checked here), so yellow must stay the accent and green the brand. Two colours also need more discipline.</p><p class="refs">Colour source: Bengaluru auto-rickshaws, green body and yellow roof.</p></div>
   </div>
 </div></section>
-
-<section class="sys" id="system"><div class="wrap">
-  <span class="k">Recommended system</span>
-  <h2>Daylight as the base, night for live, sunset for offers</h2>
-  <p class="lead">One palette, three roles. Most of the product sits in Daylight glass so cars and prices are easy to judge. The live auction and the live show switch to Night glass so they feel like an event. Offers, drops and ads use Sunset glass.</p>
-  <div class="roles">
-    <div class="role"><div class="bar" style="background:linear-gradient(90deg,#F4F2F3,#FFC6A0)"></div><b>Everyday screens</b><p>Browse, car pages, inspection report, sell flow, dealer and admin panels. Daylight glass.</p></div>
-    <div class="role"><div class="bar" style="background:linear-gradient(90deg,#0B0C0F,#FF5A1F)"></div><b>Live moments</b><p>The bid panel, the live show, the final two minutes of an auction. Night glass.</p></div>
-    <div class="role"><div class="bar" style="background:linear-gradient(90deg,#FBA21A,#D9430E)"></div><b>Promotions</b><p>Offers, hot drops, price drops, ads and social posts. Sunset glass.</p></div>
-    <div class="role"><div class="bar" style="background:#111216"></div><b>Always</b><p>Graphite text, the white number-plate chip, one orange gradient on the main button.</p></div>
-  </div>
-  <div class="ratio">
-    <div style="flex:60;background:#F4F2F3;color:#111216;border:1px solid rgba(17,18,22,.08);border-radius:14px 0 0 14px">60% pearl and white glass</div>
-    <div style="flex:25;background:#111216;color:#fff">25% graphite</div>
-    <div style="flex:15;background:linear-gradient(135deg,#FFB27A,#FF5A1F,#D9430E);color:#fff">15% orange</div>
-  </div>
-  <div class="code">:root{
-  <span>--pearl</span>:#F4F2F3;  <span>--graphite</span>:#111216;  <span>--steel</span>:#2A2B30;  <span>--slate</span>:#5E5F66;  <span>--mist</span>:#9A9BA2;
-  <span>--ignition</span>:#FF5A1F;  <span>--flare</span>:#FF8A3D;  <span>--ember</span>:#D9430E;  <span>--apricot</span>:#FFC6A0;  <span>--amber</span>:#FBA21A;
-  <span>--grad-button</span>:linear-gradient(135deg,#FFB27A,#FF5A1F 52%,#D9430E);
-  <span>--glass-light</span>:rgba(255,255,255,.55) + blur(26px) saturate(1.5) + 1px white 90% border;
-  <span>--glass-dark</span>:rgba(255,255,255,.07) + blur(26px) + 1px white 14% border;
-}</div>
-</div></section>
-
-<footer><div class="wrap">Draft for discussion. Ignition and Ember are for fills, gradients and large figures. Small orange text on white uses #B8380B, which meets contrast. White text sits on the gradient's darker half. Reference images belong to their designers on Pinterest and are linked, not copied. Car photo: Dairokkan9, Wikimedia Commons, CC BY-SA 4.0.</div></footer>
+<footer><div class="wrap">Competitor colours were read from each company’s website and are for comparison only. Reference designs belong to their authors on Pinterest and are linked, not copied. Car photos: Wikimedia Commons contributors, CC BY and CC BY-SA. Before adopting any colour, check that the name and colour are clear for trademark use.</div></footer>
 </body>
 </html>
