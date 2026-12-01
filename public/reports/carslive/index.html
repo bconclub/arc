@@ -576,6 +576,36 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 .cats span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cats svg{width:16px;height:16px}
 @media (max-width:980px){.s-hero{padding:40px 0 48px}.vnums{padding:0 20px 8px}.hstats{gap:20px;margin-top:28px;flex-wrap:nowrap}.hstats div b{font-size:22px}.hstats div span{font-size:12px}}
+
+/* ===== v7: daily drops and deals ===== */
+.drail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:16px;padding-bottom:8px;scrollbar-width:none}
+.drail::-webkit-scrollbar{display:none}
+.dc{flex:0 0 288px;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;text-align:left}
+.dc .photo{height:188px}
+.dc .bd{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.dc .tt{font-size:17px;font-weight:500;line-height:1.25}
+.dc .mt{font-size:13px;color:var(--ink2);margin-top:4px}
+.dc .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:16px;flex-wrap:wrap}
+.dc .pr b{font-size:24px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dc .pr s{font-size:14px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.dc .pr span{font-size:13px;color:var(--ink2);margin-left:auto}
+.dtag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.dtag.hot{background:var(--brand);color:#fff}
+.dtag.off{background:#1F7A4D;color:#fff}
+.dtag svg{width:14px;height:14px}
+.dc.k{background:var(--ink);border-color:var(--ink);color:#fff}
+.dc.k .mt,.dc.k .pr span{color:rgba(255,255,255,.65)}
+.dc.of{border:0;color:#fff;padding:24px;justify-content:space-between;min-height:320px}
+.dc.of .big{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.dc.of p{font-size:15px;line-height:1.4;margin-top:12px;color:rgba(255,255,255,.88)}
+.dc.of small{font-size:13px;color:rgba(255,255,255,.75)}
+.dc.of.o1{background:var(--brand-deep)}.dc.of.o2{background:var(--ink)}.dc.of.o3{background:#1F5E3E}.dc.of.o4{background:#2B2A27}
+#dealseg button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;font-size:14px}
+#dealseg button svg{width:16px;height:16px}
+#dealseg button .c{font-family:var(--mono);font-size:11px;opacity:.7}
+.mini .was{font-size:12px;color:var(--ink3);text-decoration:line-through;margin-left:6px;font-weight:400}
+.phone .dtag{height:22px;font-size:11px;padding:0 8px;border-radius:6px}
+@media (max-width:980px){.dc{flex-basis:264px}.dc .photo{height:168px}}
 </style>
 </head>
 <body>
@@ -628,18 +658,11 @@ button:focus-visible,a:focus-visible,[data-act]:focus-visible{outline:2px solid 
 </div></section>
 
 <section class="s-sec" id="idea"><div class="s-wrap">
-  <span class="s-k">1 · Why people come</span>
-  <h2>Three reasons to open it every day</h2>
-  <div class="v3">
-    <div class="vt k"><div class="vis"><div class="vbid"><div><span class="tag" style="background:var(--live)"><span class="dot" style="background:#fff"></span><span class="mono tmr">02:14:09</span></span></div>
-      <div><div style="font-size:13px;color:rgba(255,255,255,.6)">2021 Hyundai Creta · current bid</div><div class="fig num livebid">₹9,12,000</div>
-      <div class="hist num livehist" style="margin-top:16px"></div></div></div></div>
-      <div class="txt"><div class="w">Bid</div><p>Live auctions on inspected cars. Highest bid above reserve wins.</p></div></div>
-    <div class="vt"><div class="vis"><div class="vgrid"><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg" alt=""><span class="plate">KA 05 NB 2210</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png" alt=""><span class="plate">KA 53 MG 1187</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG" alt=""><span class="plate">KA 04 MC 5521</span></div><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg" alt=""><span class="plate">KA 51 MK 7743</span></div></div></div>
-      <div class="txt"><div class="w">Browse</div><p>New cars from owners and dealers, every day</p></div></div>
-    <div class="vt"><div class="vis"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg" alt="" style="filter:brightness(.7)"><span class="tag" style="position:absolute;left:14px;top:14px;background:var(--live)"><span class="dot" style="background:#fff"></span>Live</span><span class="vplay"><i data-lucide="play"></i></span></div>
-      <div class="txt"><div class="w">Watch</div><p>A daily live show, in the app and on YouTube</p></div></div>
-  </div>
+  <span class="s-k">1 · What is on today</span>
+  <h2>New drops, deals and auctions, every day</h2>
+  <div class="s-seg" id="dealseg" style="margin-top:28px"></div>
+  <div class="drail" id="rail"></div>
+  <p class="s-hint" id="railnote"></p>
   <div class="vnums three">
     <div><b class="num">16</b><span>page inspection</span><small>₹2,499. Unlocks the badge and bidding.</small></div>
     <div><b class="num">1 yr</b><span>warranty, engine plus</span><small>On inspected cars sold on Cars Live</small></div>
@@ -899,7 +922,7 @@ const STEP=5000, ME='You';
 const CARS={
   creta:{plate:'KA 03 MX 4521',title:'2021 Hyundai Creta SX(O)',meta:'42,300 km · Diesel · 1st owner · Indiranagar',place:'Indiranagar · Listed by owner',specs:['42,300 km','Diesel','Manual','1st'],auction:true,score:'8.2',
     photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_rear_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_rear_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg',z:'78% 62%'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_rear_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_rear_view.jpg',z:'30% 70%'}]},
-  baleno:{plate:'KA 05 NB 2210',title:'2022 Maruti Baleno Alpha',meta:'28,100 km · Petrol · 1st owner · Koramangala',place:'Koramangala · Sri Sai Motors',specs:['28,100 km','Petrol','Manual','1st'],price:645000,mode:'Offers on',score:'8.9',
+  baleno:{plate:'KA 05 NB 2210',title:'2022 Maruti Baleno Alpha',meta:'28,100 km · Petrol · 1st owner · Koramangala',place:'Koramangala · Sri Sai Motors',specs:['28,100 km','Petrol','Manual','1st'],price:645000,was:670000,mode:'Offers on',score:'8.9',
     photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_rear_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_rear_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg',z:'30% 70%'}]},
   nexon:{plate:'KA 51 MK 7743',title:'2023 Tata Nexon XZA+',meta:'19,600 km · Petrol AMT · 1st owner · HSR Layout',place:'HSR Layout · Sri Sai Motors',specs:['19,600 km','Petrol','AMT','1st'],price:980000,mode:'Fixed price',score:null,
     photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2023_Tata_Nexon_XZA%2B_rear_view.jpg/960px-2023_Tata_Nexon_XZA%2B_rear_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg',z:'70% 70%'}]}
@@ -942,14 +965,14 @@ function vBrowse(){const c=CARS.creta;return status+`
   <div class="search"><div class="field">${ic('search')}Search make, model or budget</div><div class="iconbtn">${ic('sliders-horizontal')}</div></div>
   <div class="tabs"><span class="on">All cars</span><span>Live auctions<span class="c">31</span></span><span>New today<span class="c">46</span></span><span>Dealers</span></div>
   <div class="scroll" style="flex-shrink:1">
-  <div class="cats"><span class="on">${ic('flame')}Live now</span><span>${ic('shield-check')}Inspected</span><span>${ic('indian-rupee')}Under 5 lakh</span><span>${ic('car')}SUV</span></div>
+  <div class="cats"><span class="on">${ic('flame')}Live now</span><span>${ic('shield-check')}Inspected</span><span>${ic('trending-down')}Price drops</span><span>${ic('car')}SUV</span></div>
   <div class="lbanner" data-act="go" data-arg="live" role="button" tabindex="0"><span class="pl">${ic('play')}</span><div style="flex:1"><b>Tonight’s live show, 8 pm</b><small>6 cars on air · tap to watch</small></div>${ic('chevron-right')}</div>
   <div class="card hero" data-act="open" data-arg="creta" role="button" tabindex="0">
     <div class="photo"><img src="${c.photos[0].s}" alt=""><span class="tl plate">${c.plate}</span>${liveTag()}<span class="br tag light">1 / 24</span></div>
     <div class="body"><div class="title">${c.title}</div><div class="meta">${c.meta}</div>
       <div class="bidrow"><div><div class="lab">${S.closed?'Sold for':'Current bid'} · ${S.count} bids</div><div class="big num">${rs(S.bid)}</div></div><span class="insp">${ic('shield-check')}Inspected 8.2</span></div></div></div>
-  <div class="sech"><b>New today</b><span>See all 46</span></div>
-  <div class="two">${['baleno','nexon'].map(k=>{const x=CARS[k];return `<div class="card mini" data-act="open" data-arg="${k}" role="button" tabindex="0"><div class="photo"><img src="${x.photos[0].s}" alt=""><span class="tl plate">${x.plate}</span></div><div class="body"><div class="title">${x.title}</div><div class="meta">${x.meta.split(' · ').slice(0,2).join(' · ')}</div><div class="mprice num">${rs(x.price)}</div>${x.score?`<span class="insp">${ic('shield-check')}Inspected ${x.score}</span>`:`<span class="insp t3">Dealer · Not inspected</span>`}</div></div>`}).join('')}</div>
+  <div class="sech"><b>Hot drops</b><span>See all 46</span></div>
+  <div class="two">${['baleno','nexon'].map(k=>{const x=CARS[k];return `<div class="card mini" data-act="open" data-arg="${k}" role="button" tabindex="0"><div class="photo"><img src="${x.photos[0].s}" alt=""><span class="tl plate">${x.plate}</span><span class="dtag ${x.was?'off':'hot'}" style="position:absolute;left:10px;bottom:10px">${x.was?rs(x.was-x.price)+' off':'New · 2 h'}</span></div><div class="body"><div class="title">${x.title}</div><div class="meta">${x.meta.split(' · ').slice(0,2).join(' · ')}</div><div class="mprice num">${rs(x.price)}${x.was?`<span class="was">${rs(x.was)}</span>`:''}</div>${x.score?`<span class="insp">${ic('shield-check')}Inspected ${x.score}</span>`:`<span class="insp t3">Dealer · Not inspected</span>`}</div></div>`}).join('')}</div>
   </div>`+tabbar('browse')}
 
 function bidPanel(){
@@ -1124,6 +1147,39 @@ function fit(){
   const ds=db.clientWidth/1440;
   dk.style.transform=`scale(${ds})`;db.style.height=(parseFloat(dk.style.height)||872)*ds+'px';
 }
+/* ---------- daily drops and deals ---------- */
+const DEALS={
+ hot:{l:'Hot drops',i:'flame',n:'Listed in the last few hours',c:[
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg','KA 01 MR 9034','2020 Kia Seltos X-Line','51,200 km · Diesel AT · Dealer','12 min ago',1340000],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png','KA 53 MG 1187','2021 Mahindra XUV700 AX7','38,700 km · Diesel AT · Dealer','38 min ago',1890000],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Toyota_Glanza_%28front%29.jpg/960px-Toyota_Glanza_%28front%29.jpg','KA 02 MJ 4410','2020 Toyota Glanza V','44,800 km · Petrol CVT · Owner','1 h ago',690000],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg','KA 51 MK 7743','2023 Tata Nexon XZA+','19,600 km · Petrol AMT · Dealer','2 h ago',980000,'nexon'],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Hyundai_Creta_India.jpg/960px-Hyundai_Creta_India.jpg','KA 03 NA 6620','2017 Hyundai Creta SX+','61,300 km · Petrol · Owner','3 h ago',875000]]},
+ drop:{l:'Price drops',i:'trending-down',n:'Sellers who cut their price today',c:[
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg','KA 05 NB 2210','2022 Maruti Baleno Alpha','28,100 km · Petrol · Inspected 8.9',25000,645000,'baleno'],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2023_Mahindra_XUV700_AX7L_rear.jpg/960px-2023_Mahindra_XUV700_AX7L_rear.jpg','KA 41 MD 3075','2022 Mahindra XUV700 AX5','29,400 km · Petrol AT · Inspected 9.0',50000,1725000],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','KA 04 MC 5521','2016 Maruti Swift VDi','78,400 km · Diesel',25000,410000],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Maruti_Suzuki_Swift_4456.JPG/960px-Maruti_Suzuki_Swift_4456.JPG','KA 50 MA 9981','2015 Maruti Swift ZXi','84,100 km · Petrol',25000,360000]]},
+ live:{l:'Live now',i:'radio',n:'Auctions running right now',c:[
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg/960px-2021_Hyundai_Creta_SX%28O%29_CRDi_%28India%29_front_view.jpg','KA 03 MX 4521','2021 Hyundai Creta SX(O)','42,300 km · Diesel · Inspected 8.2',null,0,'creta'],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','KA 04 MC 5521','2016 Maruti Swift VDi','78,400 km · Diesel','03:40:51',395000,7],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png','KA 53 MG 1187','2021 Mahindra XUV700 AX7','38,700 km · Diesel AT','05:02:33',1820000,21],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg','KA 01 MR 9034','2020 Kia Seltos X-Line','51,200 km · Diesel AT','1d 04:12',1340000,9]]},
+ offer:{l:'Offers',i:'tag',n:'Example offers. Real ones come from dealers and from Cars Live',c:[
+  ['o1','Free RTO transfer','On any inspected car bought this week','Cars Live'],
+  ['o2','₹20,000 off','Year-end offer on 12 cars','Sri Sai Motors, HSR Layout'],
+  ['o3','1-year warranty','Included with every inspected car','Cars Live'],
+  ['o4','₹1,999 inspection','For the first 100 sellers this month','Cars Live']]}};
+let DK='hot';
+function deals(){
+  $('#dealseg').innerHTML=Object.keys(DEALS).map(k=>`<button class="${k===DK?'on':''}" data-act="deal" data-arg="${k}">${ic(DEALS[k].i)}${DEALS[k].l}<span class="c">${DEALS[k].c.length}</span></button>`).join('');
+  const D=DEALS[DK];let h='';
+  if(DK==='hot')h=D.c.map(c=>`<button class="dc" data-act="car" data-arg="${c[6]||''}"><div class="photo"><img src="${c[0]}" alt=""><span class="tl plate">${c[1]}</span><span class="tr dtag hot">${ic('flame')}${c[4]}</span></div><div class="bd"><div class="tt">${c[2]}</div><div class="mt">${c[3]}</div><div class="pr"><b>${rs(c[5])}</b></div></div></button>`).join('');
+  if(DK==='drop')h=D.c.map(c=>`<button class="dc" data-act="car" data-arg="${c[6]||''}"><div class="photo"><img src="${c[0]}" alt=""><span class="tl plate">${c[1]}</span><span class="tr dtag off">${ic('trending-down')}${rs(c[4])} off</span></div><div class="bd"><div class="tt">${c[2]}</div><div class="mt">${c[3]}</div><div class="pr"><b>${rs(c[5])}</b><s>${rs(c[5]+c[4])}</s></div></div></button>`).join('');
+  if(DK==='live')h=D.c.map(c=>c[6]==='creta'?`<button class="dc k" data-act="car" data-arg="creta"><div class="photo"><img src="${c[0]}" alt=""><span class="tl plate">${c[1]}</span><span class="tr dtag hot"><span class="dot" style="background:#fff"></span><span class="mono tmr">${S.closed?'Ended':fmtT(left())}</span></span></div><div class="bd"><div class="tt">${c[2]}</div><div class="mt">${c[3]}</div><div class="pr"><b class="livebid">${rs(S.bid)}</b><span><span class="livecount">${S.count}</span> bids · tap to bid</span></div></div></button>`:`<button class="dc k" data-act="car" data-arg=""><div class="photo"><img src="${c[0]}" alt=""><span class="tl plate">${c[1]}</span><span class="tr dtag hot"><span class="dot" style="background:#fff"></span><span class="mono">${c[4]}</span></span></div><div class="bd"><div class="tt">${c[2]}</div><div class="mt">${c[3]}</div><div class="pr"><b>${rs(c[5])}</b><span>${c[6]} bids</span></div></div></button>`).join('');
+  if(DK==='offer')h=D.c.map(c=>`<div class="dc of ${c[0]}"><div><div class="big">${c[1]}</div><p>${c[2]}</p></div><small>${c[3]}</small></div>`).join('');
+  $('#rail').innerHTML=h;$('#rail').scrollLeft=0;$('#railnote').textContent=D.n;lucide.createIcons();
+}
 /* ---------- journey ---------- */
 const JR=[['file-pen','Draft','Seller enters the registration number. Details fill in from records, and the vehicle check runs: challans, loan, owners, insurance.',0],['eye','Listed','Live as an unverified listing. Buyers can view and enquire.',0],['calendar-check','Inspection booked','Seller pays ₹2,499 and picks a slot.',1],['shield-check','Inspected','Report published. Badge, priority, and bidding unlocked.',0],['gavel','Selling','Fixed price, offers, or a timed live auction.',0],['handshake','Deal agreed','Offer accepted or auction closes above reserve. Buyer pays a token.',1],['key-round','Handover','Buyer checks the car against the report, pays the balance, both confirm.',1],['file-text','RTO transfer','Cars Live does the whole RTO transfer for about ₹10,000. Neither side has to visit the RTO.',1],['shield','Warranty','The one-year warranty starts. Policy sits in the app.',0],['star','Closed','Both sides rate each other. The sale price feeds pricing.',0]];
 let JI=0;
@@ -1170,6 +1226,8 @@ const ACT={
   say(a){toast(a)},
   mark(a){const [i,k]=a.split(':');S.insp[+i].s=S.insp[+i].s===k?'':k;render()},
   jstep(a){JI=+a;journey()},
+  deal(a){DK=a;deals()},
+  car(a){if(!a){toast('This car page would open in the app');return}S.car=a;S.view='listing';S.photo=0;render();$('#demo').scrollIntoView()},
   scen(a){play(+a)}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.arg)}});
@@ -1178,7 +1236,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 addEventListener('resize',fit);
 init();
 const Q=new URLSearchParams(location.search);if(Q.get('p'))S.view=Q.get('p');if(Q.get('d'))S.desk=Q.get('d');
-render();journey();play(0);setInterval(tick,1000);
+render();deals();journey();play(0);setInterval(tick,1000);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play(SCI);o.disconnect()}},{threshold:.4}).observe($('#flow .df'));
 </script>
 </body>
