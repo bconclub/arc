@@ -862,6 +862,11 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
 .phone .inspcard{padding:10px 14px}
 .phone .inspcard ul{gap:4px;margin-top:6px}
 .phone .cta{padding:8px 16px 18px;gap:6px}
+.sghero{position:relative;flex:1 1 0;min-height:150px;overflow:hidden}
+.sghero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sghero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,244,244,0) 45%,rgba(245,244,244,.92) 88%,#F5F4F4 100%)}
+.sghero div{position:absolute;left:20px;right:20px;bottom:6px;z-index:1}
+.sghero p{font-size:14px;margin-top:4px;color:var(--ink2)}
 
 /* v11: app and panel modes, sign-in, sell steps */
 .phone .scroll{overflow-y:auto;scrollbar-width:none}.phone .scroll::-webkit-scrollbar{display:none}
@@ -1265,7 +1270,7 @@ function addBid(who,amt){
   let ext=false; if(left()<120){S.ends=Date.now()+120000;ext=true}
   S.rivalIn=7+Math.floor(Math.random()*7);
   render();
-  toast(who===ME?(ext?'Bid placed. Under 2 minutes left, so the timer is back to 2:00':'Bid placed. You are leading at '+rs(amt)):(S.mine?`${who} bid ${rs(amt)}. You have been outbid`:`${who} bid ${rs(amt)}`)+(ext&&who!==ME?' · timer extended':''));
+  if(!(MODE==='app'&&who!==ME&&!(S.view==='listing'&&S.car==='creta')))toast(who===ME?(ext?'Bid placed. Under 2 minutes left, so the timer is back to 2:00':'Bid placed. You are leading at '+rs(amt)):(S.mine?`${who} bid ${rs(amt)}. You have been outbid`:`${who} bid ${rs(amt)}`)+(ext&&who!==ME?' · timer extended':''));
   flow();
 }
 function rival(){const r=['Bidder 2','Bidder 3','Bidder 5','Bidder 7','Bidder 4'].filter(x=>x!==S.leader);addBid(r[Math.floor(Math.random()*r.length)],S.bid+STEP)}
@@ -1346,31 +1351,33 @@ function vSell(){const c=CARS.creta,L=S.sell,m=L.mode,live=m==='live',fee=FEE(L.
   const top=`<div class="apptop" style="padding-bottom:8px"><span data-act="${st>1?'sstep':'go'}" data-arg="${st>1?st-1:'browse'}" role="button" tabindex="0" aria-label="Back">${ic('arrow-left')}</span><span class="t2" style="font-size:13px">Step ${st} of 4</span></div>
   <div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
   const next=`<div class="cta"><button class="btn" data-act="sstep" data-arg="${st+1}">Continue</button></div>`;
-  if(st===1) return status+top+`<div class="h1">Add photos</div>
+  if(st===1) return status+top+`<div class="scroll" style="flex:0 1 auto;min-height:0;padding-bottom:8px"><div class="h1">Add photos</div>
   <div class="shot1"><div class="photo"><img src="${c.photos[0].s}" alt=""><span class="pmask"></span><span class="tl tag light">${ic('eye-off')}Plate hidden</span><span class="br tag light">1 / 24</span></div></div>
   <div class="shots">${c.photos.slice(1).map(x=>ph(x)).join('')}<div class="more" data-act="say" data-arg="The camera or gallery would open here" role="button" tabindex="0">${ic('plus')}</div></div>
   <div class="flabel">Number plate found in your photo</div>
   <div class="card" style="margin:0 16px;padding:4px 0"><div class="vrow"><span class="plate" style="margin-top:1px">${c.plate}</span><div style="flex:1"><b>Read from the photo</b><small>Tap to correct it</small></div></div>
     <div class="vrow">${ic('eye-off')}<div><b>Hidden in every public photo</b><small>Buyers never see your number</small></div></div>
-    <div class="vrow">${ic('lock')}<div><b>Saved for the RTO check</b><small>Owners, loan, challans and insurance</small></div></div></div>`+next;
-  if(st===2) return status+top+`<div class="h1">Car details</div>
+    <div class="vrow">${ic('lock')}<div><b>Saved for the RTO check</b><small>Owners, loan, challans and insurance</small></div></div></div></div>`+next;
+  if(st===2) return status+top+`<div class="scroll" style="flex:0 1 auto;min-height:0;padding-bottom:8px"><div class="h1">Car details</div>
   <div class="card carline">${ph(c.photos[0])}<div><div style="font-weight:500">2021 Hyundai Creta SX(O)</div><div class="t2" style="font-size:13px">Filled from vehicle records. Change anything that is wrong.</div></div></div>
   <div class="flabel">Owner</div>${chips('owners',[['1st','1st owner'],['2nd','2nd owner'],['3rd+','3rd or more']])}
   <div class="flabel">Kilometres driven</div>
   <div class="field" style="margin:0 16px;flex:none;color:var(--ink)"><input class="inp" id="inkm" inputmode="numeric" maxlength="8" value="${L.km}"><span class="t2">km</span></div>
   <div class="flabel">Fuel</div>${chips('fuel',[['Petrol'],['Diesel'],['CNG'],['Electric']])}
   <div class="flabel">Engine</div>${chips('cc',[[1197,'1,197 cc'],[1493,'1,493 cc'],[1999,'1,999 cc']])}
-  <div class="card tariff"><div><span class="lab">Tariff band · set from engine size</span><b>${BAND(L.cc)}</b></div><div style="text-align:right"><span class="lab">Inspection</span><b class="num">${rs(fee)}</b></div></div>`+next;
-  if(st===3) return status+top+`<div class="h1">Price and how to sell</div>
+  <div class="card tariff"><div><span class="lab">Tariff band · set from engine size</span><b>${BAND(L.cc)}</b></div><div style="text-align:right"><span class="lab">Inspection</span><b class="num">${rs(fee)}</b></div></div></div>`+next;
+  if(st===3) return status+top+`<div class="scroll" style="flex:0 1 auto;min-height:0;padding-bottom:8px"><div class="h1">Price and how to sell</div>
   <div class="flabel">Asking price</div>
   <div class="card price"><b class="num">₹9,40,000</b><span class="t2" style="font-size:12px">Similar cars sold at ₹8.9L to ₹9.6L</span></div>
   <div class="flabel">How do you want to sell</div>
-  <div class="card opts">${[['fixed','Fixed price','Buyers pay the asking price'],['offers','Accept offers','Buyers can offer below asking'],['live','Live auction','Any owner can run one · 5 days · needs an inspection']].map(([k,t,d])=>`<div class="opt ${m===k?'on':''}" data-act="mode" data-arg="${k}" role="button" tabindex="0"><span class="radio"></span><div style="flex:1"><b>${t}</b><small>${d}</small></div>${k==='live'?'<span class="dot live"></span>':''}</div>`).join('')}</div>`+next;
-  return status+top+`<div class="h1">Publish your car</div>
+  <div class="card opts">${[['fixed','Fixed price','Buyers pay the asking price'],['offers','Accept offers','Buyers can offer below asking'],['live','Live auction','Any owner can run one · 5 days · needs an inspection']].map(([k,t,d])=>`<div class="opt ${m===k?'on':''}" data-act="mode" data-arg="${k}" role="button" tabindex="0"><span class="radio"></span><div style="flex:1"><b>${t}</b><small>${d}</small></div>${k==='live'?'<span class="dot live"></span>':''}</div>`).join('')}</div>
+  <div class="flabel">What this means</div>
+  <div class="card" style="margin:0 16px;padding:4px 0">${({fixed:[['tag','Buyers pay your asking price','No bargaining on the listing'],['bell','Enquiries reach you directly','In Alerts and on WhatsApp'],['pencil','Change the price any time','The listing updates at once']],offers:[['tag','Buyers send offers below your price','You see every offer'],['check','You accept or decline each one','Nothing is sold without your yes'],['pencil','Change the price any time','The listing updates at once']],live:[['shield-check','Inspection comes first','The report is published with your car'],['timer','Bidding stays open for 5 days','A late bid adds 2 minutes'],['bell','Every bid reaches you','In Alerts and on WhatsApp']]})[m].map(r=>`<div class="vrow">${ic(r[0])}<div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join('')}</div></div>`+next;
+  return status+top+`<div class="scroll" style="flex:0 1 auto;min-height:0;padding-bottom:8px"><div class="h1">Publish your car</div>
   <div class="card carline">${ph(c.photos[0])}<div><span class="plate">${c.plate}</span><div style="font-weight:500;margin-top:6px">Hyundai Creta SX(O)</div><div class="t2" style="font-size:13px">${L.owners} owner · ${L.km} km · ${L.fuel} · ${L.cc.toLocaleString('en-IN')} cc</div><div class="t2" style="font-size:13px">₹9,40,000 · ${m==='live'?'Live auction':m==='offers'?'Accept offers':'Fixed price'}</div></div></div>
   <div class="card inspcard"><div class="top"><b style="font-weight:500">Inspection</b><b class="num" style="font-weight:500">${rs(fee)}</b></div>
     <ul><li>${ic('check')}16-page report with photos</li><li>${ic('check')}Verified badge on your listing</li><li>${ic('check')}Priority placement${live?' in bidding':' in search'}</li></ul>
-    <div class="slot"><span>Sat 5 Dec · 10:00 am · your address</span><span class="act">Change</span></div></div>
+    <div class="slot"><span>Sat 5 Dec · 10:00 am · your address</span><span class="act">Change</span></div></div></div>
   <div class="cta"><button class="btn" data-act="book">Pay ${rs(fee)}, book inspection and upload</button><button class="btn ghost" data-act="free">Upload free</button><span class="t3" style="font-size:12px;text-align:center">${live?'Free upload lists the car now. Live bidding starts after an inspection.':'Free listings rank below inspected cars.'}</span></div>`}
 
 function vLive(){const c=CARS.creta;const up=[['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','2016 Maruti Swift VDi','8:20 pm','Opens at ₹3,40,000'],['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png','2021 Mahindra XUV700 AX7','8:40 pm','Opens at ₹16,50,000'],['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg','2020 Kia Seltos X-Line','9:00 pm','Opens at ₹11,90,000']];
@@ -1404,8 +1411,8 @@ function vCheck(){const rows=[['Registration','March 2021 · KA-03 Indiranagar R
   </div><div class="cta" style="margin-top:0"><button class="btn" data-act="go" data-arg="report">Open the inspection report</button></div>`}
 
 function vSignin(){const A=S.auth,code=A.step==='code',f=A.phone;
-  return status+`<div style="padding:40px 20px 0"><span class="word" style="font-size:28px">Cars <em>Live</em></span><p class="t2" style="font-size:14px;margin-top:6px">Bengaluru’s used cars, live every day</p></div>
-  <div style="padding:36px 16px 0"><div class="h1" style="padding:0">${code?'Enter the code':'Sign in'}</div><p class="t2" style="font-size:13px;margin-top:4px">${code?`Sent on WhatsApp to +91 ${f.slice(0,5)} ${f.slice(5)}`:'We will send a 6-digit code to your WhatsApp'}</p></div>
+  return status+`<div class="sghero"><img src="${CARS.creta.photos[0].s}" alt=""><div><span class="word" style="font-size:30px">Cars <em>Live</em></span><p>Bengaluru’s used cars, live every day</p></div></div>
+  <div style="padding:20px 16px 0"><div class="h1" style="padding:0">${code?'Enter the code':'Sign in'}</div><p class="t2" style="font-size:13px;margin-top:4px">${code?`Sent on WhatsApp to +91 ${f.slice(0,5)} ${f.slice(5)}`:'We will send a 6-digit code to your WhatsApp'}</p></div>
   ${code?`<div class="wamsg" data-act="fillcode" role="button" tabindex="0">${ic('message-circle')}<div><b>WhatsApp · Cars Live</b><small>${DEMO_CODE} is your Cars Live code. Tap to fill it in.</small></div></div>
   <div class="flabel">6-digit code</div>
   <input class="field inp otpin" id="incode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······" value="${A.code}">
@@ -1456,10 +1463,15 @@ function vAccount(){const rows=[['shield-check','Identity verified','Checked whe
 function vBids(){const c=CARS.creta,mineLead=S.leader===ME;
   const st=!S.mine?'':S.closed?(mineLead?'<span class="pill lead">Won</span>':'<span class="pill out">Lost</span>'):(mineLead?'<span class="pill lead">Leading</span>':'<span class="pill out">Outbid</span>');
   return status+`<div class="ptop"><b style="font-size:20px">My bids</b></div>
+  <div class="scroll" style="flex:0 1 auto;min-height:0;padding-bottom:8px">
   ${S.mine?`<div class="card myb" data-act="open" data-arg="creta" role="button" tabindex="0">${ph(c.photos[0])}<div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><span class="plate">${c.plate}</span>${st}</div><div style="font-weight:500;margin-top:6px">${c.title}</div><div class="t2 num" style="font-size:13px">Your bid ${rs(S.mine)} · now ${rs(S.bid)}</div></div></div>
   <p class="t3" style="font-size:13px;padding:12px 16px 0">Refundable deposit of ₹5,000 is held while you have an active bid.</p>`
-  :`<div class="result"><b style="font-weight:500">No bids yet</b><p class="t2" style="font-size:13px;margin-top:4px">Open a live auction and place a bid. A refundable ₹5,000 deposit is held while your bid is active.</p><button class="btn" style="width:100%;margin-top:12px" data-act="open" data-arg="creta">See the live auction</button></div>`}
-  <div style="margin-top:auto"></div>`+tabbar('bids')}
+  :`<div class="result"><b style="font-weight:500">No bids yet</b><p class="t2" style="font-size:13px;margin-top:4px">Open a live auction and place a bid. A refundable ₹5,000 deposit is held while your bid is active.</p><button class="btn" style="width:100%;margin-top:12px" data-act="open" data-arg="creta">See the live auction</button></div>
+  <div class="sech"><b>On air now</b><span></span></div>
+  <div class="card myb" style="margin-top:0" data-act="open" data-arg="creta" role="button" tabindex="0">${ph(c.photos[0])}<div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><span class="plate">${c.plate}</span><span class="tm tmr">${S.closed?'Ended':fmtT(left())}</span></div><div style="font-weight:500;margin-top:6px">${c.title}</div><div class="t2 num" style="font-size:13px"><span class="livebid">${rs(S.bid)}</span> · <span class="livecount">${S.count}</span> bids · tap to bid</div></div></div>
+  <div class="sech"><b>Opening tonight</b><span></span></div>
+  ${[['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','2016 Maruti Swift VDi','8:20 pm','Opens at ₹3,40,000'],['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png','2021 Mahindra XUV700 AX7','8:40 pm','Opens at ₹16,50,000'],['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg','2020 Kia Seltos X-Line','9:00 pm','Opens at ₹11,90,000']].map(u=>`<div class="card myb" style="margin-top:0;margin-bottom:8px">${ph({s:u[0]})}<div style="flex:1"><b style="font-weight:500">${u[1]}</b><div class="t2" style="font-size:13px">${u[2]} · ${u[3]}</div></div></div>`).join('')}`}
+  </div><div style="margin-top:auto"></div>`+tabbar('bids')}
 
 /* ---------- desk ---------- */
 const DGRP={dealer:'d',leads:'d',addcar:'d',today:'a',review:'a',inspections:'a',auction:'a',deals:'a'};
