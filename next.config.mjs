@@ -11,6 +11,14 @@ const nextConfig = {
       // Cars Live client demo (public/reports/carslive). /castlive is the spoken-aloud misspelling.
       { source: "/carslive", destination: "/reports/carslive", permanent: false },
       { source: "/castlive", destination: "/reports/carslive", permanent: false },
+      // Cars Live app page, panel and Android demo build.
+      { source: "/carslive/app", destination: "/reports/carslive/app.html", permanent: false },
+      { source: "/carslive/panel", destination: "/reports/carslive/panel.html", permanent: false },
+      { source: "/carslive/apk", destination: "/reports/carslive/carslive.apk", permanent: false },
+      // carslive.bconclub.com opens the panel; /app and /apk are the phone app and its download.
+      { source: "/", has: [{ type: "host", value: "carslive.bconclub.com" }], destination: "/reports/carslive/panel.html", permanent: false },
+      { source: "/app", has: [{ type: "host", value: "carslive.bconclub.com" }], destination: "/reports/carslive/app.html", permanent: false },
+      { source: "/apk", has: [{ type: "host", value: "carslive.bconclub.com" }], destination: "/reports/carslive/carslive.apk", permanent: false },
     ];
   },
   // arc.bconclub.com/reports/<slug> is a client market report, static files in public/reports

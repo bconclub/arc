@@ -862,6 +862,46 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
 .phone .inspcard{padding:10px 14px}
 .phone .inspcard ul{gap:4px;margin-top:6px}
 .phone .cta{padding:8px 16px 18px;gap:6px}
+
+/* v11: app and panel modes, sign-in, sell steps */
+.phone .scroll{overflow-y:auto;scrollbar-width:none}.phone .scroll::-webkit-scrollbar{display:none}
+.inp{border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:0;flex:1;min-width:0;padding:0}
+input.otpin{display:block;width:calc(100% - 32px);margin:0 16px;box-sizing:border-box;height:54px;flex:none;text-align:center;letter-spacing:.45em;font-size:22px;font-weight:500;color:var(--ink);border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:0 12px}
+input.otpin:focus{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.wamsg{display:flex;gap:10px;align-items:flex-start;margin:16px 16px 0;padding:10px 12px;border-radius:14px;background:#E7F6EC;border:1px solid #BFE5CB;cursor:pointer;text-align:left}
+.wamsg svg{width:18px;height:18px;color:#1F8A4C;flex:none;margin-top:2px}.wamsg b{display:block;font-size:13px;font-weight:500;color:#14532D}.wamsg small{font-size:13px;color:#2F5D40}
+.phone .cta .btn svg{width:18px;height:18px}
+.phone .cta .btn.ghost{background:rgba(255,255,255,.6)}
+.cats.chips{padding-top:0;flex-wrap:wrap}.cats.chips span{cursor:pointer}
+.tariff{margin:14px 16px 0;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tariff .lab{display:block;font-size:12px;color:var(--ink2)}.tariff b{font-weight:500;font-size:16px}
+.shot1{padding:14px 16px 0}.shot1 .photo{height:190px;border-radius:16px}
+.shot1 .tag svg{width:13px;height:13px;margin-right:4px}
+.pmask{position:absolute;left:39%;top:66%;width:22%;height:9%;border-radius:4px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:rgba(240,240,240,.55)}
+.shots{display:flex;gap:8px;padding:8px 16px 0}.shots .photo,.shots .more{flex:1;height:58px;border-radius:10px}
+.shots .more{display:grid;place-items:center;border:1px dashed var(--line2);color:var(--ink2);cursor:pointer}.shots .more svg{width:18px;height:18px}
+.svc{padding:12px;display:flex;flex-direction:column;gap:2px;cursor:pointer}.svc svg{width:20px;height:20px;color:var(--brand);margin-bottom:6px}.svc b{font-weight:500;font-size:14px}.svc small{font-size:12px;color:var(--ink2)}
+body.m-app{overflow:hidden;background:#F5F4F4}
+.m-app .s-bar,.m-app section:not(#demo),.m-app .s-foot,.m-app .s-demohead,.m-app #phoneseg,.m-app .s-hint{display:none!important}
+.m-app #demo{padding:0!important}.m-app #demo .s-wrap{max-width:none;padding:0;margin:0}.m-app .appgrid{display:block}
+.m-app #phonebox{position:fixed!important;top:0;margin:0}.m-app .phone{border-radius:0;box-shadow:none}
+.m-app .status{height:14px;visibility:hidden}
+.m-app .toast{bottom:96px}
+body.m-panel{background:#F5F4F4}
+.m-panel .s-bar,.m-panel section:not(#panels),.m-panel .s-foot,.m-panel .s-demohead,.m-panel .s-hint{display:none!important}
+.m-panel #panels{padding:14px 0 24px!important}.m-panel #panels .s-wrap{max-width:1720px;padding:0 16px}
+.m-panel .bbar .dots{display:none}
+.role-d #deskseg .s-pick:nth-child(2),.role-a #deskseg .s-pick:nth-child(1){display:none}
+.plout{margin-left:14px;font-size:13px;color:var(--brand-deep);cursor:pointer;text-decoration:underline}
+#plogin{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 80% 10%,rgba(215,20,26,.5),transparent 70%),radial-gradient(50% 45% at 10% 95%,rgba(215,20,26,.32),transparent 70%),#0B0B0D}
+.plcard{width:min(400px,100%);padding:30px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.86));box-shadow:0 30px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 #fff;display:flex;flex-direction:column}
+.plcard h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:22px 0 4px}.plcard p{font-size:13px;color:var(--ink2);margin-bottom:20px}
+.plcard label{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.plf{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line2);margin-bottom:14px}
+.plf:focus-within{border-color:var(--brand)}.plf b{font-weight:500}.plf input{border:0;outline:0;background:transparent;font:inherit;font-size:16px;flex:1;min-width:0}
+.plcard .btn{height:48px;border-radius:24px;font-size:15px;background:var(--grad);color:#fff;border:0;cursor:pointer}
+.plrole{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line2);margin-bottom:10px;cursor:pointer;font:inherit}
+.plrole:hover{border-color:var(--brand)}.plrole b{display:block;font-weight:500;font-size:15px}.plrole small{font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -1178,6 +1218,7 @@ tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
 </template>
 
 <script>
+const MODE=window.MODE||'';if(MODE)document.body.classList.add('m-'+MODE);
 const $=s=>document.querySelector(s);
 const rs=n=>'₹'+n.toLocaleString('en-IN');
 const pad=n=>String(n).padStart(2,'0');
@@ -1190,15 +1231,27 @@ const CARS={
   baleno:{plate:'KA 05 NB 2210',title:'2022 Maruti Baleno Alpha',meta:'28,100 km · Petrol · 1st owner · Koramangala',place:'Koramangala · Sri Sai Motors',specs:['28,100 km','Petrol','Manual','1st'],price:645000,was:670000,mode:'Offers on',score:'8.9',
     photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_rear_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_rear_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/960px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg',z:'30% 70%'}]},
   nexon:{plate:'KA 51 MK 7743',title:'2023 Tata Nexon XZA+',meta:'19,600 km · Petrol AMT · 1st owner · HSR Layout',place:'HSR Layout · Sri Sai Motors',specs:['19,600 km','Petrol','AMT','1st'],price:980000,mode:'Fixed price',score:null,
-    photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2023_Tata_Nexon_XZA%2B_rear_view.jpg/960px-2023_Tata_Nexon_XZA%2B_rear_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg',z:'70% 70%'}]}
+    photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2023_Tata_Nexon_XZA%2B_rear_view.jpg/960px-2023_Tata_Nexon_XZA%2B_rear_view.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/960px-2023_Tata_Nexon_XZA%2B_front_view.jpg',z:'70% 70%'}]},
+  seltos:{plate:'KA 01 MR 9034',title:'2020 Kia Seltos X-Line',meta:'51,200 km · Diesel · 1st owner · HSR Layout',place:'HSR Layout · Sri Sai Motors',specs:['51,200 km','Diesel','Automatic','1st'],price:1325000,mode:'Offers on',score:'8.6',
+    photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg',z:'30% 70%'}]},
+  xuv:{plate:'KA 53 MF 1180',title:'2021 Mahindra XUV700 AX7',meta:'38,400 km · Diesel · 1st owner · Whitefield',place:'Whitefield · Sri Sai Motors',specs:['38,400 km','Diesel','Automatic','1st'],price:1790000,was:1840000,mode:'Offers on',score:'8.4',
+    photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2023_Mahindra_XUV700_AX7L_rear.jpg/960px-2023_Mahindra_XUV700_AX7L_rear.jpg'}]},
+  glanza:{plate:'KA 51 MP 6641',title:'2022 Toyota Glanza V',meta:'22,900 km · Petrol · 1st owner · Marathahalli',place:'Marathahalli · Sri Sai Motors',specs:['22,900 km','Petrol','Manual','1st'],price:715000,mode:'Fixed price',score:'9.0',
+    photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Toyota_Glanza_%28front%29.jpg/960px-Toyota_Glanza_%28front%29.jpg'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Toyota_Glanza_%28front%29.jpg/960px-Toyota_Glanza_%28front%29.jpg',z:'30% 70%'}]},
+  swift:{plate:'KA 05 MJ 3312',title:'2016 Maruti Swift VDi',meta:'74,500 km · Diesel · 2nd owner · Jayanagar',place:'Jayanagar · Sri Sai Motors',specs:['74,500 km','Diesel','Manual','2nd'],price:365000,mode:'Fixed price',score:null,
+    photos:[{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG'},{s:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Maruti_Suzuki_Swift_4456.JPG/960px-Maruti_Suzuki_Swift_4456.JPG'}]}
 };
+const DEMO_CODE='482916';
+const FEE=cc=>cc<=1200?1999:cc<=1500?2499:2999;
+const BAND=cc=>cc<=1200?'Up to 1,200 cc':cc<=1500?'1,200 to 1,500 cc':'Above 1,500 cc';
+const USER=()=>{try{return localStorage.getItem('cl_user')||''}catch(e){return ''}};
 let S;
 function init(){
   S={view:'browse',car:'creta',photo:0,desk:'auction',bid:912000,next:917000,leader:'Bidder 7',count:14,bidders:new Set(['Bidder 2','Bidder 3','Bidder 5','Bidder 6','Bidder 7','Bidder 4']),
     ends:Date.now()+(2*3600+14*60+9)*1000,paused:false,pausedLeft:0,sim:true,rivalIn:14,closed:false,step:0,reserve:880000,mine:0,
     hist:[750000,780000,805000,822000,838000,851000,862000,874000,883000,892000,898000,902000,907000,912000],
     log:[{t:'21:42:10',w:'Bidder 7',a:912000},{t:'21:36:27',w:'Bidder 5',a:907000},{t:'21:28:03',w:'Bidder 3',a:902000},{t:'21:25:11',w:'Bidder 6',a:898000,flag:'Same device as Bidder 3'},{t:'21:20:49',w:'Bidder 2',a:892000}],
-    sell:{mode:'live'},booked:false,insp:[{l:'Front left tread depth',v:'3 mm',s:'att'},{l:'Front right tread depth',v:'3 mm',s:'att'},{l:'Rear tyres',v:'6 mm',s:'ok'},{l:'Alloy wheels',v:'Minor scuffs',s:''},{l:'Spare wheel and tools',v:'Check and photograph',s:''}]};
+    sell:{mode:'live',step:1,owners:'1st',km:'42,300',fuel:'Diesel',cc:1493},booked:false,listed:false,auth:{step:'phone',phone:'',code:''},insp:[{l:'Front left tread depth',v:'3 mm',s:'att'},{l:'Front right tread depth',v:'3 mm',s:'att'},{l:'Rear tyres',v:'6 mm',s:'ok'},{l:'Alloy wheels',v:'Minor scuffs',s:''},{l:'Spare wheel and tools',v:'Check and photograph',s:''}]};
 }
 const left=()=>S.paused?S.pausedLeft:(S.ends-Date.now())/1000;
 let toastT; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -1236,8 +1289,10 @@ function vBrowse(){const c=CARS.creta;return status+`
     <div class="photo"><img src="${c.photos[0].s}" alt=""><span class="tl plate">${c.plate}</span>${liveTag()}<span class="br tag light">1 / 24</span></div>
     <div class="body"><div class="title">${c.title}</div><div class="meta">${c.meta}</div>
       <div class="bidrow"><div><div class="lab">${S.closed?'Sold for':'Current bid'} · ${S.count} bids</div><div class="big num">${rs(S.bid)}</div></div><span class="insp">${ic('shield-check')}Inspected 8.2</span></div></div></div>
-  <div class="sech"><b>Hot drops</b><span>See all 46</span></div>
-  <div class="two">${['baleno','nexon'].map(k=>{const x=CARS[k];return `<div class="card mini" data-act="open" data-arg="${k}" role="button" tabindex="0"><div class="photo"><img src="${x.photos[0].s}" alt=""><span class="tl plate">${x.plate}</span><span class="dtag ${x.was?'off':'hot'}" style="position:absolute;left:10px;bottom:10px">${x.was?rs(x.was-x.price)+' off':'New · 2 h'}</span></div><div class="body"><div class="title">${x.title}</div><div class="meta">${x.meta.split(' · ').slice(0,2).join(' · ')}</div><div class="mprice num">${rs(x.price)}${x.was?`<span class="was">${rs(x.was)}</span>`:''}</div>${x.score?`<span class="insp">${ic('shield-check')}Inspected ${x.score}</span>`:`<span class="insp t3">Dealer · Not inspected</span>`}</div></div>`}).join('')}</div>
+  <div class="sech"><b>Hot drops</b><span>${Object.keys(CARS).length-1} cars today</span></div>
+  <div class="two">${Object.keys(CARS).filter(k=>!CARS[k].auction).map(k=>{const x=CARS[k];return `<div class="card mini" data-act="open" data-arg="${k}" role="button" tabindex="0"><div class="photo"><img src="${x.photos[0].s}" alt=""><span class="tl plate">${x.plate}</span><span class="dtag ${x.was?'off':'hot'}" style="position:absolute;left:10px;bottom:10px">${x.was?rs(x.was-x.price)+' off':'New · 2 h'}</span></div><div class="body"><div class="title">${x.title}</div><div class="meta">${x.meta.split(' · ').slice(0,2).join(' · ')}</div><div class="mprice num">${rs(x.price)}${x.was?`<span class="was">${rs(x.was)}</span>`:''}</div>${x.score?`<span class="insp">${ic('shield-check')}Inspected ${x.score}</span>`:`<span class="insp t3">Dealer · Not inspected</span>`}</div></div>`}).join('')}</div>
+  <div class="sech"><b>Services</b><span>Done for you</span></div>
+  <div class="two" style="padding-bottom:18px">${[['clipboard-check','Inspection','16-page report · from ₹1,999','sell'],['shield','1-year warranty','Engine plus, on cars sold here','warranty'],['file-check-2','RTO transfer','We do the paperwork · ₹10,000','deal'],['search-check','Vehicle check','Challans, loan, owners','check']].map(x=>`<div class="card svc" data-act="go" data-arg="${x[3]}" role="button" tabindex="0">${ic(x[0])}<b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
   </div>`+tabbar('browse')}
 
 function bidPanel(){
@@ -1279,23 +1334,43 @@ function vReport(){const bars=[['Engine',90],['Transmission',85],['Body and pain
   <div class="card" style="margin:10px 16px 0;padding:12px 14px"><b style="font-weight:500">In this report</b><div class="chips">${['Exterior panels','Accident check','Glass and lights','Tyres','Engine bay','Transmission','Suspension','Brakes','Electricals and AC','Interior','Underbody','OBD scan','Test drive','Photo index'].map(x=>`<span>${x}</span>`).join('')}</div></div>
   </div><div class="cta" style="margin-top:0"><button class="btn" data-act="say" data-arg="The full 16-page PDF would download here">Download PDF</button></div>`}
 
-function vSell(){const c=CARS.creta,m=S.sell.mode,live=m==='live';
-  if(S.booked) return status+`<div class="ptop"><span data-act="unbook" role="button" tabindex="0" aria-label="Back">${ic('arrow-left')}</span><b>Inspection booked</b></div>
-    <div class="result"><div class="lab">Saturday 5 December</div><div class="big" style="margin-top:2px">10:00 am</div><p class="t2" style="font-size:13px;margin-top:6px">At your address in Indiranagar. Inspector Ravi K will call before arriving. Takes about 45 minutes.</p></div>
-    <div class="card inspcard"><b style="font-weight:500">What happens next</b><ul><li>${ic('check')}Your listing is live now, marked not inspected</li><li>${ic('check')}Report published within a day of the visit</li><li>${ic('check')}${live?'Bidding opens automatically for 5 days':'Verified badge added to your listing'}</li></ul></div>
-    <div class="cta"><button class="btn" data-act="go" data-arg="browse">Done</button></div>`;
-  return status+`<div class="apptop" style="padding-bottom:8px"><span data-act="go" data-arg="browse" role="button" tabindex="0" aria-label="Back">${ic('arrow-left')}</span><span class="t2" style="font-size:13px">Step 3 of 4</span></div>
-  <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  <div class="h1">Price and how to sell</div>
-  <div class="card carline">${ph(c.photos[0])}<div><span class="plate">${c.plate}</span><div style="font-weight:500;margin-top:6px">Hyundai Creta SX(O)</div><div class="t2" style="font-size:13px">2021 · Diesel · from vehicle records</div></div></div>
+function vSell(){const c=CARS.creta,L=S.sell,m=L.mode,live=m==='live',fee=FEE(L.cc);
+  const done=(t,big,p,li)=>status+`<div class="ptop"><span data-act="unbook" role="button" tabindex="0" aria-label="Back">${ic('arrow-left')}</span><b>${t}</b></div>
+    <div class="result">${big}<p class="t2" style="font-size:13px;margin-top:6px">${p}</p></div>
+    <div class="card inspcard"><b style="font-weight:500">What happens next</b><ul>${li.map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul></div>
+    <div class="cta"><button class="btn" data-act="selldone">Done</button></div>`;
+  if(S.booked) return done('Inspection booked',`<div class="lab">Saturday 5 December</div><div class="big" style="margin-top:2px">10:00 am</div>`,'At your address in Indiranagar. Inspector Ravi K will call before arriving. Takes about 45 minutes.',['Your listing is live now, marked not inspected','Report published within a day of the visit',live?'Bidding opens automatically for 5 days':'Verified badge added to your listing']);
+  if(S.listed) return done('Your car is listed',`<div class="lab">Free listing</div><div class="big" style="margin-top:2px">Live now</div>`,'Buyers in Bengaluru can see it. It is marked not inspected and ranks below inspected cars.',['Enquiries arrive in Alerts and on WhatsApp',live?'Live bidding switches on after an inspection':'You can change the price any time','Book an inspection later from this listing']);
+  const st=L.step,chips=(k,arr)=>`<div class="cats chips">${arr.map(v=>`<span class="${String(L[k])===String(v[0])?'on':''}" data-act="sset" data-arg="${k}:${v[0]}" role="button" tabindex="0">${v[1]||v[0]}</span>`).join('')}</div>`;
+  const top=`<div class="apptop" style="padding-bottom:8px"><span data-act="${st>1?'sstep':'go'}" data-arg="${st>1?st-1:'browse'}" role="button" tabindex="0" aria-label="Back">${ic('arrow-left')}</span><span class="t2" style="font-size:13px">Step ${st} of 4</span></div>
+  <div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  const next=`<div class="cta"><button class="btn" data-act="sstep" data-arg="${st+1}">Continue</button></div>`;
+  if(st===1) return status+top+`<div class="h1">Add photos</div>
+  <div class="shot1"><div class="photo"><img src="${c.photos[0].s}" alt=""><span class="pmask"></span><span class="tl tag light">${ic('eye-off')}Plate hidden</span><span class="br tag light">1 / 24</span></div></div>
+  <div class="shots">${c.photos.slice(1).map(x=>ph(x)).join('')}<div class="more" data-act="say" data-arg="The camera or gallery would open here" role="button" tabindex="0">${ic('plus')}</div></div>
+  <div class="flabel">Number plate found in your photo</div>
+  <div class="card" style="margin:0 16px;padding:4px 0"><div class="vrow"><span class="plate" style="margin-top:1px">${c.plate}</span><div style="flex:1"><b>Read from the photo</b><small>Tap to correct it</small></div></div>
+    <div class="vrow">${ic('eye-off')}<div><b>Hidden in every public photo</b><small>Buyers never see your number</small></div></div>
+    <div class="vrow">${ic('lock')}<div><b>Saved for the RTO check</b><small>Owners, loan, challans and insurance</small></div></div></div>`+next;
+  if(st===2) return status+top+`<div class="h1">Car details</div>
+  <div class="card carline">${ph(c.photos[0])}<div><div style="font-weight:500">2021 Hyundai Creta SX(O)</div><div class="t2" style="font-size:13px">Filled from vehicle records. Change anything that is wrong.</div></div></div>
+  <div class="flabel">Owner</div>${chips('owners',[['1st','1st owner'],['2nd','2nd owner'],['3rd+','3rd or more']])}
+  <div class="flabel">Kilometres driven</div>
+  <div class="field" style="margin:0 16px;flex:none;color:var(--ink)"><input class="inp" id="inkm" inputmode="numeric" maxlength="8" value="${L.km}"><span class="t2">km</span></div>
+  <div class="flabel">Fuel</div>${chips('fuel',[['Petrol'],['Diesel'],['CNG'],['Electric']])}
+  <div class="flabel">Engine</div>${chips('cc',[[1197,'1,197 cc'],[1493,'1,493 cc'],[1999,'1,999 cc']])}
+  <div class="card tariff"><div><span class="lab">Tariff band · set from engine size</span><b>${BAND(L.cc)}</b></div><div style="text-align:right"><span class="lab">Inspection</span><b class="num">${rs(fee)}</b></div></div>`+next;
+  if(st===3) return status+top+`<div class="h1">Price and how to sell</div>
   <div class="flabel">Asking price</div>
   <div class="card price"><b class="num">₹9,40,000</b><span class="t2" style="font-size:12px">Similar cars sold at ₹8.9L to ₹9.6L</span></div>
   <div class="flabel">How do you want to sell</div>
-  <div class="card opts">${[['fixed','Fixed price','Buyers pay the asking price'],['offers','Accept offers','Buyers can offer below asking'],['live','Live auction','Any owner can run one · 5 days · needs an inspection']].map(([k,t,d])=>`<div class="opt ${m===k?'on':''}" data-act="mode" data-arg="${k}" role="button" tabindex="0"><span class="radio"></span><div style="flex:1"><b>${t}</b><small>${d}</small></div>${k==='live'?'<span class="dot live"></span>':''}</div>`).join('')}</div>
-  <div class="card inspcard"><div class="top"><b style="font-weight:500">Inspection${live?'':' (optional)'}</b><b class="num" style="font-weight:500">₹2,499</b></div>
+  <div class="card opts">${[['fixed','Fixed price','Buyers pay the asking price'],['offers','Accept offers','Buyers can offer below asking'],['live','Live auction','Any owner can run one · 5 days · needs an inspection']].map(([k,t,d])=>`<div class="opt ${m===k?'on':''}" data-act="mode" data-arg="${k}" role="button" tabindex="0"><span class="radio"></span><div style="flex:1"><b>${t}</b><small>${d}</small></div>${k==='live'?'<span class="dot live"></span>':''}</div>`).join('')}</div>`+next;
+  return status+top+`<div class="h1">Publish your car</div>
+  <div class="card carline">${ph(c.photos[0])}<div><span class="plate">${c.plate}</span><div style="font-weight:500;margin-top:6px">Hyundai Creta SX(O)</div><div class="t2" style="font-size:13px">${L.owners} owner · ${L.km} km · ${L.fuel} · ${L.cc.toLocaleString('en-IN')} cc</div><div class="t2" style="font-size:13px">₹9,40,000 · ${m==='live'?'Live auction':m==='offers'?'Accept offers':'Fixed price'}</div></div></div>
+  <div class="card inspcard"><div class="top"><b style="font-weight:500">Inspection</b><b class="num" style="font-weight:500">${rs(fee)}</b></div>
     <ul><li>${ic('check')}16-page report with photos</li><li>${ic('check')}Verified badge on your listing</li><li>${ic('check')}Priority placement${live?' in bidding':' in search'}</li></ul>
     <div class="slot"><span>Sat 5 Dec · 10:00 am · your address</span><span class="act">Change</span></div></div>
-  <div class="cta"><button class="btn" data-act="book">Pay ₹2,499 and book</button>${live?`<span class="t3" style="font-size:13px">Live bidding needs an inspection</span>`:`<span class="t2" style="font-size:13px" data-act="say" data-arg="Listed without inspection. It will rank below inspected cars" role="button" tabindex="0">List without inspection</span>`}</div>`}
+  <div class="cta"><button class="btn" data-act="book">Pay ${rs(fee)}, book inspection and upload</button><button class="btn ghost" data-act="free">Upload free</button><span class="t3" style="font-size:12px;text-align:center">${live?'Free upload lists the car now. Live bidding starts after an inspection.':'Free listings rank below inspected cars.'}</span></div>`}
 
 function vLive(){const c=CARS.creta;const up=[['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Maruti_Suzuki_Swift_2092.JPG/960px-Maruti_Suzuki_Swift_2092.JPG','2016 Maruti Swift VDi','8:20 pm','Opens at ₹3,40,000'],['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/960px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png','2021 Mahindra XUV700 AX7','8:40 pm','Opens at ₹16,50,000'],['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2020_Kia_Seltos_X-Line.jpg/960px-2020_Kia_Seltos_X-Line.jpg','2020 Kia Seltos X-Line','9:00 pm','Opens at ₹11,90,000']];
   return status+`<div class="ptop"><b style="font-size:20px">Live</b><span class="t3" style="margin-left:auto;font-size:13px">Every day, 8 pm</span></div>
@@ -1327,15 +1402,17 @@ function vCheck(){const rows=[['Registration','March 2021 · KA-03 Indiranagar R
   <p class="t3" style="font-size:12px;padding:12px 16px 0">From vehicle and insurance records, with the owner’s consent. The claim matches the repainted door in the inspection report.</p>
   </div><div class="cta" style="margin-top:0"><button class="btn" data-act="go" data-arg="report">Open the inspection report</button></div>`}
 
-function vSignin(){
+function vSignin(){const A=S.auth,code=A.step==='code',f=A.phone;
   return status+`<div style="padding:40px 20px 0"><span class="word" style="font-size:28px">Cars <em>Live</em></span><p class="t2" style="font-size:14px;margin-top:6px">Bengaluru’s used cars, live every day</p></div>
-  <div style="padding:36px 16px 0"><div class="h1" style="padding:0">Sign in</div><p class="t2" style="font-size:13px;margin-top:4px">We will send a 6-digit code to your WhatsApp</p></div>
-  <div class="flabel">Phone number</div>
-  <div class="field" style="margin:0 16px;flex:none;color:var(--ink)"><b style="font-weight:500">+91</b><span style="color:var(--ink)">98450 12345</span></div>
-  <div class="flabel" style="display:flex;align-items:center;gap:6px"><i data-lucide="message-circle" style="width:14px;height:14px;color:#25A244"></i>Code sent on WhatsApp</div>
-  <div class="otp"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span class="cur">6</span></div>
-  <p class="t3" style="font-size:12px;padding:10px 16px 0">Resend in 0:24 · <u>Get the code by SMS instead</u></p>
-  <div class="cta"><button class="btn" data-act="go" data-arg="browse">Verify and continue</button><span class="t3" style="font-size:12px;text-align:center">Your number is never shown to sellers until you book a viewing</span></div>`}
+  <div style="padding:36px 16px 0"><div class="h1" style="padding:0">${code?'Enter the code':'Sign in'}</div><p class="t2" style="font-size:13px;margin-top:4px">${code?`Sent on WhatsApp to +91 ${f.slice(0,5)} ${f.slice(5)}`:'We will send a 6-digit code to your WhatsApp'}</p></div>
+  ${code?`<div class="wamsg" data-act="fillcode" role="button" tabindex="0">${ic('message-circle')}<div><b>WhatsApp · Cars Live</b><small>${DEMO_CODE} is your Cars Live code. Tap to fill it in.</small></div></div>
+  <div class="flabel">6-digit code</div>
+  <input class="field inp otpin" id="incode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······" value="${A.code}">
+  <p class="t3" style="font-size:12px;padding:10px 16px 0">Resend in 0:24 · <u data-act="say" data-arg="Code sent again by SMS" role="button" tabindex="0">Get the code by SMS instead</u> · <u data-act="authback" role="button" tabindex="0">Change number</u></p>
+  <div class="cta"><button class="btn" data-act="verify">Verify and continue</button><span class="t3" style="font-size:12px;text-align:center">Demo sign-in. No real message is sent yet.</span></div>`
+  :`<div class="flabel">Phone number</div>
+  <div class="field" style="margin:0 16px;flex:none;color:var(--ink)"><b style="font-weight:500">+91</b><input class="inp" id="inphone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" value="${f}"></div>
+  <div class="cta"><button class="btn" data-act="sendcode">${ic('message-circle')}Send code on WhatsApp</button><span class="t3" style="font-size:12px;text-align:center">Your number is never shown to sellers until you book a viewing</span></div>`}`}
 
 function vAlerts(){const outbid=S.mine&&S.leader!==ME&&!S.closed;
   const rows=[
@@ -1370,9 +1447,9 @@ function vWarranty(){
 function vAccount(){const rows=[['shield-check','Identity verified','Checked when you signed up',''],['wallet','Bidding deposit','₹5,000 held, refundable',''],['heart','Saved cars','3 cars, 1 price drop','browse'],['file-text','Documents','RC copy, insurance, warranty','warranty'],['bell','Alerts','5 new','alerts'],['key-round','My purchases','2021 Hyundai Creta · handover done','deal']];
   return status+`<div class="ptop"><b style="font-size:20px">Account</b></div>
   <div class="scroll" style="flex-shrink:1">
-  <div class="card carline" style="margin-top:4px"><span class="av" style="width:56px;height:56px;border-radius:28px;font-size:18px">DB</span><div><div style="font-weight:500;font-size:16px">Demo buyer</div><div class="t2" style="font-size:13px">+91 98450 •••45 · Indiranagar</div></div></div>
+  <div class="card carline" style="margin-top:4px"><span class="av" style="width:56px;height:56px;border-radius:28px;font-size:18px">DB</span><div><div style="font-weight:500;font-size:16px">Demo buyer</div><div class="t2" style="font-size:13px">+91 ${(USER()||'9845012345').slice(0,5)} •••${(USER()||'9845012345').slice(-2)} · Indiranagar</div></div></div>
   <div class="card" style="margin:12px 16px 0;padding:4px 0">${rows.map(r=>`<div class="vrow" ${r[3]?`data-act="go" data-arg="${r[3]}" role="button" tabindex="0" style="cursor:pointer"`:''}>${ic(r[0])}<div style="flex:1"><b>${r[1]}</b><small>${r[2]}</small></div>${r[3]?ic('chevron-right','t3'):''}</div>`).join('')}</div>
-  <div class="rowlink" data-act="go" data-arg="signin" role="button" tabindex="0" style="margin-top:12px"><div style="flex:1"><b style="font-weight:500">Sign out</b></div>${ic('log-out','t3')}</div>
+  <div class="rowlink" data-act="signout" role="button" tabindex="0" style="margin-top:12px"><div style="flex:1"><b style="font-weight:500">Sign out</b></div>${ic('log-out','t3')}</div>
   </div>`+tabbar('account')}
 
 function vBids(){const c=CARS.creta,mineLead=S.leader===ME;
@@ -1509,7 +1586,9 @@ function dAuction(){const won=S.closed, lead=S.leader===ME?'Bidder 9':S.leader, 
 /* ---------- render ---------- */
 function render(){
   const v={browse:vBrowse,live:vLive,listing:vListing,report:vReport,sell:vSell,bids:vBids,inspector:vInspector,check:vCheck,signin:vSignin,alerts:vAlerts,deal:vDeal,warranty:vWarranty,account:vAccount}[S.view]||vBrowse;
+  const af=document.activeElement&&document.activeElement.id;
   $('#phone').innerHTML=v();
+  if(af&&/^in/.test(af)){const e=document.getElementById(af);if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}
   const d=$('#desk');
   const DF={auction:dAuction,leads:dLeads,addcar:dAddcar,review:dReview,inspections:dInspections,deals:dDeals};
   if(DF[S.desk]){d.style.height=S.desk==='auction'?'872px':'860px';d.innerHTML=DF[S.desk]()}
@@ -1519,7 +1598,7 @@ function render(){
     d.querySelectorAll('.btn').forEach(x=>{if(/Add car|Bulk upload/.test(x.textContent)){x.dataset.act='desk';x.dataset.arg='addcar'}});}
   const dealer=DGRP[S.desk]==='d';
   $('#baddr').innerHTML=(dealer?'Cars Live for dealers':'Cars Live admin')+'<span class="t3">  /  '+DNAME[S.desk]+'</span>';
-  $('#bwho').innerHTML=dealer?'<span class="sig"><span class="dot ok"></span>Signed in</span><span class="av">RS</span><div><b>Rohit Sharma</b><small>Sri Sai Motors · dealer admin</small></div>':'<span class="sig"><span class="dot ok"></span>Signed in</span><span class="av">PN</span><div><b>Priya Nair</b><small>Cars Live · operations</small></div>';
+  $('#bwho').innerHTML=dealer?'<span class="sig"><span class="dot ok"></span>Signed in</span><span class="av">RS</span><div><b>Rohit Sharma</b><small>Sri Sai Motors · dealer admin</small></div>'+(MODE==='panel'?'<a class="plout" data-act="plout" role="button" tabindex="0">Sign out</a>':''):'<span class="sig"><span class="dot ok"></span>Signed in</span><span class="av">PN</span><div><b>Priya Nair</b><small>Cars Live · operations</small></div>'+(MODE==='panel'?'<a class="plout" data-act="plout" role="button" tabindex="0">Sign out</a>':'');
   document.querySelectorAll('#deskseg button').forEach(b=>b.classList.toggle('on',b.dataset.arg===S.desk));
   document.querySelectorAll('#phoneseg button').forEach(b=>b.classList.toggle('on',(b.dataset.v||b.dataset.arg)===S.view));
   $('#simbtn').textContent=S.sim?'Pause rival bidders':'Resume rival bidders';
@@ -1537,6 +1616,7 @@ function tick(only){
   if(S.sim&&S.bid<960000){S.rivalIn--;if(S.rivalIn<=0)rival()}
 }
 function fit(){
+  if(MODE==='app'){const W=Math.min(innerWidth,480),ps=W/390,p=$('#phone'),b=$('#phonebox');p.style.height=innerHeight/ps+'px';p.style.transform=`scale(${ps})`;b.style.width=W+'px';b.style.height=innerHeight+'px';b.style.left=(innerWidth-W)/2+'px';return}
   const narrow=innerWidth<=980,stage=$('#stage');
   const H=narrow?Math.min(844,(stage.clientWidth)*844/390):Math.max(560,Math.min(844,innerHeight-110));
   const ps=Math.min(1,H/844),pb=$('#phonebox');
@@ -1618,8 +1698,22 @@ const ACT={
   pause(){if(S.closed)return;if(S.paused){S.ends=Date.now()+S.pausedLeft*1000;S.paused=false}else{S.pausedLeft=left();S.paused=true}render();toast(S.paused?'Auction paused. Bidding is blocked on every phone':'Auction resumed')},
   extend(){if(S.closed)return;if(S.paused)S.pausedLeft+=120;else S.ends+=120000;render();toast('2 minutes added by Priya Nair')},
   mode(a){S.sell.mode=a;render()},
-  book(){S.booked=true;render();toast('Payment of ₹2,499 would be taken here')},
-  unbook(){S.booked=false;render()},
+  book(){S.booked=true;render();toast('Payment of '+rs(FEE(S.sell.cc))+' would be taken here')},
+  free(){S.listed=true;render();toast('Listed free')},
+  unbook(){S.booked=false;S.listed=false;render()},
+  selldone(){S.booked=false;S.listed=false;S.sell.step=1;S.view='browse';render()},
+  sstep(a){S.sell.step=Math.max(1,Math.min(4,+a));render()},
+  sset(a){const i=a.indexOf(':'),k=a.slice(0,i),v=a.slice(i+1);S.sell[k]=k==='cc'?+v:v;render()},
+  sendcode(){const v=(($('#inphone')||{}).value||'').replace(/\D/g,'');if(v.length!==10){toast('Enter a 10-digit mobile number');return}S.auth={step:'code',phone:v,code:''};render();toast('Code sent on WhatsApp');setTimeout(()=>{const e=$('#incode');if(e)e.focus()},50)},
+  fillcode(){S.auth.code=DEMO_CODE;render()},
+  authback(){S.auth.step='phone';render()},
+  verify(){const v=(($('#incode')||{}).value||'').trim();if(v!==DEMO_CODE){toast(v.length<6?'Enter the 6-digit code':'That code is not right. Tap the WhatsApp message to fill it in');return}try{localStorage.setItem('cl_user',S.auth.phone)}catch(e){}S.auth={step:'phone',phone:'',code:''};S.view='browse';render();toast('Signed in')},
+  signout(){try{localStorage.removeItem('cl_user')}catch(e){}S.auth={step:'phone',phone:'',code:''};S.view='signin';render()},
+  plsend(){const v=(($('#plphone')||{}).value||'').replace(/\D/g,'');if(v.length!==10){toast('Enter a 10-digit mobile number');return}PL={step:'code',phone:v};plogin()},
+  plverify(){const v=(($('#plcode')||{}).value||'').trim();if(v!==DEMO_CODE){toast('Enter the code shown in the WhatsApp message');return}PL.step='role';plogin()},
+  plfill(){const e=$('#plcode');if(e)e.value=DEMO_CODE},
+  plrole(a){try{localStorage.setItem('cl_panel',a)}catch(e){}prole(a)},
+  plout(){try{localStorage.removeItem('cl_panel')}catch(e){}PL={step:'phone',phone:''};document.body.classList.remove('role-d','role-a');plogin()},
   nextstep(){S.step=Math.min(3,S.step+1);render();toast(['','Token of ₹10,000 held by the payment partner','Viewing confirmed','Handover confirmed by both sides'][S.step])},
   warranty(){toast('1-year engine-plus warranty, valid to December 2027')},
   say(a){toast(a)},
@@ -1631,11 +1725,22 @@ const ACT={
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.arg)}});
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l)return;const el=document.getElementById(l.getAttribute('href').slice(1));if(el){e.preventDefault();el.scrollIntoView();history.replaceState(null,'','#'+el.id)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='inphone')S.auth.phone=t.value.replace(/\D/g,'');else if(t.id==='incode')S.auth.code=t.value;else if(t.id==='inkm')S.sell.km=t.value});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-act][role=button]')){e.preventDefault();e.target.click()}});
 addEventListener('resize',fit);
 init();
+if(MODE==='app'&&!USER())S.view='signin';
+window.clBack=()=>{if(S.view==='sell'&&S.sell.step>1&&!S.booked&&!S.listed){ACT.sstep(S.sell.step-1);return true}if(S.view==='signin'){if(S.auth.step==='code'){ACT.authback();return true}return false}if(S.view==='report'||S.view==='check'){ACT.open(S.car);return true}if(S.view!=='browse'){ACT.go('browse');return true}return false};
+let PL={step:'phone',phone:''};
+function prole(r){document.body.classList.remove('role-d','role-a');document.body.classList.add('role-'+r);const o=$('#plogin');if(o)o.remove();if(DGRP[S.desk]!==r)S.desk=r==='d'?'dealer':'today';render()}
+function plogin(){let o=$('#plogin');if(!o){o=document.createElement('div');o.id='plogin';document.body.appendChild(o)}
+  const b=PL.step==='phone'?`<label>Phone number</label><div class="plf"><b>+91</b><input id="plphone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div><button class="btn" data-act="plsend">Send code on WhatsApp</button>`
+   :PL.step==='code'?`<div class="wamsg" style="margin:0 0 14px" data-act="plfill" role="button" tabindex="0"><i data-lucide="message-circle"></i><div><b>WhatsApp · Cars Live</b><small>${DEMO_CODE} is your Cars Live code. Click to fill it in.</small></div></div><label>6-digit code sent to +91 ${PL.phone.slice(0,5)} ${PL.phone.slice(5)}</label><div class="plf"><input id="plcode" inputmode="numeric" maxlength="6" placeholder="······" style="letter-spacing:.4em;text-align:center"></div><button class="btn" data-act="plverify">Verify and continue</button>`
+   :`<label>This number has two workspaces. Open one.</label><button class="plrole" data-act="plrole" data-arg="d"><span class="av">RS</span><span><b>Sri Sai Motors</b><small>Dealer admin · inventory, leads, add a car</small></span></button><button class="plrole" data-act="plrole" data-arg="a"><span class="av">PN</span><span><b>Cars Live operations</b><small>Staff · reviews, inspections, auctions, deals</small></span></button>`;
+  o.innerHTML=`<div class="plcard"><span class="word" style="font-size:26px">Cars <em>Live</em></span><h2>Sign in to the panel</h2><p>For dealers and Cars Live staff. Demo sign-in, no real message is sent yet.</p>${b}</div>`;lucide.createIcons();const f=o.querySelector('input');if(f)f.focus()}
 const Q=new URLSearchParams(location.search);if(Q.get('p'))S.view=Q.get('p');if(Q.get('d'))S.desk=Q.get('d');
 render();deals();journey();play(0);setInterval(tick,1000);
+if(MODE==='panel'){let r='';try{r=localStorage.getItem('cl_panel')||''}catch(e){}if(r)prole(r);else plogin()}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play(SCI);o.disconnect()}},{threshold:.4}).observe($('#flow .df'));
 </script>
 </body>
