@@ -53,11 +53,18 @@ Ask in the first conversation, write every number down. It is their loss, never 
 ## 4b. Outcomes are pain too
 Pain comes from problems they want to solve and from outcomes they want and don't have. Turn both into TEMQ loss in
 their numbers. Outcomes PROXe enables, and the pain behind each:
-- Every lead answered in under a minute, day and night: every day without it, leads wait and some buy elsewhere.
-- Team on the right lead: today the best lead waits behind the loudest one.
-- More bookings from the same ad spend: leads lost before anyone talks to them.
-- The founder's hours back: hours spent replying are hours not spent selling.
-- One place for every channel: leads split across phones and inboxes, nobody sees the whole picture.
+| Outcome PROXe enables | TEMQ | Pain behind it |
+|---|---|---|
+| Every lead answered in under a minute, day and night | T M | Every day without it, leads wait and some buy elsewhere |
+| More bookings from the same ad spend | M | Leads lost before anyone talks to them |
+| The founder's and front desk's hours back | T E | Hours spent replying are hours not spent selling |
+| Team on the right lead, ranked by intent | E Q | The best lead waits behind the loudest one |
+| Follow-ups that actually happen | E M | "Call me later" leads never get a second touch |
+| One place for every channel | E Q | Leads split across phones and inboxes, nobody sees the whole picture |
+| Less dependence on one person at the desk | T E | When that person is off or leaves, leads drop |
+| Handle more leads without hiring | E M | More ad spend means more staff, or more leads lost |
+| Replies in the customer's own language, every time | Q | Leads in Telugu, Tamil, Kannada, Malayalam get slow or poor replies |
+| Ad spend traced to sales | M Q | You pay for ads and can't say which ones bring customers |
 Every message, ad, script and call starts from one problem or outcome, converted into pain. Never from features.
 
 ## 5. Call flow for the outbound voice agent
