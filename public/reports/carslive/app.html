@@ -1412,15 +1412,13 @@ function vCheck(){const rows=[['Registration','March 2021 · KA-03 Indiranagar R
 
 function vSignin(){const A=S.auth,code=A.step==='code',f=A.phone;
   return status+`<div class="sghero"><img src="${CARS.creta.photos[0].s}" alt=""><div><span class="word" style="font-size:30px">Cars <em>Live</em></span><p>Bengaluru’s used cars, live every day</p></div></div>
-  <div style="padding:20px 16px 0"><div class="h1" style="padding:0">${code?'Enter the code':'Sign in'}</div><p class="t2" style="font-size:13px;margin-top:4px">${code?`Sent on WhatsApp to +91 ${f.slice(0,5)} ${f.slice(5)}`:'We will send a 6-digit code to your WhatsApp'}</p></div>
-  ${code?`<div class="wamsg" data-act="fillcode" role="button" tabindex="0">${ic('message-circle')}<div><b>WhatsApp · Cars Live</b><small>${DEMO_CODE} is your Cars Live code. Tap to fill it in.</small></div></div>
-  <div class="flabel">6-digit code</div>
-  <input class="field inp otpin" id="incode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······" value="${A.code}">
-  <p class="t3" style="font-size:12px;padding:10px 16px 0">Resend in 0:24 · <u data-act="say" data-arg="Code sent again by SMS" role="button" tabindex="0">Get the code by SMS instead</u> · <u data-act="authback" role="button" tabindex="0">Change number</u></p>
-  <div class="cta"><button class="btn" data-act="verify">Verify and continue</button><span class="t3" style="font-size:12px;text-align:center">Demo sign-in. No real message is sent yet.</span></div>`
-  :`<div class="flabel">Phone number</div>
-  <div class="field" style="margin:0 16px;flex:none;color:var(--ink)"><b style="font-weight:500">+91</b><input class="inp" id="inphone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" value="${f}"></div>
-  <div class="cta"><button class="btn" data-act="sendcode">${ic('message-circle')}Send code on WhatsApp</button><span class="t3" style="font-size:12px;text-align:center">Your number is never shown to sellers until you book a viewing</span></div>`}`}
+  <div style="padding:20px 16px 0"><div class="h1" style="padding:0">${code?'Enter the code':'Sign in'}</div>${code?`<p class="t2" style="font-size:13px;margin-top:4px">Sent on WhatsApp to +91 ${f.slice(0,5)} ${f.slice(5)}</p>`:''}</div>
+  ${code?`<div class="wamsg" data-act="fillcode" role="button" tabindex="0">${ic('message-circle')}<div><b>WhatsApp · Cars Live</b><small>${DEMO_CODE} is your code</small></div></div>
+  <input style="margin-top:12px" class="field inp otpin" id="incode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······" value="${A.code}">
+  <p class="t3" style="font-size:12px;padding:10px 16px 0"><u data-act="say" data-arg="Code sent again by SMS" role="button" tabindex="0">Get it by SMS</u> · <u data-act="authback" role="button" tabindex="0">Change number</u></p>
+  <div class="cta"><button class="btn" data-act="verify">Verify</button></div>`
+  :`<div class="field" style="margin:12px 16px 0;flex:none;color:var(--ink)"><b style="font-weight:500">+91</b><input class="inp" id="inphone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="Mobile number" value="${f}"></div>
+  <div class="cta"><button class="btn" data-act="sendcode">${ic('message-circle')}Get code on WhatsApp</button></div>`}`}
 
 function vAlerts(){const outbid=S.mine&&S.leader!==ME&&!S.closed;
   const rows=[
@@ -1717,7 +1715,7 @@ const ACT={
   selldone(){S.booked=false;S.listed=false;S.sell.step=1;S.view='browse';render()},
   sstep(a){S.sell.step=Math.max(1,Math.min(4,+a));render()},
   sset(a){const i=a.indexOf(':'),k=a.slice(0,i),v=a.slice(i+1);S.sell[k]=k==='cc'?+v:v;render()},
-  sendcode(){const v=(($('#inphone')||{}).value||'').replace(/\D/g,'');if(v.length!==10){toast('Enter a 10-digit mobile number');return}S.auth={step:'code',phone:v,code:''};render();toast('Code sent on WhatsApp');setTimeout(()=>{const e=$('#incode');if(e)e.focus()},50)},
+  sendcode(){const v=(($('#inphone')||{}).value||'').replace(/\D/g,'');if(v.length!==10){toast('Enter a 10-digit mobile number');return}S.auth={step:'code',phone:v,code:''};render();setTimeout(()=>{const e=$('#incode');if(e)e.focus()},50)},
   fillcode(){S.auth.code=DEMO_CODE;render()},
   authback(){S.auth.step='phone';render()},
   verify(){const v=(($('#incode')||{}).value||'').trim();if(v!==DEMO_CODE){toast(v.length<6?'Enter the 6-digit code':'That code is not right. Tap the WhatsApp message to fill it in');return}try{localStorage.setItem('cl_user',S.auth.phone)}catch(e){}S.auth={step:'phone',phone:'',code:''};S.view='browse';render();toast('Signed in')},
