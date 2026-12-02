@@ -59,6 +59,13 @@ Read first, in order: ARC `gtm_brief` and `gtm_plans` (source of truth), then [m
    - Keep two lists, problems we solve and outcomes we enable, each with its pain line. Every outbound message, ad
      and script starts from one item. Fill them with real customer numbers as they come in.
 
+8. **From session 12 (2 Dec, [session-12.md](session-12.md)):**
+   - Lead PROXe calls, ads and scripts with the three outcomes (more bookings from the same ad spend, team on the
+     right lead, more leads without hiring). Speed to lead and the rest are benefits, used later.
+   - Move the dialer checklist and the voice-agent script to BOQ-to-CRQ pairs (pain-model section 4b); several CRQs
+     before any demo. Log the lead-verdict fields (pain-model section 10).
+   - Competitor list: businesses unhappy with their current lead tool or agency.
+
 ## Outbound callers: ready (from PROXe Core, 26 Oct, on Z's go)
 - **Agents** (ElevenLabs, all on the Sanket voice): Intro Cold (`noname`, V4: "Hi, is this {business}?", the opener,
   then "who am I speaking with", goal ~30 s and a callback time for Thanzeel, end reason `callback_requested`);

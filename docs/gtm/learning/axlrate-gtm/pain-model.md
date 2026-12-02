@@ -1,6 +1,6 @@
 # PROXe sales pain model (VPP + TEMQ loss), for agents and the voice agent
 
-> **Updated:** 2026-11-12, from Axlrate sessions 07 to 11  
+> **Updated:** 2026-12-02, from Axlrate sessions 07 to 12  
 > **Lives in:** ARC Supabase `arc_context`: `sales_pain_model` (this), `gtm_learnings` (method + session notes),
 > `gtm_handoff` (tasks for the GTM agent), `gtm_brief` (offer, rules). Pull from there.  
 > **Use it:** the outbound voice agent, call-prep agents, follow-up writers, trial watchers, case-study writers.  
@@ -50,32 +50,45 @@ Ask in the first conversation, write every number down. It is their loss, never 
 - **Then ask how they feel about it** ("How are you feeling about this number?") and **leave them unsettled.** Do not
   pitch in the same breath. "Let me think about your setup and come back." If they chase us, the pain landed.
 
-## 4b. Outcomes are pain too
+## 4b. Outcomes are pain too, and questions that reveal it
 Pain comes from problems they want to solve and from outcomes they want and don't have. Turn both into TEMQ loss in
-their numbers. Outcomes PROXe enables, and the pain behind each:
-| Outcome PROXe enables | TEMQ | Pain behind it | Ask the prospect |
-|---|---|---|---|
-| Every lead answered in under a minute, day and night | T M | Every day without it, leads wait and some buy elsewhere | When a lead messages you at 10 pm or on a Sunday, how long before someone replies? |
-| More bookings from the same ad spend | M | Leads lost before anyone talks to them | Out of the leads your ads bring in a month, how many actually book or buy? |
-| The founder's and front desk's hours back | T E | Hours spent replying are hours not spent selling | How many hours a day do you or your front desk spend on calls and WhatsApps? |
-| Team on the right lead, ranked by intent | E Q | The best lead waits behind the loudest one | How does your team decide which lead to call first? |
-| Follow-ups that actually happen | E M | "Call me later" leads never get a second touch | When someone says "call me later", how many actually get that second call? |
-| One place for every channel | E Q | Leads split across phones and inboxes, nobody sees the whole picture | Where do your leads come in today, and who sees all of them in one place? |
-| Less dependence on one person at the desk | T E | When that person is off or leaves, leads drop | What happens to new leads when the person at the desk is on leave? |
-| Handle more leads without hiring | E M | More ad spend means more staff, or more leads lost | If your leads doubled next month, how would you handle them? |
-| Replies in the customer's own language, every time | Q | Leads in Telugu, Tamil, Kannada, Malayalam get slow or poor replies | How many leads come in Telugu, Tamil, Kannada or Malayalam, and who answers them? |
-| Ad spend traced to sales | M Q | You pay for ads and can't say which ones bring customers | Can you tell which of your ads brought paying customers last month? |
+their numbers. (Sessions 11, 12.)
 
-After each answer, turn it into rupees: "And what does that cost you a month?" (Problem x TEMQ.)
-Every message, ad, script and call starts from one problem or outcome, converted into pain. Never from features.
+**Outcome or benefit.** An outcome is a direct hit on their TEMQ and hurts when missing. A benefit is nice to have.
+Lead with outcomes; benefits come later in the call.
+- **PROXe outcomes:** more bookings from the same ad spend (M Q); team on the right lead, ranked by intent (E Q);
+  handle more leads without hiring (E M).
+- **PROXe benefits:** speed to lead, hours back, follow-ups that happen, one place for every channel, less dependence
+  on one person, replies in their language, ad spend traced to sales.
+
+**Two kinds of question.** BOQ (buyer operating question) shows how they work. CRQ (consequence revealing question)
+makes them feel what they are losing. Every BOQ must lead to a CRQ; a BOQ that can't, drop it. One CRQ in a call means
+one chance to create pain, and they will see us as a value provider. Never name BOQ or CRQ to a prospect.
+
+| Outcome it serves | BOQ (set up) | CRQ (consequence) | TEMQ |
+|---|---|---|---|
+| More bookings from the same ad spend | How many leads do your ads bring in a month? | Out of those, how many actually book or buy? (If good: have you thought about raising it by 20%?) | M Q |
+| More bookings (night and Sunday leads) | What is your conversion rate today? Roughly how many leads come after 10 pm or on Sundays a month? What is one customer worth? | Those leads wait till morning and convert at maybe a third of your usual rate. Say back: missed customers x value = Rs lost a month | M T |
+| Team on the right lead | How does your team decide which lead to call first? | Last week, did a ready-to-buy lead wait while the team called people who never buy? What was that one worth? (draft) | E Q |
+| More bookings (call me later) | When someone says "call me later", how many get the second call? | How many second calls turn into a sale? So the ones that never got called cost you how much a month? (draft) | M E |
+| More leads without hiring | How many leads a day does your team handle now? | If your leads doubled, how much would your revenue grow, and could this team take it without a new hire? | E M |
+| Less dependence on one person | Where do your leads come in, and who sees all of them? | If your one front desk person isn't there for a week, what happens to those leads, and what does that cost? (draft) | T M |
+
+Drop: "How many leads come in Telugu, Tamil, Kannada or Malayalam?" and "Which ads brought paying customers?" (no
+consequence for most buyers). Rows marked draft wait on Z.
+
+Worked example (session 12): 30% conversion, 50 off-hours leads a month converting at 10% when touched late = 10
+customers lost x Rs 10,000 = Rs 1 lakh a month. "PROXe is Rs 10,000 a month to get that back."
+Every message, ad, script and call starts from one outcome or problem, converted into pain. Never from features.
 
 ## 5. Call flow for the outbound voice agent
 1. **One outcome per call, set before dialing.** For a new or warm lead the outcome is their loss numbers and a
    second call with Z. Not a demo, not a price, not a payment link.
 2. **Open on them, not PROXe.** Reason for the call in one line, tied to their business ("we work with clinics in
    Bangalore on missed enquiries; quick question about how you handle yours").
-3. **Ask the four questions in section 1b first (no fit, end politely), then the section 4 questions,** a few at a time, in their language (English, Hindi, Kannada, Malayalam as they
-   speak). Listen more than talk. Repeat their numbers back to confirm.
+3. **Ask the four questions in section 1b first (no fit, end politely), then the section 4 and 4b questions,** a
+   few at a time, in their language (English, Hindi, Kannada, Malayalam as they speak). The four are BOQs: each must
+   lead to a CRQ, and several CRQs land before any next step. Listen more than talk. Repeat their numbers back to confirm.
 4. **Say the loss back in rupees, using only their numbers.** Never invent or round up a number they did not give.
    If they don't know a number, ask for a rough guess; if still none, log "unknown" and move on.
 5. **Check reality.** If they are engaged (asking questions, giving numbers, giving time), propose the next step:
@@ -110,3 +123,17 @@ enquiries; now every one gets a reply in under a minute. Do you want that?"
 ## 9. Free work and payment
 Free help only after they feel the pain and see the value, and tied to payment ("If you go ahead, I'll take care of
 the site"). Never a payment link before alignment. Full payment upfront.
+
+## 10. Lead verdicts (dialer and voice agent, 2 Dec)
+Thresholds come from the ICP, not data yet (6 Closed Won, none with these fields). Log every answer as a field:
+leads_per_day, lead_source, handled_by, slip_admitted, decision_maker, city, multi_location, loss_rs_month, verdict,
+verdict_reason, callback_date. Tune after ~50 calls.
+- **Good fit:** 20+ leads a day (30+ strong), a live source (ads, JustDial, IndiaMART, WhatsApp), they admit leads
+  slip, decision maker reachable, and the loss in rupees captured. Next: book the demo on the call with two slots (in
+  person in Bangalore), WhatsApp confirm, save the loss numbers.
+- **Not now:** fits but has a blocker with a date, or 15 to 20 a day and growing, or no slip admitted yet. Next:
+  callback date with a reason, one pain message in their numbers before it. Name a stall once. Two no-shows, nurture.
+- **Route to BCON:** under ~15 a day, or no inflow but wants leads. Tag and hand over; not junk.
+- **Junk:** no inflow and no interest, wrong person, spam, duplicate, dead number. Drop with a reason code, never
+  re-dial. Closed Lost = junk unless marked "right person, just not now".
+- Open with Z: good fit at 20 a day, or 30 to 40?

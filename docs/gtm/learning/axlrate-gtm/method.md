@@ -42,6 +42,8 @@ The Google Sheet "PROXe GTM Trifecta" (tabs Trifecta, Causal Law, PROXe GTM, TEM
   any demo or trial. No loss, no demo.
 - Check every trial on day 2. Unused means trigger on their own loss: keep it on or switch it off?
 - A result is always a delta on their loss: before vs after, never a number alone.
+- Lead with outcomes (a direct hit on their TEMQ), not benefits. Every buyer operating question must lead to a
+  consequence revealing question.
 - This is not about you. Be curiously engaged in how they perceive things, like a journalist.
 
 ## Session log
@@ -66,3 +68,6 @@ The Google Sheet "PROXe GTM Trifecta" (tabs Trifecta, Causal Law, PROXe GTM, TEM
   questions before any demo; draft reviews for them to approve. Notes: [session-10.md](session-10.md).
 - **11 (25 Nov) Creating pain:** pain comes from problems they want solved and outcomes they want; convert both into
   TEMQ loss; our messages start from the problems we solve and the outcomes we enable. Notes: [session-11.md](session-11.md).
+- **12 (2 Dec) Outcome or benefit, BOQ and CRQ:** an outcome is a direct hit on TEMQ, a benefit is nice to have; ask
+  buyer operating questions (BOQ) only to set up consequence revealing questions (CRQ); one CRQ in a call means one
+  chance to create pain. Notes: [session-12.md](session-12.md).
