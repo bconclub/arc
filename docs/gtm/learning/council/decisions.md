@@ -4,6 +4,13 @@ Each line: date, council number, decision. "Open" means not yet confirmed done b
 
 ## Active
 
+**2026-12-03 #25: Laptop Store Phase 2 proposal, send now or wait.** (Open)
+- Proposal: Rs 4,50,000 + GST over 60 days (search pages Rs 75,000, customer management Rs 1,00,000, team, lead and store management Rs 1,25,000, the brain Rs 1,50,000). Payments Rs 1.35L / 1.35L / 1.8L + GST. Phase 1 was Rs 3L + GST.
+- Send it the same day. More polishing does not change the decision; the client asked for these changes on the 2 Dec call.
+- Before sending, list the open Phase 1 items in the email with owner and date, so they cannot become the reason to delay Phase 2.
+- Ask for a 20-minute walkthrough call in the email; do not send and wait. No discount on the call.
+- Measure: call held by 5 Dec, first invoice paid by 12 Dec.
+
 **2026-11-27 #24: PROXe Meta form campaign, friction and North India.** (Open)
 - Numbers 18 to 27 Nov (Ads Manager + PROXe database): 86 leads for Rs 5,577 (Rs 65 each). 33 good so far (21 Qualified, 10 Booking Made, 1 High Intent, 1 Closed Won), about Rs 169 per good lead. 16 Closed Lost.
 - Leave the Bangalore and Hyderabad ad sets untouched. They are the control.
