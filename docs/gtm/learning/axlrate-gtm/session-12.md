@@ -1,8 +1,9 @@
 # Session 12: outcome or benefit, and questions that reveal the consequence
 
 > **Date:** 2026-12-02  
-> **From:** Axlrate sales cohort call (Jackie leading, Srihari, Z, Mind and Matter team, Chandan, Sandeep), transcript
-> pasted by Z.  
+> **From:** Axlrate sales cohort call, transcript pasted by Z (twice; the second has speaker names). Jackie Vasudev
+> (coach), Shreehari Bagalkot (Srihari), Z (shows as "BCON Club", transcribed "Tanzeel"), Mind and Matter (Sony,
+> Shreya, Sameeksha), Chandan Jaiswal, Sandeep Patil.  
 > **Use it:** Every agent that writes call scripts, dialer questions, voice-agent prompts, ads or outbound. Same rule:
 > the models stay inside cohort 24 and our own work.
 
@@ -93,12 +94,12 @@ BOQ.
   minutes), Effort (nothing to prepare), Money (no funding asked), Quality (what they get from the meeting). Reply in
   15 minutes, with a teammate looped in.
 - **Chandan (school simulations):** a school spent two hours criticising its LMS vendor, ended a three-year contract
-  early, and gave all its data in the second meeting; the pilot converted. Coach: go after every school on that vendor.
+  after two years, and gave all its data in the second meeting; the pilot converted. Coach: go after every school on that vendor.
   Unhappy users of a weak incumbent are a GTM list.
 - **Sandeep:** unsure there is demand. A marketability check (Srihari or Vikas) answers it: demand means pain.
 
 ## 8. Schedule
-From 9 Dec, Wednesdays 1:30 to 3:00 pm. Next: Sandeep's and Chandan's questions, then the next models (BAF, CVP).
+From 9 Dec, Wednesdays 1:30 to 3:00 pm. Next: Sandeep's and Chandan's questions, then the next models (heard as "BAS" or "BAF", and CVP).
 
 ## What this changes for PROXe
 1. Lead with the three outcomes: more bookings from the same ad spend, team on the right lead, more leads without
