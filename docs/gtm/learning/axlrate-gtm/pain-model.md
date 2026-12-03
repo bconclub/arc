@@ -54,7 +54,8 @@ Ask in the first conversation, write every number down. It is their loss, never 
 Pain comes from problems they want to solve and from outcomes they want and don't have. Turn both into TEMQ loss in
 their numbers. (Sessions 11, 12.)
 
-**Outcome or benefit.** An outcome is a direct hit on their TEMQ and hurts when missing. A benefit is nice to have.
+**Outcome or benefit.** Test: if they don't get this, does it really hurt them? Yes: an outcome, a direct hit on
+their TEMQ and a source of urgency. No: a benefit, nice to have.
 Lead with outcomes; benefits come later in the call.
 - **PROXe outcomes:** more bookings from the same ad spend (M Q); team on the right lead, ranked by intent (E Q);
   handle more leads without hiring (E M).

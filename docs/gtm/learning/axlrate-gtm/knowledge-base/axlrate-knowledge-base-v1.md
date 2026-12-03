@@ -198,7 +198,8 @@ Ask in the first conversation, write every number down. It is their loss, never 
 Pain comes from problems they want to solve and from outcomes they want and don't have. Turn both into TEMQ loss in
 their numbers. (Sessions 11, 12.)
 
-**Outcome or benefit.** An outcome is a direct hit on their TEMQ and hurts when missing. A benefit is nice to have.
+**Outcome or benefit.** Test: if they don't get this, does it really hurt them? Yes: an outcome, a direct hit on
+their TEMQ and a source of urgency. No: a benefit, nice to have.
 Lead with outcomes; benefits come later in the call.
 - **PROXe outcomes:** more bookings from the same ad spend (M Q); team on the right lead, ranked by intent (E Q);
   handle more leads without hiring (E M).
@@ -732,6 +733,20 @@ BOQ.
 
 ### 8. Schedule
 From 9 Dec, Wednesdays 1:30 to 3:00 pm. Next: Sandeep's and Chandan's questions, then the next models (heard as "BAS" or "BAF", and CVP).
+
+### 9. The coach's three slides (sent after the call)
+- **Benefit vs outcome, the TEMQ test.** Ask: if the buyer does not get this, does it really hurt them? No: a
+  benefit. It makes something better and enables an outcome; good to have, may stay optional. Yes: an outcome, a
+  direct hit on time, effort, money or quality; consequential to have, a source of urgency. Something can be both;
+  what matters is which side it leans to for that buyer.
+- **Two conversation pathways.** Benefit-led (about the seller): product and features, benefits offered, generic
+  discovery questions, the real impact stays unclear, seen as a value provider or problem solver, a sales cycle that
+  can run forever, waiting on evaluation, comparison and timing. Outcome-led (about the buyer): their desired outcome,
+  its TEMQ impact, relevant BOQs, CRQs, seen as a painkiller, a stronger and time-bound decision to buy.
+- **BOQ to CRQ.** Start from the outcome the buyer is committed to. Ask BOQs about how they work today. For each
+  answer: can this reveal a meaningful consequence? No: rework or drop it (no questions for their own sake). Yes: ask
+  the CRQ, then make the consequence visible in TEMQ, in numbers where possible. The buyer sees where their own
+  reality hurts.
 
 ### What this changes for PROXe
 1. Lead with the three outcomes: more bookings from the same ad spend, team on the right lead, more leads without
