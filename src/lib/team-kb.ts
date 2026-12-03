@@ -5,6 +5,7 @@ import { tdb } from "@/lib/team"
 
 export const KB_SECTIONS = [
   { key: "feedback", label: "Your feedback", blurb: "Your daily coaching report, newest first. Read it before your first call." },
+  { key: "method", label: "How we sell", blurb: "The Axlrate method and the PROXe pain model: TEMQ, VPP, loss before demo, outcome questions. The language we use as a company." },
   { key: "pipeline", label: "Pipeline", blurb: "Every stage a lead goes through, what you do at each one, and when it moves on." },
   { key: "product", label: "What PROXe is", blurb: "What it does, who buys it, and what not to promise." },
   { key: "bcon", label: "BCON Club", blurb: "Who we are and what else BCON builds, from PROXe's knowledge base." },
