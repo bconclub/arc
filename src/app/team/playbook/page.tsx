@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Check, Copy, ExternalLink, Loader2, MessageCircle, Search } from "lucide-react";
 import { MiniMarkdown } from "@/components/team/MiniMarkdown";
+import { scoreEntry } from "@/lib/team-search";
 
 /**
  * Playbook: everything the sales team needs, searchable. The pipeline is the
@@ -171,6 +172,18 @@ function PlaybookInner() {
   const [q, setQ] = useState(params.get("q") || "");
 
   useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      const t = ev.target as HTMLElement | null;
+      if (ev.key === "/" && !(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable))) {
+        ev.preventDefault();
+        document.querySelector<HTMLInputElement>('input[aria-label="Search the playbook"]')?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
     fetch("/api/team/kb").then(async (r) => {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Couldn't load the playbook.");
@@ -179,17 +192,12 @@ function PlaybookInner() {
   }, []);
 
   const results = useMemo(() => {
-    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!data || !words.length) return null;
+    if (!data || !q.trim()) return null;
+    const label = (k: string) => data.sections.find((s) => s.key === k)?.label || k;
     return data.entries
-      .map((e) => {
-        const title = e.title.toLowerCase(), rest = [e.body, e.when_to_share, e.url, e.tags.join(" ")].join(" ").toLowerCase();
-        if (!words.every((w) => title.includes(w) || rest.includes(w))) return null;
-        // Title hits rank first, then rebuttals and links (the things you need mid-call).
-        const score = words.filter((w) => title.includes(w)).length * 10 + (e.section === "rebuttals" ? 3 : e.section === "links" ? 2 : 0);
-        return { e, score };
-      })
-      .filter((x): x is { e: Entry; score: number } => x !== null)
+      // Rebuttals and links are what you need mid-call, so they edge ahead on a tie.
+      .map((e) => ({ e, score: scoreEntry(e, q, label(e.section)) + (e.section === "rebuttals" ? 1 : e.section === "links" ? 0.5 : 0) }))
+      .filter((x) => x.score >= 2)
       .sort((a, b) => b.score - a.score)
       .map((x) => x.e);
   }, [data, q]);
@@ -213,9 +221,18 @@ function PlaybookInner() {
         <label className="relative">
           <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the playbook"
-            placeholder='Search: "expensive", "WATI", "trial", "clinic", "demo"…'
+            placeholder='Search anything: "price", "too expensive", "WATI", "trial", "ads", "opening"…'
             className="h-12 w-full rounded-panel border border-[var(--border)] bg-surface pl-10 pr-4 text-[14px] text-text outline-none placeholder:text-text-muted focus:border-[var(--brand-line)]" />
         </label>
+        {!q.trim() && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11.5px] text-text-muted">Quick:</span>
+            {["price", "too expensive", "send details", "call later", "trial", "demo", "WATI", "opening", "ads"].map((w) => (
+              <button key={w} onClick={() => setQ(w)}
+                className="h-7 rounded-pill border border-[var(--border)] px-2.5 text-[12px] text-text-muted hover:text-text">{w}</button>
+            ))}
+          </div>
+        )}
         {!results && data && (
           <nav aria-label="Playbook sections" className="flex flex-wrap gap-1.5">
             {data.sections.map((s) => (
