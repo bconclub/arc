@@ -4,10 +4,13 @@
 import { tdb } from "@/lib/team"
 
 export const KB_SECTIONS = [
+  { key: "feedback", label: "Your feedback", blurb: "Your daily coaching report, newest first. Read it before your first call." },
   { key: "pipeline", label: "Pipeline", blurb: "Every stage a lead goes through, what you do at each one, and when it moves on." },
   { key: "product", label: "What PROXe is", blurb: "What it does, who buys it, and what not to promise." },
   { key: "bcon", label: "BCON Club", blurb: "Who we are and what else BCON builds, from PROXe's knowledge base." },
   { key: "links", label: "Links to share", blurb: "What to send, and the moment to send it." },
+  { key: "creatives", label: "Ads we run", blurb: "The PROXe ads leads saw before they enquired. Know the promise they clicked on." },
+  { key: "files", label: "Scripts and files", blurb: "Call scripts, the 101 commandments and anything else to read or send." },
   { key: "rebuttals", label: "Rebuttals", blurb: "What they say, and what you say back." },
   { key: "pricing", label: "Pricing", blurb: "Plans, top-ups and billing. Never quote anything else." },
   { key: "process", label: "How we work", blurb: "Calls, your day, logging, and when to bring in Z." },

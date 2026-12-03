@@ -56,7 +56,7 @@ export function KbEditor() {
 
   if (!data) return <div className="flex h-24 items-center justify-center text-text-muted">{msg || <Loader2 className="animate-spin" size={16} />}</div>;
   const rows = data.entries.filter((e) => e.section === tab).sort((a, b) => a.position - b.position);
-  const isLinks = draft?.section === "links";
+  const isLinks = ["links", "creatives", "files"].includes(draft?.section || "");
 
   return (
     <div className="flex flex-col gap-3">

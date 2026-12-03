@@ -160,14 +160,14 @@ function PlainCard({ e }: { e: Entry }) {
 }
 
 function Card({ e }: { e: Entry }) {
-  return e.section === "links" ? <LinkCard e={e} /> : e.section === "rebuttals" ? <RebuttalCard e={e} /> : <PlainCard e={e} />;
+  return ["links", "creatives", "files"].includes(e.section) && e.url ? <LinkCard e={e} /> : e.section === "rebuttals" ? <RebuttalCard e={e} /> : <PlainCard e={e} />;
 }
 
 function PlaybookInner() {
   const params = useSearchParams();
   const [data, setData] = useState<{ sections: Section[]; entries: Entry[] } | null>(null);
   const [err, setErr] = useState("");
-  const [tab, setTab] = useState(params.get("s") || "pipeline");
+  const [tab, setTab] = useState(params.get("s") || "feedback");
   const [q, setQ] = useState(params.get("q") || "");
 
   useEffect(() => {
@@ -261,7 +261,7 @@ function PlaybookInner() {
               <Pipeline entries={inTab} />
             </>
           ) : (
-            <div className={tab === "links" || tab === "rebuttals" ? "grid grid-cols-1 gap-3 md:grid-cols-2" : "flex flex-col gap-3"}>
+            <div className={tab === "links" || tab === "rebuttals" || tab === "creatives" ? "grid grid-cols-1 gap-3 md:grid-cols-2" : "flex flex-col gap-3"}>
               {inTab.map((e) => <Card key={e.id} e={e} />)}
             </div>
           )}
