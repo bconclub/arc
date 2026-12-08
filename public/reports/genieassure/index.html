@@ -36,13 +36,20 @@ header nav a:hover{color:var(--ink)}
 .btn svg{width:18px;height:18px}
 
 .hero{position:relative}
-.hero .ph{position:absolute;inset:0;background:url(/reports/genieassure/img/torch.jpg) 70% center/cover}
-.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.96) 0%,rgba(12,14,18,.82) 42%,rgba(12,14,18,.5) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 28%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;padding-top:88px;padding-bottom:96px;align-items:center}
+.hero .ph{position:absolute;inset:0;background:url(/reports/genieassure/img/hero.jpg) right center/cover}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0C0E12 0%,rgba(12,14,18,.94) 28%,rgba(12,14,18,.45) 56%,rgba(12,14,18,.08) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 24%)}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:min(760px,calc(100vh - 64px));padding-top:72px;padding-bottom:88px}
+.htext{max-width:540px}
 .eyebrow{font-size:14px;color:var(--ink2)}
 h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.022em;margin:16px 0 20px}
 .sub{font-size:18px;line-height:1.5;color:var(--ink2);max-width:30em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+form.bar{display:flex;align-items:center;gap:8px;max-width:500px;margin-top:32px;padding:8px 8px 8px 16px;border-radius:12px;background:rgba(19,22,27,.92);border:1px solid var(--line2)}
+form.bar span{font:500 15px var(--mono);color:var(--ink2)}
+form.bar input{flex:1;min-width:0;height:48px;border:0;background:transparent;padding:0 4px;font-size:16px}
+form.bar .btn{width:auto;margin:0;white-space:nowrap}
+.note{font-size:13px;color:var(--ink2);margin-top:12px}
+.note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--ink2)}
 .meta b{font:500 15px var(--mono);color:var(--ink);margin-right:8px}
 
@@ -164,9 +171,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 
 @media(max-width:900px){
  header nav a:not(.btn){display:none}
- .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
- .hero .ph{background-position:62% top;background-size:auto 60%;background-repeat:no-repeat}
- .hero .ph:after{background:linear-gradient(0deg,var(--bg) 42%,rgba(12,14,18,.72) 100%)}
+ .hero .ph{position:relative;inset:auto;height:66vw;background-position:74% center}
+ .hero .ph:after{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 45%)}
+ .hero .wrap{display:block;min-height:0;padding-top:8px;padding-bottom:48px}
+ form.bar{flex-wrap:wrap;padding:8px 8px 8px 12px}form.bar .btn{width:100%}form.bar input{flex:1 1 60%}
  h1{font-size:40px}
  section{padding:64px 0}.find,.rep{grid-template-columns:1fr;gap:32px}
  .sheet{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
@@ -188,25 +196,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   <nav><a href="#checks">What we check</a><a href="#report">The report</a><a href="#faq">Questions</a><a class="btn pri sm" href="#book">Book an inspection</a></nav>
 </div></header>
 
-<div class="hero" id="top"><div class="ph"></div><div class="wrap">
-  <div>
+<div class="hero" id="top"><div class="ph" role="img" aria-label="A family with an inspector beside the used car they plan to buy"></div><div class="wrap">
+  <div class="htext">
     <div class="eyebrow">KYC: Know Your Car · used car inspection in Bengaluru</div>
     <h1>Lakhs on dreams.<br>₹1,499 on facts.</h1>
-    <p class="sub">You did your KYC. Now do your car's. Before you pay the seller, we check the car at 250+ points and send you a report with photos of every fault.</p>
-    <div class="cta"><a class="btn pri" href="#book">Book an inspection</a><a class="btn sec" data-wa href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Ask on WhatsApp</a></div>
-    <div class="meta"><span><b>250+</b>points checked</span><span><b>2–3 h</b>per inspection</span><span><b>30 min</b>to call you back</span></div>
+    <p class="sub">Your family is about to pay lakhs for a used car. Before you do, our inspector checks 250+ points on it and sends you photos of every fault.</p>
+    <form id="book" class="bar" novalidate>
+      <span>+91</span><input id="p" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="Your mobile number" aria-label="Your mobile number" required>
+      <button class="btn pri" type="submit">Book my inspection</button>
+    </form>
+    <div class="err" id="err">Enter a 10-digit mobile number</div>
+    <p class="note">We call you back within 30 minutes · ₹1,499 + taxes for one car · or <a data-wa href="#">ask on WhatsApp</a></p>
   </div>
-  <form id="book" novalidate>
-    <h2>Book your car's KYC</h2>
-    <p>Tell us about the car and we call you back within 30 minutes</p>
-    <label for="n">Your name</label><input id="n" autocomplete="name" required>
-    <label for="p">Mobile number</label><input id="p" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" required>
-    <label for="c">Car you are buying</label><input id="c" placeholder="2021 Creta diesel">
-    <label for="a">Where is the car</label><input id="a" placeholder="Area in Bengaluru">
-    <div class="err" id="err">Enter your name and a 10-digit mobile number</div>
-    <button class="btn pri" type="submit">Book an inspection</button>
-    <div class="row"><span>One car, one report</span><span><b>₹1,499</b> + taxes</span></div>
-  </form>
 </div></div>
 
 <div class="band"><div class="wrap">
@@ -217,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   <div class="stage"><div class="cam" id="cam"><img src="/reports/genieassure/img/car.jpg" alt="A see-through view of a car showing the parts we inspect"></div><div class="cap" id="cap"></div></div>
   <div class="info">
     <div class="lab">Scroll through the car</div>
-    <h2>Everything we open, test and measure</h2>
+    <h2>What we check, part by part</h2>
     <div class="zn" id="zn"></div>
     <div class="zbody"><h3 id="zt"></h3><div id="zg"></div></div>
     <div class="znav" id="znav"></div>
@@ -226,11 +227,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 </div></div>
 
 <section><div class="wrap">
-  <div class="lab">What the seller can't show you</div>
-  <h2 class="t">All that shines is not fine</h2>
-  <p class="lead">Pre-owned should not be problem-owned. A used car can look perfect and still hide a costly repair, so we measure it.</p>
+  <div class="lab">What a test drive can't tell you</div>
+  <h2 class="t">All that shines isn't fine</h2>
+  <p class="lead">A fresh polish can hide a repainted door. A cleared dashboard can hide an engine fault. We measure the car, so you see what the seller cannot show you.</p>
   <div class="find">
-    <div class="shot"><img src="/reports/genieassure/img/gauge.jpg" alt="A paint depth gauge on a car door"><div class="tag">Paint depth <b>182 µm</b> · repainted panel</div></div>
+    <div class="shot"><img src="/reports/genieassure/img/check08.jpg" alt="A paint depth gauge on a car door"><div class="tag">Paint depth <b>182 µm</b> · repainted panel</div></div>
     <div class="rows">
       <div><b>Repainted panels</b><i>µm on every panel</i><span>Paint depth shows where a car was repaired after an accident</span></div>
       <div><b>Engine fault codes</b><i>OBD scan</i><span>The scanner reads faults that the dashboard does not show</span></div>
@@ -239,7 +240,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
     </div>
   </div>
   <div class="vs rv">
-    <div class="h"><span>Buying without a check</span><span>Buying with Genie Assure</span></div>
+    <div class="h"><span>Buying on trust</span><span>Buying with a report</span></div>
     <div><span>You trust the seller's word</span><span>You have measurements and photos</span></div>
     <div><span>Faults show up after you pay</span><span>Faults show up before you pay</span></div>
     <div><span>You negotiate on a feeling</span><span>You negotiate with a report in hand</span></div>
@@ -249,9 +250,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 
 <section id="checks"><div class="wrap">
   <div class="lab">All 16 systems, up close</div>
-  <h2 class="t">Every part, every fault, before you pay</h2>
-  <p class="lead">One trained inspector and one checklist, the same on every car.</p>
-  <div class="cta" style="margin-top:24px"><a class="btn pri" href="#book">Book an inspection · ₹1,499</a></div>
+  <h2 class="t">Pre-owned should not be problem-owned</h2>
+  <p class="lead">One trained inspector and one checklist, the same on every car, hatchback or SUV.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn pri" href="#book">Book my inspection · ₹1,499</a></div>
   <div class="sheet" id="sheet"></div>
 </div></section>
 
@@ -270,7 +271,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   <div>
     <div class="lab">The report</div>
     <h2 class="t">Facts you can show the seller</h2>
-    <p class="lead">Every fault comes with a photo and a measurement, so the price talk is about the car and not opinions.</p>
+    <p class="lead">Each fault has a photo and a reading. Use it to ask for a lower price, ask for the repair, or walk away.</p>
     <ul>
       <li>A health score from 0 to 100 for the whole car</li>
       <li>Photos of every fault we find</li>
@@ -300,6 +301,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   <h2 class="t">Before you book</h2>
   <div class="faq">
   <details open><summary>What is a car's KYC</summary><p>Know Your Car. It is a full inspection of a used car before you buy it, so you know its real condition and not just how it looks.</p></details>
+  <details><summary>Who does the inspector work for</summary><p>You. You book the inspection and the report comes to you.</p></details>
   <details><summary>How long does the inspection take</summary><p>About 2–3 hours, depending on the car's type and condition.</p></details>
   <details><summary>Where do you inspect</summary><p>In Bengaluru. Tell us where the car is when you book, and we confirm the slot on the call.</p></details>
   <details><summary>What do I get</summary><p>A digital report with photos, an overall health score out of 100, OBD scan results and the inspector's remarks.</p></details>
@@ -310,8 +312,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 
 <section class="end"><div class="ph"></div><div class="wrap">
   <h2 class="t" style="margin-top:0">A little check<br>before a big cheque</h2>
-  <p class="lead">Know your car before you pay.</p>
-  <div class="cta"><a class="btn pri" href="#book">Book an inspection</a><a class="btn sec" data-wa href="#">Ask on WhatsApp</a></div>
+  <p class="lead">₹1,499 before you pay lakhs.</p>
+  <div class="cta"><a class="btn pri" href="#book">Book my inspection</a><a class="btn sec" data-wa href="#">Ask on WhatsApp</a></div>
 </div></section>
 
 <footer><div class="wrap">Genie Assure · Vehicle inspection, Bengaluru · <span class="num" id="ph"></span></div></footer>
@@ -327,10 +329,10 @@ const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('Hi Genie Assure, I want to book a used car inspection.');a.target='_blank';a.rel='noopener'});
 document.getElementById('ph').textContent='+'+PHONE.replace(/^(\d\d)(\d{5})(\d{5})$/,'$1 $2 $3');
 document.getElementById('book').addEventListener('submit',e=>{e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim(),n=v('n'),p=v('p').replace(/\D/g,'');
-  const bad=!n||p.length!==10;document.getElementById('err').style.display=bad?'block':'none';if(bad)return;
-  /* Until the lead system is connected, the booking opens WhatsApp with the details filled in. */
-  location.href=wa(`Hi Genie Assure, I want to book an inspection.\nName: ${n}\nMobile: ${p}\nCar: ${v('c')||'-'}\nArea: ${v('a')||'-'}`);
+  const p=document.getElementById('p').value.replace(/\D/g,''),bad=p.length!==10;
+  document.getElementById('err').style.display=bad?'block':'none';if(bad)return;
+  /* Until the lead system is connected, the booking opens WhatsApp with the number filled in. */
+  location.href=wa('Hi Genie Assure, I want to book a used car inspection. Please call me on '+p+'.');
 });
 
 /* ---- check map ---- */
