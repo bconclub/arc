@@ -36,18 +36,18 @@ header nav a:hover{color:var(--ink)}
 .btn svg{width:18px;height:18px}
 
 .hero{position:relative}
-.hero .ph{position:absolute;inset:0;background:url(/reports/genieassure/img/hero.jpg) right center/cover}
-.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0C0E12 0%,rgba(12,14,18,.94) 28%,rgba(12,14,18,.45) 56%,rgba(12,14,18,.08) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 24%)}
+.hero .ph{position:absolute;top:0;right:0;bottom:0;width:64%;background:url(/reports/genieassure/img/hero.jpg) 72% center/cover}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0C0E12 0%,rgba(12,14,18,.55) 22%,rgba(12,14,18,0) 48%),linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 20%)}
 .hero .wrap{position:relative;display:flex;align-items:center;min-height:min(760px,calc(100vh - 64px));padding-top:72px;padding-bottom:88px}
-.htext{max-width:540px}
+.htext{max-width:470px}
 .eyebrow{font-size:14px;color:var(--ink2)}
 h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.022em;margin:16px 0 20px}
 .sub{font-size:18px;line-height:1.5;color:var(--ink2);max-width:30em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-form.bar{display:flex;align-items:center;gap:8px;max-width:500px;margin-top:32px;padding:8px 8px 8px 16px;border-radius:12px;background:rgba(19,22,27,.92);border:1px solid var(--line2)}
-form.bar span{font:500 15px var(--mono);color:var(--ink2)}
-form.bar input{flex:1;min-width:0;height:48px;border:0;background:transparent;padding:0 4px;font-size:16px}
-form.bar .btn{width:auto;margin:0;white-space:nowrap}
+form.bk{display:flex;align-items:center;gap:8px;max-width:500px;margin-top:32px;padding:8px 8px 8px 16px;border-radius:12px;background:rgba(19,22,27,.92);border:1px solid var(--line2)}
+form.bk span{font:500 15px var(--mono);color:var(--ink2)}
+form.bk input{flex:1;min-width:0;height:48px;border:0;background:transparent;padding:0 4px;font-size:16px}
+form.bk .btn{width:auto;margin:0;white-space:nowrap}
 .note{font-size:13px;color:var(--ink2);margin-top:12px}
 .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--ink2)}
@@ -171,10 +171,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 
 @media(max-width:900px){
  header nav a:not(.btn){display:none}
- .hero .ph{position:relative;inset:auto;height:66vw;background-position:74% center}
+ .hero .ph{position:relative;width:auto;height:66vw;background-position:74% center}
+ .htext{max-width:none}
  .hero .ph:after{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 45%)}
  .hero .wrap{display:block;min-height:0;padding-top:8px;padding-bottom:48px}
- form.bar{flex-wrap:wrap;padding:8px 8px 8px 12px}form.bar .btn{width:100%}form.bar input{flex:1 1 60%}
+ form.bk{flex-wrap:wrap;padding:8px 8px 8px 12px}form.bk .btn{width:100%}form.bk input{flex:1 1 60%}
  h1{font-size:40px}
  section{padding:64px 0}.find,.rep{grid-template-columns:1fr;gap:32px}
  .sheet{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
@@ -201,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
     <div class="eyebrow">KYC: Know Your Car · used car inspection in Bengaluru</div>
     <h1>Lakhs on dreams.<br>₹1,499 on facts.</h1>
     <p class="sub">Your family is about to pay lakhs for a used car. Before you do, our inspector checks 250+ points on it and sends you photos of every fault.</p>
-    <form id="book" class="bar" novalidate>
+    <form id="book" class="bk" novalidate>
       <span>+91</span><input id="p" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="Your mobile number" aria-label="Your mobile number" required>
       <button class="btn pri" type="submit">Book my inspection</button>
     </form>
