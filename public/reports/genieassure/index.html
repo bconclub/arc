@@ -6,7 +6,7 @@
 <title>Genie Assure | Used car inspection in Bengaluru, ₹1,499</title>
 <meta name="description" content="Know your car before you pay. A 250+ point used car inspection in Bengaluru with a digital report, for ₹1,499 + taxes.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/symbol.png">
+<link rel="icon" href="/reports/genieassure/img/symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ header nav a:hover{color:var(--ink)}
 .btn svg{width:18px;height:18px}
 
 .hero{position:relative}
-.hero .ph{position:absolute;inset:0;background:url(img/torch.jpg) 70% center/cover}
+.hero .ph{position:absolute;inset:0;background:url(/reports/genieassure/img/torch.jpg) 70% center/cover}
 .hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.96) 0%,rgba(12,14,18,.82) 42%,rgba(12,14,18,.5) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 28%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;padding-top:88px;padding-bottom:96px;align-items:center}
 .eyebrow{font-size:14px;color:var(--ink2)}
@@ -111,7 +111,7 @@ summary:after{content:"+";font:400 18px var(--mono);color:var(--ink3)}details[op
 details p{color:var(--ink2);margin-top:8px;max-width:44em}
 
 .end{position:relative;border-top:1px solid var(--line);padding:0}
-.end .ph{position:absolute;inset:0;background:url(img/couple.jpg) center 30%/cover}
+.end .ph{position:absolute;inset:0;background:url(/reports/genieassure/img/couple.jpg) center 30%/cover}
 .end .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.94) 0%,rgba(12,14,18,.7) 55%,rgba(12,14,18,.35) 100%)}
 .end .wrap{position:relative;padding-top:112px;padding-bottom:112px}
 footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);font-size:13px}
@@ -131,7 +131,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#top"><img class="s" src="img/symbol.png" alt=""><i></i><img class="w" src="img/wordmark.png" alt="Genie Assure"></a>
+  <a class="logo" href="#top"><img class="s" src="/reports/genieassure/img/symbol.png" alt=""><i></i><img class="w" src="/reports/genieassure/img/wordmark.png" alt="Genie Assure"></a>
   <nav><a href="#checks">What we check</a><a href="#report">The report</a><a href="#faq">Questions</a><a class="btn pri sm" href="#book">Book an inspection</a></nav>
 </div></header>
 
@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   <h2 class="t">All that shines is not fine</h2>
   <p class="lead">Pre-owned should not be problem-owned. A used car can look perfect and still hide a costly repair, so we measure it.</p>
   <div class="find">
-    <div class="shot"><img src="img/gauge.jpg" alt="A paint depth gauge on a car door"><div class="tag">Paint depth <b>182 µm</b> · repainted panel</div></div>
+    <div class="shot"><img src="/reports/genieassure/img/gauge.jpg" alt="A paint depth gauge on a car door"><div class="tag">Paint depth <b>182 µm</b> · repainted panel</div></div>
     <div class="rows">
       <div><b>Repainted panels</b><i>µm on every panel</i><span>Paint depth shows where a car was repaired after an accident</span></div>
       <div><b>Engine fault codes</b><i>OBD scan</i><span>The scanner reads faults that the dashboard does not show</span></div>
@@ -243,8 +243,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 <script>
 /* One number for the whole page. CONFIRM WITH GENIE before going live. */
 const PHONE='918050001706';
+const IMG=location.protocol==="file:"?"/reports/genieassure/img/":"/reports/genieassure/img/";
 const CHECKS=[['Engine','Noise, leaks, OBD fault codes'],['Transmission','Gear shifts and gearbox leaks'],['Brakes','Pads, discs, fluid, ABS'],['Suspension and steering','Shockers, bushings, play'],['Electricals and battery','Charging, lights, sensors'],['AC and interior','Cooling, infotainment, cabin'],['Tyres and wheels','Tread depth, uneven wear'],['Body and paint','Paint depth, dents, structure'],['Clutch','Plate wear, bite point'],['Radiator and cooling','Coolant, hoses, fan'],['Exhaust','Leaks, mounts, emissions'],['Alternator','Charging output, belts'],['Starter motor','Cranking and engagement'],['Spark plugs and ignition','Misfire and wear'],['Oil and filters','Level, quality, leaks'],['Air filter','Clogging and airflow']];
-document.getElementById('sheet').innerHTML=CHECKS.map((c,i)=>{const n=String(i+1).padStart(2,'0');return `<figure><img loading="lazy" src="img/check${n}.jpg" alt=""><figcaption><span class="num">${n}</span>${c[0]}<small>${c[1]}</small></figcaption></figure>`}).join('');
+document.getElementById('sheet').innerHTML=CHECKS.map((c,i)=>{const n=String(i+1).padStart(2,'0');return `<figure><img loading="lazy" src="${IMG}check${n}.jpg" alt=""><figcaption><span class="num">${n}</span>${c[0]}<small>${c[1]}</small></figcaption></figure>`}).join('');
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('Hi Genie Assure, I want to book a used car inspection.');a.target='_blank';a.rel='noopener'});
 document.getElementById('ph').textContent='+'+PHONE.replace(/^(\d\d)(\d{5})(\d{5})$/,'$1 $2 $3');
