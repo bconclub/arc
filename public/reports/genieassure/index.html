@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genie Assure | Used car inspection in Bengaluru, ₹1,499</title>
+<meta name="description" content="Know your car before you pay. A 250+ point used car inspection in Bengaluru with a digital report, for ₹1,499 + taxes.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ramp: graphite leaning to the brand's navy. One accent: the brand red. */
+:root{--bg:#0C0E12;--s1:#13161B;--s2:#1A1E25;--line:rgba(232,236,244,.09);--line2:rgba(232,236,244,.16);
+--ink:#ECEEF2;--ink2:#A9AFBA;--ink3:#737A87;--red:#E21B22;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px}.logo .s{height:40px}.logo .w{height:14px}.logo i{width:1px;height:28px;background:var(--line2)}
+header nav{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--ink2)}
+header nav a:hover{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font:500 15px var(--sans);border:1px solid transparent;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--red);color:#fff}.btn.pri:hover{background:#C9151C}
+.btn.sec{border-color:var(--line2);color:var(--ink)}.btn.sec:hover{background:var(--s2)}
+.btn.sm{height:36px;padding:0 14px;font-size:14px}
+.btn svg{width:18px;height:18px}
+
+.hero{position:relative}
+.hero .ph{position:absolute;inset:0;background:url(img/torch.jpg) 70% center/cover}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.96) 0%,rgba(12,14,18,.82) 42%,rgba(12,14,18,.5) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,14,18,0) 28%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;padding-top:88px;padding-bottom:96px;align-items:center}
+.eyebrow{font-size:14px;color:var(--ink2)}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.022em;margin:16px 0 20px}
+.sub{font-size:18px;line-height:1.5;color:var(--ink2);max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--ink2)}
+.meta b{font:500 15px var(--mono);color:var(--ink);margin-right:8px}
+
+form{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:24px}
+form h2{font-size:20px;font-weight:500}
+form p{color:var(--ink2);font-size:14px;margin:4px 0 8px}
+label{display:block;font-size:13px;color:var(--ink2);margin:16px 0 8px}
+input{width:100%;height:48px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);padding:0 12px;font:400 15px var(--sans);transition:border-color .15s var(--ease)}
+input::placeholder{color:var(--ink3)}input:focus{outline:0;border-color:var(--ink2)}
+form .btn{width:100%;margin-top:20px}
+form .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+form .row b{font:500 20px var(--mono);color:var(--ink)}
+.err{color:#F08A8A;font-size:13px;margin-top:8px;display:none}
+
+section{padding:96px 0;border-top:1px solid var(--line)}
+.lab{font-size:14px;color:var(--ink2)}
+h2.t{font-size:clamp(28px,3.4vw,40px);font-weight:500;letter-spacing:-.018em;line-height:1.12;margin:12px 0 16px}
+.lead{color:var(--ink2);max-width:36em;font-size:17px}
+
+/* findings: one large photo with a readout, and a measured list */
+.find{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;margin-top:48px}
+.shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.tag{position:absolute;left:16px;bottom:16px;background:rgba(12,14,18,.86);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font:400 13px var(--mono);color:var(--ink2)}
+.tag b{font-weight:500;color:var(--ink)}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;font-size:17px}.rows span{color:var(--ink2);font-size:15px;grid-column:1}
+.rows i{font:400 14px var(--mono);font-style:normal;color:var(--ink2);grid-row:1;grid-column:2;align-self:center}
+
+/* contact sheet of the 16 checks */
+.sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:48px}
+.sheet figure{background:var(--bg)}
+.sheet img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sheet figcaption{display:grid;grid-template-columns:28px 1fr;padding:12px 16px 16px;font-size:15px;font-weight:500}
+.sheet figcaption .num{font-size:12px;color:var(--ink3);font-weight:400;padding-top:3px}
+.sheet figcaption small{grid-column:2;font-weight:400;color:var(--ink2);font-size:13px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--line2);padding:0}
+.steps li{list-style:none;padding:24px 24px 0 0}
+.steps .num{font-size:13px;color:var(--ink3)}
+.steps b{display:block;font-size:20px;font-weight:500;margin:8px 0 4px}.steps span{color:var(--ink2);font-size:15px}
+
+/* the sample report, built in code */
+.rep{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.rep ul{padding:0;margin-top:24px;border-top:1px solid var(--line)}
+.rep li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}
+.card{background:#F4F3F0;color:#16181D;border-radius:16px;padding:24px;font-size:14px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(22,24,29,.12)}
+.card .top small{display:block;color:#666B75;font-size:12px}
+.card .top b{font-size:17px;font-weight:600}
+.score{text-align:right}.card .top .score b{font:500 40px/1 var(--mono);letter-spacing:-.02em}.score span{font:400 14px var(--mono);color:#666B75}
+.bar{height:4px;border-radius:2px;background:rgba(22,24,29,.1);margin-top:8px;width:120px;margin-left:auto}.bar i{display:block;height:100%;width:82%;border-radius:2px;background:#16181D}
+.card table{width:100%;border-collapse:collapse;margin-top:8px}
+.card td{padding:12px 0;border-bottom:1px solid rgba(22,24,29,.08);vertical-align:top}
+.card td:last-child{text-align:right;font:400 13px var(--mono);white-space:nowrap;color:#3B3F47}
+.card td small{display:block;color:#666B75;font-size:12px;padding-left:16px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:8px;background:#C2332F}.dot.w{background:#C98A2B}.dot.g{background:#3E9A6C}
+.card .foot{display:flex;justify-content:space-between;color:#666B75;font-size:12px;margin-top:16px}
+
+details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq{margin-top:32px;border-top:1px solid var(--line);max-width:760px}
+summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 18px var(--mono);color:var(--ink3)}details[open] summary:after{content:"−"}
+details p{color:var(--ink2);margin-top:8px;max-width:44em}
+
+.end{position:relative;border-top:1px solid var(--line);padding:0}
+.end .ph{position:absolute;inset:0;background:url(img/couple.jpg) center 30%/cover}
+.end .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.94) 0%,rgba(12,14,18,.7) 55%,rgba(12,14,18,.35) 100%)}
+.end .wrap{position:relative;padding-top:112px;padding-bottom:112px}
+footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);font-size:13px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock .btn{flex:1;height:44px;padding:0 8px}
+@media(max-width:900px){
+ header nav a:not(.btn){display:none}
+ .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
+ .hero .ph{background-position:62% top;background-size:auto 60%;background-repeat:no-repeat}
+ .hero .ph:after{background:linear-gradient(0deg,var(--bg) 42%,rgba(12,14,18,.72) 100%)}
+ h1{font-size:40px}
+ section{padding:64px 0}.find,.rep{grid-template-columns:1fr;gap:32px}
+ .sheet{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+ .end .wrap{padding-top:72px;padding-bottom:72px}.dock{display:flex}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img class="s" src="img/symbol.png" alt=""><i></i><img class="w" src="img/wordmark.png" alt="Genie Assure"></a>
+  <nav><a href="#checks">What we check</a><a href="#report">The report</a><a href="#faq">Questions</a><a class="btn pri sm" href="#book">Book an inspection</a></nav>
+</div></header>
+
+<div class="hero" id="top"><div class="ph"></div><div class="wrap">
+  <div>
+    <div class="eyebrow">KYC: Know Your Car · used car inspection in Bengaluru</div>
+    <h1>Lakhs on dreams.<br>₹1,499 on facts.</h1>
+    <p class="sub">You did your KYC. Now do your car's. Before you pay the seller, we check the car at 250+ points and send you a report with photos of every fault.</p>
+    <div class="cta"><a class="btn pri" href="#book">Book an inspection</a><a class="btn sec" data-wa href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Ask on WhatsApp</a></div>
+    <div class="meta"><span><b>250+</b>points checked</span><span><b>2–3 h</b>per inspection</span><span><b>30 min</b>to call you back</span></div>
+  </div>
+  <form id="book" novalidate>
+    <h2>Book your car's KYC</h2>
+    <p>Tell us about the car and we call you back within 30 minutes</p>
+    <label for="n">Your name</label><input id="n" autocomplete="name" required>
+    <label for="p">Mobile number</label><input id="p" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" required>
+    <label for="c">Car you are buying</label><input id="c" placeholder="2021 Creta diesel">
+    <label for="a">Where is the car</label><input id="a" placeholder="Area in Bengaluru">
+    <div class="err" id="err">Enter your name and a 10-digit mobile number</div>
+    <button class="btn pri" type="submit">Book an inspection</button>
+    <div class="row"><span>One car, one report</span><span><b>₹1,499</b> + taxes</span></div>
+  </form>
+</div></div>
+
+<section><div class="wrap">
+  <div class="lab">What the seller can't show you</div>
+  <h2 class="t">All that shines is not fine</h2>
+  <p class="lead">Pre-owned should not be problem-owned. A used car can look perfect and still hide a costly repair, so we measure it.</p>
+  <div class="find">
+    <div class="shot"><img src="img/gauge.jpg" alt="A paint depth gauge on a car door"><div class="tag">Paint depth <b>182 µm</b> · repainted panel</div></div>
+    <div class="rows">
+      <div><b>Repainted panels</b><i>µm on every panel</i><span>Paint depth shows where a car was repaired after an accident</span></div>
+      <div><b>Engine fault codes</b><i>OBD scan</i><span>The scanner reads faults that the dashboard does not show</span></div>
+      <div><b>Underbody damage</b><i>checked from below</i><span>Leaks, rust and worn suspension</span></div>
+      <div><b>Paperwork problems</b><i>RC, challans, insurance</i><span>Pending challans, blacklist status and insurance validity</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <div class="lab">250+ points, in 16 groups</div>
+  <h2 class="t">Every part, every fault, before you pay</h2>
+  <p class="lead">One trained inspector and one checklist, the same on every car.</p>
+  <div class="sheet" id="sheet"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lab">How it works</div>
+  <h2 class="t">Book, inspect, decide</h2>
+  <ol class="steps">
+    <li><span class="num">01</span><b>Book</b><span>Fill the form or message us. We call back within 30 minutes.</span></li>
+    <li><span class="num">02</span><b>Inspect</b><span>Our inspector checks the car. It takes 2–3 hours.</span></li>
+    <li><span class="num">03</span><b>Report</b><span>You get a digital report with photos and a health score out of 100.</span></li>
+    <li><span class="num">04</span><b>Decide</b><span>Buy with confidence, negotiate the price, or walk away.</span></li>
+  </ol>
+</div></section>
+
+<section id="report"><div class="wrap rep">
+  <div>
+    <div class="lab">The report</div>
+    <h2 class="t">Facts you can show the seller</h2>
+    <p class="lead">Every fault comes with a photo and a measurement, so the price talk is about the car and not opinions.</p>
+    <ul>
+      <li>A health score from 0 to 100 for the whole car</li>
+      <li>Photos of every fault we find</li>
+      <li>OBD diagnostic scan results</li>
+      <li>Challan, blacklist and insurance checks</li>
+      <li>The inspector's remarks in plain words</li>
+    </ul>
+  </div>
+  <div class="card" aria-label="Sample inspection report">
+    <div class="top">
+      <div><small>Sample report</small><b>Hyundai Grand i10 Nios</b><small class="num">2023 · 27,618 km</small></div>
+      <div class="score"><b>82</b><span>/100</span><div class="bar"><i></i></div></div>
+    </div>
+    <table>
+      <tr><td><span class="dot"></span>Left rear door repainted<small>Body and paint</small></td><td>182 µm</td></tr>
+      <tr><td><span class="dot w"></span>Front tyres near the limit<small>Tyres and wheels</small></td><td>2.1 mm tread</td></tr>
+      <tr><td><span class="dot w"></span>Battery charge is low<small>Electricals and battery</small></td><td>12.1 V</td></tr>
+      <tr><td><span class="dot g"></span>No engine fault codes<small>OBD scan</small></td><td>0 codes</td></tr>
+      <tr><td><span class="dot g"></span>No pending challans<small>Legal checks</small></td><td>Clear</td></tr>
+    </table>
+    <div class="foot"><span>Illustrative values</span><span class="num">Genie Assure · 250+ points</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="lab">Questions</div>
+  <h2 class="t">Before you book</h2>
+  <div class="faq">
+  <details open><summary>What is a car's KYC</summary><p>Know Your Car. It is a full inspection of a used car before you buy it, so you know its real condition and not just how it looks.</p></details>
+  <details><summary>How long does the inspection take</summary><p>About 2–3 hours, depending on the car's type and condition.</p></details>
+  <details><summary>Where do you inspect</summary><p>In Bengaluru. Tell us where the car is when you book, and we confirm the slot on the call.</p></details>
+  <details><summary>What do I get</summary><p>A digital report with photos, an overall health score out of 100, OBD scan results and the inspector's remarks.</p></details>
+  <details><summary>What does it cost</summary><p>₹1,499 plus taxes for one car.</p></details>
+  <details><summary>I am selling my car, can I get it inspected</summary><p>Yes. A report helps you show buyers the car's real condition.</p></details>
+  </div>
+</div></section>
+
+<section class="end"><div class="ph"></div><div class="wrap">
+  <h2 class="t" style="margin-top:0">A little check<br>before a big cheque</h2>
+  <p class="lead">Know your car before you pay.</p>
+  <div class="cta"><a class="btn pri" href="#book">Book an inspection</a><a class="btn sec" data-wa href="#">Ask on WhatsApp</a></div>
+</div></section>
+
+<footer><div class="wrap">Genie Assure · Vehicle inspection, Bengaluru · <span class="num" id="ph"></span></div></footer>
+<div class="dock"><a class="btn sec" data-wa href="#">WhatsApp</a><a class="btn pri" href="#book">Book · ₹1,499</a></div>
+
+<script>
+/* One number for the whole page. CONFIRM WITH GENIE before going live. */
+const PHONE='918050001706';
+const CHECKS=[['Engine','Noise, leaks, OBD fault codes'],['Transmission','Gear shifts and gearbox leaks'],['Brakes','Pads, discs, fluid, ABS'],['Suspension and steering','Shockers, bushings, play'],['Electricals and battery','Charging, lights, sensors'],['AC and interior','Cooling, infotainment, cabin'],['Tyres and wheels','Tread depth, uneven wear'],['Body and paint','Paint depth, dents, structure'],['Clutch','Plate wear, bite point'],['Radiator and cooling','Coolant, hoses, fan'],['Exhaust','Leaks, mounts, emissions'],['Alternator','Charging output, belts'],['Starter motor','Cranking and engagement'],['Spark plugs and ignition','Misfire and wear'],['Oil and filters','Level, quality, leaks'],['Air filter','Clogging and airflow']];
+document.getElementById('sheet').innerHTML=CHECKS.map((c,i)=>{const n=String(i+1).padStart(2,'0');return `<figure><img loading="lazy" src="img/check${n}.jpg" alt=""><figcaption><span class="num">${n}</span>${c[0]}<small>${c[1]}</small></figcaption></figure>`}).join('');
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('Hi Genie Assure, I want to book a used car inspection.');a.target='_blank';a.rel='noopener'});
+document.getElementById('ph').textContent='+'+PHONE.replace(/^(\d\d)(\d{5})(\d{5})$/,'$1 $2 $3');
+document.getElementById('book').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(),n=v('n'),p=v('p').replace(/\D/g,'');
+  const bad=!n||p.length!==10;document.getElementById('err').style.display=bad?'block':'none';if(bad)return;
+  /* Until the lead system is connected, the booking opens WhatsApp with the details filled in. */
+  location.href=wa(`Hi Genie Assure, I want to book an inspection.\nName: ${n}\nMobile: ${p}\nCar: ${v('c')||'-'}\nArea: ${v('a')||'-'}`);
+});
+</script>
+</body>
+</html>
