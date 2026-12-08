@@ -15,7 +15,7 @@
 --ink:#ECEEF2;--ink2:#A9AFBA;--ink3:#737A87;--red:#E21B22;
 --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -117,6 +117,51 @@ details p{color:var(--ink2);margin-top:8px;max-width:44em}
 footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);font-size:13px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .dock .btn{flex:1;height:44px;padding:0 8px}
+/* stat band */
+.band{border-top:1px solid var(--line);padding:0}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.band div{padding:32px 24px 32px 0}.band div+div{padding-left:24px;border-left:1px solid var(--line)}
+.band b{display:block;font:500 32px/1.1 var(--mono);letter-spacing:-.02em}.band span{font-size:14px;color:var(--ink2)}
+
+/* check map: the car stays in place while you scroll through its 10 areas */
+.map{position:relative;border-top:1px solid var(--line);padding:0;height:calc(100vh + 10 * 62vh)}
+.map .pin{position:sticky;top:64px;height:calc(100vh - 64px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1280px;margin:0 auto;padding:24px}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#07080A;border:1px solid var(--line)}
+.cam{position:relative;transition:transform .7s var(--ease);will-change:transform}
+.cam img{width:100%;aspect-ratio:1452/811;object-fit:cover}
+.dot{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:14px;border:1px solid rgba(255,255,255,.55);background:rgba(12,14,18,.72);color:#fff;font:500 12px/26px var(--mono);text-align:center;cursor:pointer;padding:0;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.dot.on{background:var(--red);border-color:#fff;transform:scale(1.15)}
+.dot.on:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(226,27,34,.7)}
+.stage .cap{position:absolute;left:16px;top:16px;font:400 13px var(--mono);color:var(--ink2);background:rgba(12,14,18,.8);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
+.stage .cap b{color:var(--ink);font-weight:500}
+.info .lab{margin-bottom:8px}
+.info h2{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.018em;line-height:1.12}
+.info .zn{font:400 13px var(--mono);color:var(--ink3);margin-top:24px}
+.info h3{font-size:24px;font-weight:500;margin:4px 0 12px}
+.grp{border-top:1px solid var(--line);padding:12px 0}
+.grp b{display:block;font-weight:500;font-size:15px}
+.grp ul{display:flex;flex-wrap:wrap;gap:6px 8px;padding:0;margin-top:8px}
+.grp li{list-style:none;font-size:13px;color:var(--ink2);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
+.zbody{min-height:250px}
+.znav{display:flex;gap:4px;margin-top:20px}
+.znav button{flex:1;height:4px;border:0;border-radius:2px;background:var(--line2);cursor:pointer;padding:0;transition:background-color .2s var(--ease)}
+.znav button.on{background:var(--red)}.znav button.done{background:var(--ink3)}
+.info .hint{font-size:13px;color:var(--ink3);margin-top:12px}
+
+/* with and without */
+.vs{margin-top:40px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vs div{display:grid;grid-template-columns:1fr 1fr}
+.vs div+div{border-top:1px solid var(--line)}
+.vs span{padding:16px 20px;font-size:15px}
+.vs span:first-child{color:var(--ink2);border-right:1px solid var(--line)}
+.vs .h span{font-size:13px;color:var(--ink3)}
+.vs .h span:last-child{color:var(--ink)}
+
+/* one entrance per block as it scrolls in */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cam{transition:none}html{scroll-behavior:auto}}
+
 @media(max-width:900px){
  header nav a:not(.btn){display:none}
  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
@@ -126,6 +171,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
  section{padding:64px 0}.find,.rep{grid-template-columns:1fr;gap:32px}
  .sheet{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
  .end .wrap{padding-top:72px;padding-bottom:72px}.dock{display:flex}
+
+ .band .wrap{grid-template-columns:1fr 1fr}.band div{padding:20px 12px 20px 0}.band div+div{padding-left:16px}.band div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.band div:nth-child(4){border-top:1px solid var(--line)}.band b{font-size:26px}
+ .map{height:calc(100vh + 10 * 55vh)}
+ .map .pin{top:64px;height:calc(100vh - 64px - 61px);grid-template-columns:1fr;gap:16px;padding:12px 16px;align-content:start}
+ .stage{border-radius:12px}.dot{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:10px;line-height:20px}
+ .info .lab,.info h2,.info .hint{display:none}.info .zn{margin-top:0}.info h3{font-size:20px;margin-bottom:8px}
+ .grp{padding:8px 0}.zbody{min-height:0}.znav{margin-top:12px}
+ .vs span{padding:12px;font-size:14px}
 }
 </style>
 </head>
@@ -156,6 +209,22 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   </form>
 </div></div>
 
+<div class="band"><div class="wrap">
+  <div><b>250+</b><span>points checked</span></div><div><b>16</b><span>systems of the car</span></div><div><b>2–3 h</b><span>on your car</span></div><div><b>1</b><span>report with photos</span></div>
+</div></div>
+
+<div class="map" id="map"><div class="pin">
+  <div class="stage"><div class="cam" id="cam"><img src="/reports/genieassure/img/car.jpg" alt="A see-through view of a car showing the parts we inspect"></div><div class="cap" id="cap"></div></div>
+  <div class="info">
+    <div class="lab">Scroll through the car</div>
+    <h2>Everything we open, test and measure</h2>
+    <div class="zn" id="zn"></div>
+    <div class="zbody"><h3 id="zt"></h3><div id="zg"></div></div>
+    <div class="znav" id="znav"></div>
+    <div class="hint">Keep scrolling, or tap a number on the car</div>
+  </div>
+</div></div>
+
 <section><div class="wrap">
   <div class="lab">What the seller can't show you</div>
   <h2 class="t">All that shines is not fine</h2>
@@ -169,12 +238,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
       <div><b>Paperwork problems</b><i>RC, challans, insurance</i><span>Pending challans, blacklist status and insurance validity</span></div>
     </div>
   </div>
+  <div class="vs rv">
+    <div class="h"><span>Buying without a check</span><span>Buying with Genie Assure</span></div>
+    <div><span>You trust the seller's word</span><span>You have measurements and photos</span></div>
+    <div><span>Faults show up after you pay</span><span>Faults show up before you pay</span></div>
+    <div><span>You negotiate on a feeling</span><span>You negotiate with a report in hand</span></div>
+    <div><span>Paperwork surprises at the RTO</span><span>Challans, blacklist and insurance already checked</span></div>
+  </div>
 </div></section>
 
 <section id="checks"><div class="wrap">
-  <div class="lab">250+ points, in 16 groups</div>
+  <div class="lab">All 16 systems, up close</div>
   <h2 class="t">Every part, every fault, before you pay</h2>
   <p class="lead">One trained inspector and one checklist, the same on every car.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn pri" href="#book">Book an inspection · ₹1,499</a></div>
   <div class="sheet" id="sheet"></div>
 </div></section>
 
@@ -255,6 +332,42 @@ document.getElementById('book').addEventListener('submit',e=>{e.preventDefault()
   /* Until the lead system is connected, the booking opens WhatsApp with the details filled in. */
   location.href=wa(`Hi Genie Assure, I want to book an inspection.\nName: ${n}\nMobile: ${p}\nCar: ${v('c')||'-'}\nArea: ${v('a')||'-'}`);
 });
+
+/* ---- check map ---- */
+const ZONES=[
+ {n:'Engine',x:20,y:49,g:[['Engine',['Performance','Noise','Leaks','OBD fault codes']],['Spark plugs and ignition',['Misfire','Wear','Combustion health']],['Oil and filters',['Level','Quality','Leaks']],['Air filter',['Clogging','Airflow','Housing']]]},
+ {n:'Cooling',x:9.6,y:61,g:[['Radiator and cooling',['Coolant','Hoses','Fan','Leaks']]]},
+ {n:'Battery and electricals',x:27.8,y:52,g:[['Electricals and battery',['Charging','Lights','Sensors','ECU']],['Alternator',['Charging output','Belts','Bearings']],['Starter motor',['Cranking','Solenoid','Engagement']]]},
+ {n:'Gearbox and clutch',x:36.4,y:68,g:[['Transmission',['Gear shifts','Clutch wear','Gearbox leaks']],['Clutch',['Plate wear','Bite point','Judder']]]},
+ {n:'Brakes and tyres',x:22,y:74,g:[['Brakes',['Pads','Discs','Fluid','ABS response']],['Tyres and wheels',['Tread depth','Pressure','Uneven wear']]]},
+ {n:'Suspension and steering',x:83,y:56,g:[['Suspension and steering',['Shockers','Bushings','Play','Alignment']]]},
+ {n:'Cabin',x:38,y:41,g:[['AC and interior',['Cooling','Infotainment','Cabin electronics']]]},
+ {n:'Exhaust',x:64,y:72.5,g:[['Exhaust system',['Leaks','Mounts','Emissions']]]},
+ {n:'Body and paint',x:68.7,y:30,g:[['Body and paint',['Panels','Paint depth','Dents','Structure']]]},
+ {n:'Papers',x:50,y:50,whole:1,g:[['Legal checks',['RC transfer history','Blacklist and theft check','Pending challans','Insurance validity']]]}
+];
+(function(){
+  const map=document.getElementById('map'),cam=document.getElementById('cam'),N=ZONES.length,pad=n=>String(n).padStart(2,'0');
+  ZONES.forEach((z,i)=>{if(z.whole)return;const d=document.createElement('button');d.className='dot';d.style.left=z.x+'%';d.style.top=z.y+'%';d.textContent=i+1;d.setAttribute('aria-label',z.n);d.onclick=()=>go(i);cam.appendChild(d)});
+  const nav=document.getElementById('znav');ZONES.forEach((z,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',z.n);b.onclick=()=>go(i);nav.appendChild(b)});
+  const dots=[...cam.querySelectorAll('.dot')],bars=[...nav.children];let cur=-1;
+  const seg=()=>(map.offsetHeight-innerHeight)/N;
+  function go(i){scrollTo({top:map.getBoundingClientRect().top+scrollY+seg()*(i+.5),behavior:'smooth'})}
+  function show(i){if(i===cur)return;cur=i;const z=ZONES[i],small=innerWidth<=900;
+    document.getElementById('zn').textContent=pad(i+1)+' / '+pad(N)+' · '+z.g.length+(z.g.length>1?' systems here':' system here');
+    document.getElementById('zt').textContent=z.n;
+    document.getElementById('zg').innerHTML=z.g.map(g=>`<div class="grp"><b>${g[0]}</b><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+    document.getElementById('cap').innerHTML=z.whole?'<b>Papers</b> · checked with the car':`<b>${pad(i+1)}</b> · ${z.n}`;
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});
+    const sc=z.whole?1:(small?1.9:1.45);cam.style.transformOrigin=z.x+'% '+z.y+'%';cam.style.transform='scale('+sc+')';
+  }
+  function onScroll(){const r=map.getBoundingClientRect(),p=Math.min(.9999,Math.max(0,-r.top/(map.offsetHeight-innerHeight)));show(Math.floor(p*N))}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{cur=-1;onScroll()});onScroll();
+})();
+/* ---- reveal on scroll ---- */
+(function(){const els=document.querySelectorAll('section h2.t,section .lead,.find,.sheet,.steps,.rep>*,.faq,.vs,.band .wrap');
+  if(!('IntersectionObserver'in window))return;els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))})();
 </script>
 </body>
 </html>
