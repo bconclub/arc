@@ -107,7 +107,7 @@ h2.t{font-size:clamp(28px,3.4vw,40px);font-weight:500;letter-spacing:-.018em;lin
 .card td{padding:12px 0;border-bottom:1px solid rgba(22,24,29,.08);vertical-align:top}
 .card td:last-child{text-align:right;font:400 13px var(--mono);white-space:nowrap;color:#3B3F47}
 .card td small{display:block;color:#666B75;font-size:12px;padding-left:16px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:8px;background:#C2332F}.dot.w{background:#C98A2B}.dot.g{background:#3E9A6C}
+.st{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:8px;background:#C2332F}.st.w{background:#C98A2B}.st.g{background:#3E9A6C}
 .card .ai{margin-top:16px;padding:12px 16px;border-radius:12px;background:#16181D;color:#ECEEF2}.card .ai b{display:block;font-size:12px;font-weight:500;color:#A9AFBA;margin-bottom:4px}.card .ai p{font-size:14px;line-height:1.5}
 .card .foot{display:flex;justify-content:space-between;color:#666B75;font-size:12px;margin-top:16px}
 
@@ -192,6 +192,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
  .grp{padding:8px 0;grid-template-columns:84px minmax(0,1fr);gap:2px 12px}.grp img{width:84px;height:56px}.grp ul{display:block;line-height:1.35}.grp li{display:inline;border:0;padding:0;font-size:13px}.grp li+li:before{content:" · ";color:var(--ink3)}
  .zbody{min-height:0}.znav{margin-top:12px}.info .hint{display:none}
  .vs span{padding:12px;font-size:14px}
+ .rows div{grid-template-columns:1fr}.rows i{grid-row:auto;grid-column:1;font-size:12px;color:var(--ink3)}.rows span{grid-column:1}
+ footer .num{white-space:nowrap}
 }
 </style>
 </head>
@@ -292,11 +294,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
       <div class="score"><b>82</b><span>/100</span><div class="bar"><i></i></div></div>
     </div>
     <table>
-      <tr><td><span class="dot"></span>Left rear door repainted<small>Body and paint</small></td><td>182 µm</td></tr>
-      <tr><td><span class="dot w"></span>Front tyres near the limit<small>Tyres and wheels</small></td><td>2.1 mm tread</td></tr>
-      <tr><td><span class="dot w"></span>Battery charge is low<small>Electricals and battery</small></td><td>12.1 V</td></tr>
-      <tr><td><span class="dot g"></span>No engine fault codes<small>OBD scan</small></td><td>0 codes</td></tr>
-      <tr><td><span class="dot g"></span>No pending challans<small>Legal checks</small></td><td>Clear</td></tr>
+      <tr><td><span class="st"></span>Left rear door repainted<small>Body and paint</small></td><td>182 µm</td></tr>
+      <tr><td><span class="st w"></span>Front tyres near the limit<small>Tyres and wheels</small></td><td>2.1 mm tread</td></tr>
+      <tr><td><span class="st w"></span>Battery charge is low<small>Electricals and battery</small></td><td>12.1 V</td></tr>
+      <tr><td><span class="st g"></span>No engine fault codes<small>OBD scan</small></td><td>0 codes</td></tr>
+      <tr><td><span class="st g"></span>No pending challans<small>Legal checks</small></td><td>Clear</td></tr>
     </table>
     <div class="ai"><b>Genie AI summary</b><p>A sound car with three things to settle before you pay. The left rear door has been repainted, so ask the seller about the repair. Budget for two front tyres and a battery check.</p></div>
     <div class="foot"><span>Illustrative values</span><span class="num">Genie Assure · 250+ points</span></div>
