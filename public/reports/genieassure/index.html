@@ -12,7 +12,7 @@
 <style>
 /* Ramp: graphite leaning to the brand's navy. One accent: the brand red. */
 :root{--bg:#0C0E12;--s1:#13161B;--s2:#1A1E25;--line:rgba(232,236,244,.09);--line2:rgba(232,236,244,.16);
---ink:#ECEEF2;--ink2:#A9AFBA;--ink3:#737A87;--red:#E21B22;
+--ink:#ECEEF2;--ink2:#A9AFBA;--ink3:#7D8494;--redtxt:#FF5A60;--red:#E21B22;
 --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}html,body{overflow-x:clip}
@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 .info h2{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.018em;line-height:1.12}
 .mlead{color:var(--ink2);font-size:16px;margin-top:12px;max-width:30em}
 .zhead{display:flex;align-items:baseline;gap:14px;margin:32px 0 8px}
-.zno{font:500 28px/1 var(--mono);color:var(--red)}
+.zno{font:500 28px/1 var(--mono);color:var(--redtxt)}
 .zhead h3{margin:0}
 .info .zn{font:400 13px var(--mono);color:var(--ink3);margin-top:24px}
 .info h3{font-size:24px;font-weight:500;margin:4px 0 12px}
@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 .probs article{background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .probs img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .probs article div{padding:16px 16px 20px}
-.probs i{display:block;font:400 13px var(--mono);font-style:normal;color:var(--red);margin-bottom:8px}
+.probs i{display:block;font:400 13px var(--mono);font-style:normal;color:var(--redtxt);margin-bottom:8px}
 .probs b{display:block;font-size:18px;font-weight:500;margin-bottom:4px}
 .probs span{font-size:15px;color:var(--ink2)}
 .swipe-hint{display:none}
@@ -202,6 +202,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 .why div{padding:24px 32px 0 0}
 .why b{display:block;font-size:18px;font-weight:500;margin-bottom:8px}
 .why span{color:var(--ink2);font-size:15px}
+
+/* ui-ux pass: tap targets, legibility */
+a,button,summary,input{touch-action:manipulation}
+summary{min-height:44px;align-items:center}
+.note a{display:inline-block;padding:12px 0;margin:-12px 0}
+.dot:before{content:"";position:absolute;inset:-9px}
+.znav button{height:24px;padding:10px 0;background-clip:content-box}
+.card .top small,.card td small,.card .foot,.card .ai b{font-size:13px}
+.card td small{color:#5A5F69}
+@media(max-width:900px){.btn.sm{height:44px}.probs i{font-size:13px}}
 
 /* phones: problems and the check map become swipe cards */
 .zrow{display:none}
