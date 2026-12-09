@@ -243,7 +243,7 @@ export async function GET(req: Request, { params }: { params: { key: string } })
 
   // Overview.
   const ctx = await readContext({ namespaces: ["brief"] })
-  const blocks = "error" in ctx ? [] : ctx.blocks
+  const blocks = ("error" in ctx ? [] : ctx.blocks).filter((b) => b.scope !== "proxe_open")
   const order = ["proxe", "status", "global"]
   blocks.sort((a, b) => {
     const ia = order.indexOf(a.scope), ib = order.indexOf(b.scope)
