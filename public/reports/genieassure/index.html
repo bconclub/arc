@@ -172,6 +172,34 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cam{transition:none}html{scroll-behavior:auto}}
 
+/* phones: problems and the check map become swipe cards */
+.probs,.swipe-hint,.zrow{display:none}
+@media(max-width:900px){
+ .find{display:none}
+ .probs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -24px 0;padding:0 24px 4px;scrollbar-width:none}
+ .probs::-webkit-scrollbar,.zrow::-webkit-scrollbar{display:none}
+ .probs article{flex:0 0 82%;scroll-snap-align:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ .probs img{width:100%;aspect-ratio:4/3;object-fit:cover}
+ .probs article div{padding:16px}
+ .probs i{display:block;font:400 12px var(--mono);font-style:normal;color:var(--red);margin-bottom:4px}
+ .probs b{display:block;font-size:18px;font-weight:500;margin-bottom:4px}
+ .probs span{font-size:14px;color:var(--ink2)}
+ .swipe-hint{display:block;font-size:13px;color:var(--ink3);margin-top:12px}
+ .map.swipe{height:auto}
+ .map.swipe .pin{position:static;height:auto;padding:56px 0 56px;display:block;max-width:none}
+ .map.swipe .stage{margin:0 16px}
+ .map.swipe .info{padding:0}
+ .map.swipe .info .lab,.map.swipe .info h2{display:block;padding:0 16px}
+ .map.swipe .info .lab{margin-top:24px}
+ .map.swipe .info h2{font-size:26px}
+ .map.swipe .info>.zn,.map.swipe .zbody,.map.swipe .hint{display:none}
+ .map.swipe .znav{margin:16px 16px 0}
+ .zrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 4px;scrollbar-width:none}
+ .zcard{flex:0 0 calc(100% - 40px);scroll-snap-align:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px}
+ .zcard .zn{display:block;margin:0;font:400 12px var(--mono);color:var(--ink3)}
+ .zcard h3{font-size:20px;font-weight:500;margin:4px 0 8px}
+}
+
 @media(max-width:900px){
  header nav a:not(.btn){display:none}
  .hero .ph{position:relative;width:auto;height:66vw;background-position:74% center}
@@ -246,6 +274,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
       <div><b>Paperwork problems</b><i>RC, challans, insurance</i><span>Pending challans, blacklist status and insurance validity</span></div>
     </div>
   </div>
+  <div class="probs" aria-label="What we find">
+    <article><img src="/reports/genieassure/img/check08.jpg" alt="A paint depth gauge on a car door"><div><i>182 µm on the door</i><b>Repainted panels</b><span>Paint depth shows where a car was repaired after an accident</span></div></article>
+    <article><img src="/reports/genieassure/img/check01.jpg" alt="An engine bay under a work light"><div><i>OBD scan</i><b>Engine fault codes</b><span>The scanner reads faults that the dashboard does not show</span></div></article>
+    <article><img src="/reports/genieassure/img/check04.jpg" alt="Suspension checked from under the car"><div><i>Checked from below</i><b>Underbody damage</b><span>Leaks, rust and worn suspension</span></div></article>
+    <article><img src="/reports/genieassure/img/papers.jpg" alt="Car keys and RC card"><div><i>RC, challans, insurance</i><b>Paperwork problems</b><span>Pending challans, blacklist status and insurance validity</span></div></article>
+  </div>
+  <p class="swipe-hint">Swipe to see what else we find</p>
   <div class="vs rv">
     <div class="h"><span>Buying on trust</span><span>Buying with a report</span></div>
     <div><span>You trust the seller's word</span><span>You have measurements and photos</span></div>
@@ -362,18 +397,30 @@ const ZONES=[
   ZONES.forEach((z,i)=>{if(z.whole)return;const d=document.createElement('button');d.className='dot';d.style.left=z.x+'%';d.style.top=z.y+'%';d.textContent=i+1;d.setAttribute('aria-label',z.n);d.onclick=()=>go(i);cam.appendChild(d)});
   const nav=document.getElementById('znav');ZONES.forEach((z,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',z.n);b.onclick=()=>go(i);nav.appendChild(b)});
   const dots=[...cam.querySelectorAll('.dot')],bars=[...nav.children];let cur=-1;
+  const MOB=matchMedia('(max-width:900px)');MOB.addEventListener('change',()=>location.reload());
+  const grpHTML=z=>z.g.map(g=>`<div class="grp${g[2]?'':' noimg'}">${g[2]?`<img src="${IMG}check${pad(g[2])}.jpg" alt="" loading="lazy">`:''}<b>${g[0]}</b><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  if(MOB.matches){
+    map.classList.add('swipe');
+    const info=map.querySelector('.info');info.querySelector('h2').textContent='Swipe through the car';info.querySelector('.lab').textContent='What we check, part by part';
+    const row=document.createElement('div');row.className='zrow';row.id='zrow';
+    row.innerHTML=ZONES.map((z,i)=>`<div class="zcard" data-i="${i}"><span class="zn">${pad(i+1)} / ${pad(N)} · ${z.g.length} ${z.g.length>1?'systems':'system'}</span><h3>${z.n}</h3>${grpHTML(z)}</div>`).join('');
+    info.insertBefore(row,nav);
+    const cards=[...row.children];
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{root:row,threshold:.6});cards.forEach(c=>io2.observe(c));
+    window.__goZone=i=>{row.scrollTo({left:cards[i].offsetLeft-16,behavior:'smooth'})};
+  }
   const seg=()=>(map.offsetHeight-innerHeight)/N;
-  function go(i){scrollTo({top:map.getBoundingClientRect().top+scrollY+seg()*(i+.5),behavior:'smooth'})}
+  function go(i){if(window.__goZone)return __goZone(i);scrollTo({top:map.getBoundingClientRect().top+scrollY+seg()*(i+.5),behavior:'smooth'})}
   function show(i){if(i===cur)return;cur=i;const z=ZONES[i],small=innerWidth<=900;
     document.getElementById('zn').textContent=pad(i+1)+' / '+pad(N)+' · '+z.g.length+(z.g.length>1?' systems here':' system here');
     document.getElementById('zt').textContent=z.n;
-    document.getElementById('zg').innerHTML=z.g.map(g=>`<div class="grp${g[2]?'':' noimg'}">${g[2]?`<img src="${IMG}check${pad(g[2])}.jpg" alt="">`:''}<b>${g[0]}</b><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+    document.getElementById('zg').innerHTML=grpHTML(z);
     document.getElementById('cap').innerHTML=z.whole?'<b>Papers</b> · checked with the car':`<b>${pad(i+1)}</b> · ${z.n}`;
     dots.forEach((d,k)=>d.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});
     const sc=z.whole?1:(small?1.35:1.45);cam.style.transformOrigin=z.x+'% '+z.y+'%';cam.style.transform='scale('+sc+')';cam.style.setProperty('--k',1/sc);
   }
   function onScroll(){const r=map.getBoundingClientRect(),p=Math.min(.9999,Math.max(0,-r.top/(map.offsetHeight-innerHeight)));show(Math.floor(p*N))}
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{cur=-1;onScroll()});onScroll();
+  if(MOB.matches){show(0)}else{addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{cur=-1;onScroll()});onScroll()}
 })();
 /* ---- reveal on scroll ---- */
 (function(){const els=document.querySelectorAll('section h2.t,section .lead,.find,.sheet,.steps,.rep>*,.faq,.vs,.band .wrap');
