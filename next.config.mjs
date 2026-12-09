@@ -19,6 +19,8 @@ const nextConfig = {
       { source: "/", has: [{ type: "host", value: "carslive.bconclub.com" }], destination: "/reports/carslive/panel.html", permanent: false },
       { source: "/app", has: [{ type: "host", value: "carslive.bconclub.com" }], destination: "/reports/carslive/app.html", permanent: false },
       { source: "/apk", has: [{ type: "host", value: "carslive.bconclub.com" }], destination: "/reports/carslive/carslive.apk", permanent: false },
+      // genieassure.bconclub.com: test address for the Genie Assure campaign page.
+      { source: "/", has: [{ type: "host", value: "genieassure.bconclub.com" }], destination: "/reports/genieassure", permanent: false },
     ];
   },
   // arc.bconclub.com/reports/<slug> is a client market report, static files in public/reports
