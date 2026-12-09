@@ -1,6 +1,6 @@
 # Axlrate GTM knowledge base, v1
 
-> **Version 1, 2 Dec 2026.** Everything from Axlrate sales cohort 24 so far (sessions 00 to 12), and how it is applied
+> **Version 2, 9 Dec 2026** (v1: 2 Dec). Everything from Axlrate sales cohort 24 so far (sessions 00 to 13), and how it is applied
 > to PROXe and BCON. Each new session is added and a new version is cut.  
 > **Internal only:** our team and Axlrate cohort 24. Never name TEMQ, VPP, BOQ or CRQ to a prospect, and never post
 > this outside.  
@@ -13,8 +13,9 @@
 2. **One outcome per conversation (session 08).** Set before the call. Reset it against what is really happening.
 3. **Buyer operating questions (BOQ, session 12).** Leads a day, ads, team, trouble (the four gate questions), then
    how they work today. Only the BOQs that set up a consequence.
-4. **Consequence revealing questions (CRQ, session 12).** Make them feel what they lose without the outcome. Several
-   per call, not one.
+4. **Consequence revealing questions (CRQ, sessions 12, 13).** Make them feel what they lose without the outcome.
+   Several per call, not one. Know what is at stake for them first. CRQs move them from conditioned listening (old
+   beliefs) to consequence-driven listening (what is at stake for them).
 5. **Loss as per TEMQ (sessions 08, 09, 11).** Pain = problem or missing outcome x TEMQ impact, in their numbers, in
    rupees. Leads x share missed x close rate x value per customer. Say it back, ask how it feels, leave them unsettled.
    No loss, no demo.
@@ -37,6 +38,7 @@
 | Outcome / benefit | Outcome: a direct hit on their TEMQ, hurts when missing. Benefit: nice to have |
 | BOQ / CRQ | Buyer operating question (how they work) / consequence revealing question (what they lose) |
 | IMP / ICoP / IPP | Ideal market, company and prospect profile |
+| Conditioned / consequence-driven listening | Hearing us through old beliefs / from seeing what is at stake for them |
 | Configuration | The one outcome set for a conversation |
 
 ## Sessions
@@ -55,6 +57,7 @@
 | 10 | 18 Nov | ICP (IMP, ICoP, IPP); one experiment at a time; four gate questions |
 | 11 | 25 Nov | Creating pain from problems and outcomes |
 | 12 | 2 Dec | Outcome vs benefit; BOQ and CRQ |
+| 13 | 9 Dec | Two modes of buyer listening; what is at stake |
 
 ## Open with Z
 - Good fit for the dialer: 20 leads a day, or 30 to 40?
@@ -62,4 +65,4 @@
 - Is "elite founder" a paid tier? Did Astroshift, Laptop Store, Amrit Slesha, JJ Walls pay?
 - Is the old-pool rework (300+ leads) counted apart from the demo target?
 - Book the coach's call on creating pain ("call me also for that")?
-- Cohort calls move to Wednesdays 1:30 to 3:00 pm from 9 Dec.
+- Cohort calls are now Wednesdays 1:30 to 3:00 pm (from 9 Dec).

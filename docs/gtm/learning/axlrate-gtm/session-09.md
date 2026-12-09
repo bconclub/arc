@@ -1,6 +1,7 @@
 # Session 09: loss as per TEMQ, trials, results as a delta
 
 > **Date:** 2026-11-11 (first session after the Diwali break; numbering assumed, confirm with Z)  
+> **Tags:** #session-09 #2026-11-11 #loss-as-per-temq #trials #results-delta  
 > **From:** Axlrate sales cohort call (Jackie, Srihari, Z, Sandeep, Chandan, Mind and Matter team), transcript
 > pasted by Z. The transcriber renders Z as "Tanzeel" / "Tanjil".  
 > **Use it:** Every GTM agent that books demos, runs or watches a PROXe trial, writes a follow-up, or builds a case

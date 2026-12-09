@@ -1,6 +1,7 @@
 # Session 10: ICP, one experiment at a time, a team that runs without Z
 
 > **Date:** 2026-11-18  
+> **Tags:** #session-10 #2026-11-18 #icp #experiments #demo-gate #reviews  
 > **From:** Axlrate sales cohort call (Srihari leading, Z, Mind and Matter team), transcript pasted by Z. Z's side
 > conversation with another client during the call (Malayalam) is left out on Z's instruction.  
 > **Use it:** Every GTM agent that builds lists, qualifies leads, books demos, counts results, onboards callers or

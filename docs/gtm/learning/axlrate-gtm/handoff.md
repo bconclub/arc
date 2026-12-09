@@ -66,6 +66,13 @@ Read first, in order: ARC `gtm_brief` and `gtm_plans` (source of truth), then [m
      before any demo. Log the lead-verdict fields (pain-model section 10).
    - Competitor list: businesses unhappy with their current lead tool or agency.
 
+9. **From session 13 (9 Dec, [session-13.md](session-13.md)):**
+   - Dialer and voice agent log `listening_mode` (conditioned / consequence) per call (pain-model section 4c).
+   - Pre-call research on the decision maker: what is at stake for them. First emails ask for a 20-minute call, no
+     pitch.
+   - AI-call objection vs concern handling in the scripts; "send me details" after a demo is logged as a failed demo
+     and followed by a CRQ call, not a brochure.
+
 ## Outbound callers: ready (from PROXe Core, 26 Oct, on Z's go)
 - **Agents** (ElevenLabs, all on the Sanket voice): Intro Cold (`noname`, V4: "Hi, is this {business}?", the opener,
   then "who am I speaking with", goal ~30 s and a callback time for Thanzeel, end reason `callback_requested`);

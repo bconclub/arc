@@ -9,8 +9,9 @@ Execution is done by the full-time GTM agent and its sub-agents: start with [han
 
 | File | Date | From | Who uses it |
 |---|---|---|---|
-| [knowledge-base/](knowledge-base/) | v1 2026-12-02 | All sessions + method + pain model in one doc | Z and new team members. Rebuild: `python knowledge-base/build.py <n>`, then `node scripts/doc-pdf.mjs <md> --accent proxe` |
-| [pain-model.md](pain-model.md) | 2026-12-02 | Sessions 07-12, for Z's other agents | The outbound voice agent and every call/message/trial agent. Live copy: `arc_context.sales_pain_model` |
+| [knowledge-base/](knowledge-base/) | v2 2026-12-09 | All sessions + method + pain model in one doc | Z and new team members. Rebuild: `python knowledge-base/build.py <n>`, then `node scripts/doc-pdf.mjs <md> --accent proxe` |
+| [pain-model.md](pain-model.md) | 2026-12-09 | Sessions 07-13, for Z's other agents | The outbound voice agent and every call/message/trial agent. Live copy: `arc_context.sales_pain_model` |
+| [session-13.md](session-13.md) | 2026-12-09 | Axlrate cohort call | Callers, demo prep, voice agent, first-email writers |
 | [session-12.md](session-12.md) | 2026-12-02 | Axlrate cohort call | Script, dialer and voice-agent writers; anyone writing questions |
 | [session-11.md](session-11.md) | 2026-11-25 | Z's summary of the call | Outbound, ad and script writers |
 | [session-10.md](session-10.md) | 2026-11-18 | Axlrate cohort call | List builders, qualifiers, demo bookers, caller onboarding |

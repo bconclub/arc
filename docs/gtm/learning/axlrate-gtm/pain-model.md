@@ -1,6 +1,6 @@
 # PROXe sales pain model (VPP + TEMQ loss), for agents and the voice agent
 
-> **Updated:** 2026-12-02, from Axlrate sessions 07 to 12  
+> **Updated:** 2026-12-09, from Axlrate sessions 07 to 13  
 > **Lives in:** ARC Supabase `arc_context`: `sales_pain_model` (this), `gtm_learnings` (method + session notes),
 > `gtm_handoff` (tasks for the GTM agent), `gtm_brief` (offer, rules). Pull from there.  
 > **Use it:** the outbound voice agent, call-prep agents, follow-up writers, trial watchers, case-study writers.  
@@ -82,6 +82,19 @@ Worked example (session 12): 30% conversion, 50 off-hours leads a month converti
 customers lost x Rs 10,000 = Rs 1 lakh a month. "PROXe is Rs 10,000 a month to get that back."
 Every message, ad, script and call starts from one outcome or problem, converted into pain. Never from features.
 
+## 4c. Where are they listening from? (session 13)
+- **Conditioned listening** (the default): they hear us through old beliefs. Signs: "what does it do?", comparing
+  prices, "send me details", "AI calls don't work". **Consequence-driven listening:** they have seen what is at stake
+  for them. Signs: "can this fix my situation?", giving numbers, asking how fast it can start.
+- Keep checking through the call. If conditioned, break it with BOQs and CRQs before showing anything.
+- **Know the stake before the CRQ.** Owner: the money and growth at risk. Manager: what they could be fired for. Ask
+  about the business, never about their job.
+- **AI-call question:** as a concern ("does it work?"), answer with facts (if you booked a doctor's visit you don't
+  care who calls with the update; you asked for it) and play a real call. As an objection ("it doesn't work"), no
+  demo: go back to BOQs and CRQs, or park the lead.
+- A demo that ends in "send me details" failed. Don't send a brochure; call back with a CRQ.
+- First email or call: research the person, ask for a 20-minute call, nothing to pitch.
+
 ## 5. Call flow for the outbound voice agent
 1. **One outcome per call, set before dialing.** For a new or warm lead the outcome is their loss numbers and a
    second call with Z. Not a demo, not a price, not a payment link.
@@ -127,8 +140,8 @@ the site"). Never a payment link before alignment. Full payment upfront.
 
 ## 10. Lead verdicts (dialer and voice agent, 2 Dec)
 Thresholds come from the ICP, not data yet (6 Closed Won, none with these fields). Log every answer as a field:
-leads_per_day, lead_source, handled_by, slip_admitted, decision_maker, city, multi_location, loss_rs_month, verdict,
-verdict_reason, callback_date. Tune after ~50 calls.
+leads_per_day, lead_source, handled_by, slip_admitted, decision_maker, city, multi_location, loss_rs_month,
+listening_mode (conditioned / consequence), verdict, verdict_reason, callback_date. Tune after ~50 calls.
 - **Good fit:** 20+ leads a day (30+ strong), a live source (ads, JustDial, IndiaMART, WhatsApp), they admit leads
   slip, decision maker reachable, and the loss in rupees captured. Next: book the demo on the call with two slots (in
   person in Bangalore), WhatsApp confirm, save the loss numbers.

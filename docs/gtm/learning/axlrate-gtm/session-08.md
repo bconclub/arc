@@ -1,6 +1,7 @@
 # Session 08: outcome per conversation, money actions, problem to pain
 
 > **Date:** 2026-10-28  
+> **Tags:** #session-08 #2026-10-28 #configuration #money-actions #problem-to-pain  
 > **From:** Axlrate sales cohort call (Jackie, Srihari, Z, Sandeep), transcript pasted by Z  
 > **Use it:** Every GTM agent that scores TEMQ, writes a follow-up, plans a call or visit, or quotes a number to a
 > prospect. The problem-to-pain formula is shared with cohort 24 only: use it in our work, never pass it to other

@@ -1,6 +1,7 @@
 # Session 11: creating pain from problems and outcomes
 
 > **Date:** 2026-11-25  
+> **Tags:** #session-11 #2026-11-25 #creating-pain #problems-and-outcomes  
 > **From:** Z's summary (Z was travelling and caught only part of the call; no transcript).  
 > **Use it:** Every GTM agent that writes outbound, ads, scripts, landing copy or call prep. Same rule: the models stay
 > inside cohort 24 and our own work.

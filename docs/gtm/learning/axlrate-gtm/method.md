@@ -44,6 +44,8 @@ The Google Sheet "PROXe GTM Trifecta" (tabs Trifecta, Causal Law, PROXe GTM, TEM
 - A result is always a delta on their loss: before vs after, never a number alone.
 - Lead with outcomes (a direct hit on their TEMQ), not benefits. Every buyer operating question must lead to a
   consequence revealing question.
+- Find out where they are listening from. Everyone starts conditioned; know what is at stake for them before
+  asking a CRQ.
 - This is not about you. Be curiously engaged in how they perceive things, like a journalist.
 
 ## Session log
@@ -71,3 +73,7 @@ The Google Sheet "PROXe GTM Trifecta" (tabs Trifecta, Causal Law, PROXe GTM, TEM
 - **12 (2 Dec) Outcome or benefit, BOQ and CRQ:** an outcome is a direct hit on TEMQ, a benefit is nice to have; ask
   buyer operating questions (BOQ) only to set up consequence revealing questions (CRQ); one CRQ in a call means one
   chance to create pain. Notes: [session-12.md](session-12.md).
+- **13 (9 Dec) Two modes of buyer listening:** buyers start in conditioned listening (old beliefs, "what does it do?");
+  CRQs move them to consequence-driven listening (what is at stake for them); know the stake before the CRQ (in a
+  company: what could they get fired for?); an AI-call objection means conditioned, a concern means open. Notes:
+  [session-13.md](session-13.md).
