@@ -177,11 +177,36 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cam{transition:none}html{scroll-behavior:auto}}
 
+
+/* problems: four photo cards, swipe row on phones */
+.probs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.probs article{background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.probs img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.probs article div{padding:16px 16px 20px}
+.probs i{display:block;font:400 13px var(--mono);font-style:normal;color:var(--red);margin-bottom:8px}
+.probs b{display:block;font-size:18px;font-weight:500;margin-bottom:4px}
+.probs span{font-size:15px;color:var(--ink2)}
+.swipe-hint{display:none}
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:64px;align-items:center}
+.pbox{background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:32px}
+.plab{display:block;font-size:14px;color:var(--ink2)}
+.pbox>b{display:inline-block;font-size:48px;font-weight:500;letter-spacing:-.02em;margin:4px 8px 0 0}
+.ptax{font-size:14px;color:var(--ink2)}
+.pbox ul{padding:0;margin:24px 0;border-top:1px solid var(--line)}
+.pbox li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.pbox .btn{width:100%}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line2)}
+.why div{padding:24px 32px 0 0}
+.why b{display:block;font-size:18px;font-weight:500;margin-bottom:8px}
+.why span{color:var(--ink2);font-size:15px}
+
 /* phones: problems and the check map become swipe cards */
-.probs,.swipe-hint,.zrow{display:none}
+.zrow{display:none}
 @media(max-width:900px){
- .find{display:none}
- .probs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -24px 0;padding:0 24px 4px;scrollbar-width:none}
+ .price{grid-template-columns:1fr;gap:32px}.pbox{padding:24px}.why{grid-template-columns:1fr}.why div{padding:20px 0;border-bottom:1px solid var(--line)}
+ .probs{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -24px 0;padding:0 24px 4px;scrollbar-width:none}
  .probs::-webkit-scrollbar,.zrow::-webkit-scrollbar{display:none}
  .probs article{flex:0 0 82%;scroll-snap-align:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
  .probs img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -234,7 +259,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top"><img class="s" src="/reports/genieassure/img/symbol.png" alt=""><i></i><img class="w" src="/reports/genieassure/img/wordmark.png" alt="Genie Assure"></a>
-  <nav><a href="#checks">What we check</a><a href="#report">The report</a><a href="#faq">Questions</a><a class="btn pri sm" href="#book">Book an inspection</a></nav>
+  <nav><a href="#map">What we check</a><a href="#report">The report</a><a href="#price">Price</a><a class="btn pri sm" href="#book">Book an inspection</a></nav>
 </div></header>
 
 <div class="hero" id="top"><div class="ph" role="img" aria-label="A family with an inspector beside the used car they plan to buy"></div><div class="wrap">
@@ -252,8 +277,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 </div></div>
 
 <div class="band"><div class="wrap">
-  <div><b>250+</b><span>points checked</span></div><div><b>16</b><span>systems of the car</span></div><div><b>2–3 h</b><span>on your car</span></div><div><b>1</b><span>report with photos</span></div>
+  <div><b>250+</b><span>points checked</span></div><div><b>16</b><span>systems of the car</span></div><div><b>2–3 h</b><span>at the car</span></div><div><b>30 min</b><span>to call you back</span></div>
 </div></div>
+
+<section id="find"><div class="wrap">
+  <h2 class="t">All that shines isn't fine</h2>
+  <p class="lead">A fresh polish can hide a repainted door. A cleared dashboard can hide an engine fault. A clean RC can hide unpaid challans. We look for all of it, with instruments, before you pay.</p>
+  <div class="probs" aria-label="What we find">
+    <article><img src="/reports/genieassure/img/check08.jpg" alt="A paint depth gauge on a car door"><div><i>182 µm on one door</i><b>Repainted panels</b><span>Paint depth shows where the car was repaired after an accident</span></div></article>
+    <article><img src="/reports/genieassure/img/check01.jpg" alt="An engine bay under a work light"><div><i>OBD scan</i><b>Engine fault codes</b><span>The scanner reads faults that the dashboard does not show</span></div></article>
+    <article><img src="/reports/genieassure/img/check04.jpg" alt="Suspension checked from under the car"><div><i>Checked from below</i><b>Underbody damage</b><span>Leaks, rust and worn suspension</span></div></article>
+    <article><img src="/reports/genieassure/img/papers.jpg" alt="Car keys and an RC card"><div><i>RC, challans, insurance</i><b>Paperwork problems</b><span>Pending challans, blacklist status and insurance validity</span></div></article>
+  </div>
+  <p class="swipe-hint">Swipe for more</p>
+</div></section>
 
 <div class="map" id="map"><div class="pin">
   <div class="stage"><div class="cam" id="cam"><img src="/reports/genieassure/img/car.jpg" alt="A see-through view of a car showing the parts we inspect"></div></div>
@@ -268,65 +305,26 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 </div></div>
 
 <section><div class="wrap">
-  <div class="lab">What a test drive can't tell you</div>
-  <h2 class="t">All that shines isn't fine</h2>
-  <p class="lead">A fresh polish can hide a repainted door. A cleared dashboard can hide an engine fault. We measure the car, so you see what the seller cannot show you.</p>
-  <div class="find">
-    <div class="shot"><img src="/reports/genieassure/img/check08.jpg" alt="A paint depth gauge on a car door"><div class="tag">Paint depth <b>182 µm</b> · repainted panel</div></div>
-    <div class="rows">
-      <div><b>Repainted panels</b><i>µm on every panel</i><span>Paint depth shows where a car was repaired after an accident</span></div>
-      <div><b>Engine fault codes</b><i>OBD scan</i><span>The scanner reads faults that the dashboard does not show</span></div>
-      <div><b>Underbody damage</b><i>checked from below</i><span>Leaks, rust and worn suspension</span></div>
-      <div><b>Paperwork problems</b><i>RC, challans, insurance</i><span>Pending challans, blacklist status and insurance validity</span></div>
-    </div>
-  </div>
-  <div class="probs" aria-label="What we find">
-    <article><img src="/reports/genieassure/img/check08.jpg" alt="A paint depth gauge on a car door"><div><i>182 µm on the door</i><b>Repainted panels</b><span>Paint depth shows where a car was repaired after an accident</span></div></article>
-    <article><img src="/reports/genieassure/img/check01.jpg" alt="An engine bay under a work light"><div><i>OBD scan</i><b>Engine fault codes</b><span>The scanner reads faults that the dashboard does not show</span></div></article>
-    <article><img src="/reports/genieassure/img/check04.jpg" alt="Suspension checked from under the car"><div><i>Checked from below</i><b>Underbody damage</b><span>Leaks, rust and worn suspension</span></div></article>
-    <article><img src="/reports/genieassure/img/papers.jpg" alt="Car keys and RC card"><div><i>RC, challans, insurance</i><b>Paperwork problems</b><span>Pending challans, blacklist status and insurance validity</span></div></article>
-  </div>
-  <p class="swipe-hint">Swipe to see what else we find</p>
-  <div class="vs rv">
-    <div class="h"><span>Buying on trust</span><span>Buying with a report</span></div>
-    <div><span>You trust the seller's word</span><span>You have measurements and photos</span></div>
-    <div><span>Faults show up after you pay</span><span>Faults show up before you pay</span></div>
-    <div><span>You negotiate on a feeling</span><span>You negotiate with a report in hand</span></div>
-    <div><span>Paperwork surprises at the RTO</span><span>Challans, blacklist and insurance already checked</span></div>
-  </div>
-</div></section>
-
-<section id="checks"><div class="wrap">
-  <div class="lab">All 16 systems, up close</div>
-  <h2 class="t">Pre-owned should not be problem-owned</h2>
-  <p class="lead">One trained inspector and one checklist, the same on every car, hatchback or SUV.</p>
-  <div class="cta" style="margin-top:24px"><a class="btn pri" href="#book">Book my inspection</a></div>
-  <div class="sheet" id="sheet"></div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="lab">How it works</div>
-  <h2 class="t">Book, inspect, decide</h2>
+  <h2 class="t">Book. Inspect. Decide.</h2>
   <ol class="steps">
-    <li><span class="num">01</span><b>Book</b><span>Fill the form or message us. We call back within 30 minutes.</span></li>
-    <li><span class="num">02</span><b>Inspect</b><span>Our inspector checks the car. It takes 2–3 hours.</span></li>
-    <li><span class="num">03</span><b>Report</b><span>You get a digital report with photos and a health score out of 100.</span></li>
-    <li><span class="num">04</span><b>Decide</b><span>Buy with confidence, negotiate the price, or walk away.</span></li>
+    <li><span class="num">01</span><b>Book</b><span>Leave your number. We call back within 30 minutes and fix a time.</span></li>
+    <li><span class="num">02</span><b>Inspect</b><span>Our inspector meets you at the car, anywhere in Bengaluru. It takes 2–3 hours.</span></li>
+    <li><span class="num">03</span><b>Report</b><span>A digital report with photos and a health score reaches your phone.</span></li>
+    <li><span class="num">04</span><b>Decide</b><span>Buy, ask for a lower price, ask for the repair, or walk away.</span></li>
   </ol>
 </div></section>
 
 <section id="report"><div class="wrap rep">
   <div>
-    <div class="lab">The report, written by Genie AI</div>
-    <h2 class="t">250+ readings in, one clear answer out</h2>
-    <p class="lead">Our inspector records every reading and photo. Genie AI puts them together into one report: a health score, the faults that matter, and what to ask the seller.</p>
+    <div class="lab">Your report, written by Genie AI</div>
+    <h2 class="t">250+ readings in. One clear answer out.</h2>
+    <p class="lead">Our inspector records every reading and photo. Genie AI turns them into one report you can read in two minutes: a health score, the faults that matter, and what to ask the seller.</p>
     <ul>
       <li>A health score from 0 to 100 for the whole car</li>
-      <li>A short summary in plain words, so you do not need to know cars</li>
-      <li>Photos of every fault we find</li>
-      <li>OBD diagnostic scan results</li>
+      <li>A summary in plain words, so you do not need to know cars</li>
+      <li>A photo and a reading for every fault</li>
+      <li>OBD scan results</li>
       <li>Challan, blacklist and insurance checks</li>
-      <li>The inspector's remarks in plain words</li>
     </ul>
   </div>
   <div class="card" aria-label="Sample inspection report">
@@ -346,23 +344,45 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
   </div>
 </div></section>
 
+<section id="price"><div class="wrap price">
+  <div>
+    <h2 class="t">One price for your car, fixed before we come</h2>
+    <p class="lead">The price depends on the car's engine size. Tell us the car and we confirm the exact price on the call, before you book.</p>
+  </div>
+  <div class="pbox">
+    <span class="plab">Starts at</span>
+    <b class="num">₹1,499</b><span class="ptax">+ taxes, for one car</span>
+    <ul><li>250+ point inspection at the car</li><li>OBD scan and paperwork checks</li><li>Report with photos and a Genie AI summary</li></ul>
+    <a class="btn pri" href="#book">Book my inspection</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="t">Pre-owned should not be problem-owned</h2>
+  <div class="why">
+    <div><b>You book, the report is yours</b><span>You book the inspection, and the report comes to you, ready to show the seller.</span></div>
+    <div><b>Same checklist on every car</b><span>250+ points across 16 systems, hatchback or SUV.</span></div>
+    <div><b>Paperwork checked too</b><span>Challans, blacklist and insurance, before you transfer the RC.</span></div>
+  </div>
+</div></section>
+
 <section id="faq"><div class="wrap">
-  <div class="lab">Questions</div>
   <h2 class="t">Before you book</h2>
   <div class="faq">
-  <details open><summary>What is a car's KYC</summary><p>Know Your Car. It is a full inspection of a used car before you buy it, so you know its real condition and not just how it looks.</p></details>
-  <details><summary>Who does the inspector work for</summary><p>You. You book the inspection and the report comes to you.</p></details>
-  <details><summary>How long does the inspection take</summary><p>About 2–3 hours, depending on the car's type and condition.</p></details>
-  <details><summary>Where do you inspect</summary><p>In Bengaluru. Tell us where the car is when you book, and we confirm the slot on the call.</p></details>
-  <details><summary>What do I get</summary><p>A digital report with photos, an overall health score out of 100, OBD scan results and the inspector's remarks.</p></details>
-  <details><summary>What does it cost</summary><p>It starts at ₹1,499 plus taxes for one car. The price depends on the car's engine size (cc), and we confirm it on the call before you book.</p></details>
+  <details open><summary>Should I inspect before I pay the advance</summary><p>Yes. Book us before you pay the seller anything. If you have already paid a token, book us before you pay the rest.</p></details>
+  <details><summary>What is a car's KYC</summary><p>Know Your Car. A full inspection of a used car before you buy it, so you know its real condition and not just how it looks.</p></details>
+  <details><summary>What does it cost</summary><p>It starts at ₹1,499 plus taxes for one car. The price depends on the engine size (cc), and we confirm it on the call before you book.</p></details>
+  <details><summary>How long does it take</summary><p>About 2–3 hours at the car, depending on its type and condition.</p></details>
+  <details><summary>What do I get</summary><p>A digital report with photos, a health score out of 100, OBD scan results and a summary in plain words.</p></details>
+  <details><summary>Can I use the report to negotiate</summary><p>Yes. Every fault has a photo and a reading, so you can show the seller exactly what needs work.</p></details>
+  <details><summary>Where do you inspect</summary><p>Anywhere in Bengaluru. Tell us where the car is when you book.</p></details>
   <details><summary>I am selling my car, can I get it inspected</summary><p>Yes. A report helps you show buyers the car's real condition.</p></details>
   </div>
 </div></section>
 
 <section class="end"><div class="ph"></div><div class="wrap">
   <h2 class="t" style="margin-top:0">A little check<br>before a big cheque</h2>
-  <p class="lead">From ₹1,499, before you pay lakhs.</p>
+  <p class="lead">You did your KYC. Now do your car's.</p>
   <div class="cta"><a class="btn pri" href="#book">Book my inspection</a><a class="btn sec" data-wa href="#">Ask on WhatsApp</a></div>
 </div></section>
 
@@ -374,7 +394,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 const PHONE='918050001706';
 const IMG=location.protocol==="file:"?"/reports/genieassure/img/":"/reports/genieassure/img/";
 const CHECKS=[['Engine','Noise, leaks, OBD fault codes'],['Transmission','Gear shifts and gearbox leaks'],['Brakes','Pads, discs, fluid, ABS'],['Suspension and steering','Shockers, bushings, play'],['Electricals and battery','Charging, lights, sensors'],['AC and interior','Cooling, infotainment, cabin'],['Tyres and wheels','Tread depth, uneven wear'],['Body and paint','Paint depth, dents, structure'],['Clutch','Plate wear, bite point'],['Radiator and cooling','Coolant, hoses, fan'],['Exhaust','Leaks, mounts, emissions'],['Alternator','Charging output, belts'],['Starter motor','Cranking and engagement'],['Spark plugs and ignition','Misfire and wear'],['Oil and filters','Level, quality, leaks'],['Air filter','Clogging and airflow']];
-document.getElementById('sheet').innerHTML=CHECKS.map((c,i)=>{const n=String(i+1).padStart(2,'0');return `<figure><img loading="lazy" src="${IMG}check${n}.jpg" alt=""><figcaption><span class="num">${n}</span>${c[0]}<small>${c[1]}</small></figcaption></figure>`}).join('');
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('Hi Genie Assure, I want to book a used car inspection.');a.target='_blank';a.rel='noopener'});
 document.getElementById('ph').textContent='+'+PHONE.replace(/^(\d\d)(\d{5})(\d{5})$/,'$1 $2 $3');
@@ -428,7 +447,7 @@ const ZONES=[
   if(MOB.matches){show(0)}else{addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{cur=-1;onScroll()});onScroll()}
 })();
 /* ---- reveal on scroll ---- */
-(function(){const els=document.querySelectorAll('section h2.t,section .lead,.find,.sheet,.steps,.rep>*,.faq,.vs,.band .wrap');
+(function(){const els=document.querySelectorAll('section h2.t,section .lead,.probs,.steps,.rep>*,.faq,.price>*,.why,.band .wrap');
   if(!('IntersectionObserver'in window))return;els.forEach(e=>e.classList.add('rv'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))})();
 </script>
