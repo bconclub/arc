@@ -144,14 +144,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 .stage .cap b{color:var(--ink);font-weight:500}
 .info .lab{margin-bottom:8px}
 .info h2{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.018em;line-height:1.12}
+.mlead{color:var(--ink2);font-size:16px;margin-top:12px;max-width:30em}
+.zhead{display:flex;align-items:baseline;gap:14px;margin:32px 0 8px}
+.zno{font:500 28px/1 var(--mono);color:var(--red)}
+.zhead h3{margin:0}
 .info .zn{font:400 13px var(--mono);color:var(--ink3);margin-top:24px}
 .info h3{font-size:24px;font-weight:500;margin:4px 0 12px}
 .grp{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:center}
 .grp img{grid-row:1/3;width:96px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .grp.noimg{grid-template-columns:1fr}
 .grp b{display:block;font-weight:500;font-size:15px}
-.grp ul{display:flex;flex-wrap:wrap;gap:6px 8px;padding:0;margin:0}
-.grp li{list-style:none;font-size:13px;color:var(--ink2);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
+.grp ul{display:block;padding:0;margin:2px 0 0;line-height:1.45}
+.grp li{list-style:none;display:inline;font-size:14px;color:var(--ink2)}.grp li+li:before{content:" · ";color:var(--ink3)}
 .zbody{min-height:250px}
 .znav{display:flex;gap:4px;margin-top:20px}
 .znav button{flex:1;height:4px;border:0;border-radius:2px;background:var(--line2);cursor:pointer;padding:0;transition:background-color .2s var(--ease)}
@@ -192,12 +196,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
  .map.swipe .info .lab,.map.swipe .info h2{display:block;padding:0 16px}
  .map.swipe .info .lab{margin-top:24px}
  .map.swipe .info h2{font-size:26px}
- .map.swipe .info>.zn,.map.swipe .zbody,.map.swipe .hint{display:none}
+ .map.swipe .zbody,.map.swipe .hint{display:none}
+ .map.swipe .mlead{padding:0 16px;font-size:15px}
+ .zcard .zhead{margin:0 0 8px}.zcard .zno{font-size:22px}
  .map.swipe .znav{margin:16px 16px 0}
  .zrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 4px;scrollbar-width:none}
  .zcard{flex:0 0 calc(100% - 40px);scroll-snap-align:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px}
- .zcard .zn{display:block;margin:0;font:400 12px var(--mono);color:var(--ink3)}
- .zcard h3{font-size:20px;font-weight:500;margin:4px 0 8px}
+ .zcard h3{font-size:20px;font-weight:500}
 }
 
 @media(max-width:900px){
@@ -250,14 +255,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--ink3);fo
 </div></div>
 
 <div class="map" id="map"><div class="pin">
-  <div class="stage"><div class="cam" id="cam"><img src="/reports/genieassure/img/car.jpg" alt="A see-through view of a car showing the parts we inspect"></div><div class="cap" id="cap"></div></div>
+  <div class="stage"><div class="cam" id="cam"><img src="/reports/genieassure/img/car.jpg" alt="A see-through view of a car showing the parts we inspect"></div></div>
   <div class="info">
-    <div class="lab">Scroll through the car</div>
-    <h2>What we check, part by part</h2>
-    <div class="zn" id="zn"></div>
-    <div class="zbody"><h3 id="zt"></h3><div id="zg"></div></div>
+    <div class="lab">250+ points across 16 systems</div>
+    <h2>Don't let the shine make you blind</h2>
+    <p class="mlead">Our inspector opens up every part of the car. Here is what gets tested.</p>
+    <div class="zbody"><div class="zhead"><span class="zno" id="zno"></span><h3 id="zt"></h3></div><div id="zg"></div></div>
     <div class="znav" id="znav"></div>
-    <div class="hint">Keep scrolling, or tap a number on the car</div>
+    <div class="hint" id="zn"></div>
   </div>
 </div></div>
 
@@ -401,9 +406,9 @@ const ZONES=[
   const grpHTML=z=>z.g.map(g=>`<div class="grp${g[2]?'':' noimg'}">${g[2]?`<img src="${IMG}check${pad(g[2])}.jpg" alt="" loading="lazy">`:''}<b>${g[0]}</b><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   if(MOB.matches){
     map.classList.add('swipe');
-    const info=map.querySelector('.info');info.querySelector('h2').textContent='Swipe through the car';info.querySelector('.lab').textContent='What we check, part by part';
+    const info=map.querySelector('.info');
     const row=document.createElement('div');row.className='zrow';row.id='zrow';
-    row.innerHTML=ZONES.map((z,i)=>`<div class="zcard" data-i="${i}"><span class="zn">${pad(i+1)} / ${pad(N)} · ${z.g.length} ${z.g.length>1?'systems':'system'}</span><h3>${z.n}</h3>${grpHTML(z)}</div>`).join('');
+    row.innerHTML=ZONES.map((z,i)=>`<div class="zcard" data-i="${i}"><div class="zhead"><span class="zno">${pad(i+1)}</span><h3>${z.n}</h3></div>${grpHTML(z)}</div>`).join('');
     info.insertBefore(row,nav);
     const cards=[...row.children];
     const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{root:row,threshold:.6});cards.forEach(c=>io2.observe(c));
@@ -412,10 +417,9 @@ const ZONES=[
   const seg=()=>(map.offsetHeight-innerHeight)/N;
   function go(i){if(window.__goZone)return __goZone(i);scrollTo({top:map.getBoundingClientRect().top+scrollY+seg()*(i+.5),behavior:'smooth'})}
   function show(i){if(i===cur)return;cur=i;const z=ZONES[i],small=innerWidth<=900;
-    document.getElementById('zn').textContent=pad(i+1)+' / '+pad(N)+' · '+z.g.length+(z.g.length>1?' systems here':' system here');
+    document.getElementById('zn').textContent=(i+1)+' of '+N+' · tap a number on the car or keep scrolling';document.getElementById('zno').textContent=pad(i+1);
     document.getElementById('zt').textContent=z.n;
     document.getElementById('zg').innerHTML=grpHTML(z);
-    document.getElementById('cap').innerHTML=z.whole?'<b>Papers</b> · checked with the car':`<b>${pad(i+1)}</b> · ${z.n}`;
     dots.forEach((d,k)=>d.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});
     const sc=z.whole?1:(small?1.35:1.45);cam.style.transformOrigin=z.x+'% '+z.y+'%';cam.style.transform='scale('+sc+')';cam.style.setProperty('--k',1/sc);
   }
