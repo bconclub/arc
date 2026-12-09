@@ -734,7 +734,7 @@ BOQ.
 ### 8. Schedule
 From 9 Dec, Wednesdays 1:30 to 3:00 pm. Next: Sandeep's and Chandan's questions, then the next models (heard as "BAS" or "BAF", and CVP).
 
-### 9. The coach's three slides (sent after the call)
+### 9. The coach's slides (sent after the call)
 - **Benefit vs outcome, the TEMQ test.** Ask: if the buyer does not get this, does it really hurt them? No: a
   benefit. It makes something better and enables an outcome; good to have, may stay optional. Yes: an outcome, a
   direct hit on time, effort, money or quality; consequential to have, a source of urgency. Something can be both;
@@ -747,6 +747,13 @@ From 9 Dec, Wednesdays 1:30 to 3:00 pm. Next: Sandeep's and Chandan's questions,
   answer: can this reveal a meaningful consequence? No: rework or drop it (no questions for their own sake). Yes: ask
   the CRQ, then make the consequence visible in TEMQ, in numbers where possible. The buyer sees where their own
   reality hurts.
+
+- **Two modes of buyer listening** (sent 9 Dec). Conditioned listening: the buyer hears us through past beliefs and
+  assumptions; attention is casual; they ask "what does it do?"; we are another vendor; urgency is low; price is
+  compared on cost; result is more explaining, longer cycles, selling pressure. Consequence-driven listening: the buyer
+  has realised something real is at stake in their own world; attention is focused; they ask "can this resolve my
+  situation?"; we are a possible painkiller; urgency is real and time-bound; price is weighed against business impact;
+  result is clarity, commitment and buying movement. CRQs are what move a buyer from the first to the second.
 
 ### What this changes for PROXe
 1. Lead with the three outcomes: more bookings from the same ad spend, team on the right lead, more leads without
