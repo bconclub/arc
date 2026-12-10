@@ -94,6 +94,8 @@ Every message, ad, script and call starts from one outcome or problem, converted
   demo: go back to BOQs and CRQs, or park the lead.
 - A demo that ends in "send me details" failed. Don't send a brochure; call back with a CRQ.
 - First email or call: research the person, ask for a 20-minute call, nothing to pitch.
+- **Order before any call:** research the business and the person (role, what they answer for), find what they could
+  lose or gain, judge their listening, then BOQ and CRQ, make the impact visible in TEMQ.
 
 ## 5. Call flow for the outbound voice agent
 1. **One outcome per call, set before dialing.** For a new or warm lead the outcome is their loss numbers and a

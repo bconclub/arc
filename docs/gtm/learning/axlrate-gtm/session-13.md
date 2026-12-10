@@ -73,6 +73,31 @@ have vs need to have; what matters is which side the buyer leans to), and benefi
   and Mind and Matter are too quiet.
 - Mind and Matter: say the outcome they deliver; draft the CSR lead email with the LLM method.
 
+## 6. The coach's slides (sent after the call)
+- **The listening transformation engine.** Condition-driven listening (where they start) -> BOQ (explore how they
+  work today) -> CRQ (reveal the consequences inside that reality) -> TEMQ (make them tangible and measurable where
+  possible) -> consequence visibility (they see their own reality differently) -> consequence-driven listening (now
+  the offering is relevant) -> stronger conditions for buying. "The success of a question is not merely in the answer
+  it generates, but in the listening it enables."
+- **Objection vs concern, a listening check.** Objection: comes from existing conditioning, a conclusion already
+  made ("AI calling doesn't work"), condition-driven, fairly closed. Concern: comes from seeing a consequence that
+  matters, a genuine question ("Will AI calling work for us?"), consequence-driven, fairly open. Diagnose the listening
+  behind the buyer's words.
+- **The buyer listening architecture, in order:** 1 buyer research (organisation, individual, role,
+  accountability), 2 what is at stake (what matters to this person and why), 3 diagnose their listening, 4 BOQ and CRQ
+  back and forth, 5 make the impact visible through TEMQ, 6 listening moves from condition-driven to
+  consequence-driven, 7 value realisation (they see why we matter), 8 we are positioned as an outcome enabler, 9
+  stronger conditions for buying (heightened relevance, readiness to act).
+- **The two modes, in short.** Condition-driven: past experiences, existing perceptions, preconceived conclusions,
+  comparisons, price focus, limited receptivity; we look like a value provider or problem solver. Consequence-driven:
+  aware of the consequence, heightened relevance, value realisation, time relevance, openness, readiness to act; we
+  look like an outcome enabler. The same offering is heard completely differently depending on the listening.
+- **The anatomy of what is at stake.** Organisation (objectives, initiatives, expectations) -> the person's role
+  (what they are responsible for) -> performance and accountability (what they must deliver) -> what they could lose
+  (job, reputation, credibility, career) and what they could gain (recognition, salary, reputation, advancement) ->
+  what is at stake: the consequences that genuinely matter to this person. That is the base for relevant BOQs and
+  CRQs.
+
 ## What this changes for PROXe
 1. Every call and demo logs the listening mode: conditioned or consequence-driven. Signals of conditioned: "what does
    it do?", price comparison, "send me details", AI-call objections.
