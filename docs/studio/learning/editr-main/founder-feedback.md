@@ -46,3 +46,12 @@
 | 2026-11-17 | India AI / AI Wrap 002: "We cannot say last year, this is this year"; "AI wrap 002 and all, you don't have to say, just say AI wrap and number can be shown. We do not read out the numbers" | Money lines use this year's figures or are labelled as the latest full-year count; the voice says only "This is AI Wrap", edition and story numbers live on the badge (thread: EDITR Main fork (forward slash), 17 Nov 2026) |
 | 2026-11-17 | AI Wrap 002 sound: "there's a lot of sounds like a 90s games we are playing. It's completely wrong"; "resources out there which can help you to fix this. That's really important"; then, on the no-effects mix: "This is completely fixed" | All one-shot effects removed (voice, real bites, music only). Research written to EDITR content/forward-slash/SOUND-RESOURCES.md and sound.md; a designed pass is only ever a second option, and the agent says plainly that it cannot hear (thread: EDITR Main fork (forward slash), 17 Nov 2026) |
 | 2026-11-17 | AI Wrap 002: India story "to the second"; the Jio free-Gemini story "I don't think it's really important... push it to the end"; music "2nd one was good"; "do the same video in Vox style" | Stories reorder by data (ORDER in edit.py), no re-record; Tech Wrap is the 002 music; a paper/cut-out/highlighter look built on the same edit (thread: EDITR Main fork (forward slash), 17 Nov 2026) |
+
+## 14 Dec 2026: Windchasers event recap (thread: WC Aviators Meetup event film)
+- Z on the v01 recap (titled THE AVIATORS MEETUP, electronic rock, neutral grade): "It was a bike rally, right? Aviators
+  bike rally it was." / "Something like Skrillex... some dubstep" / "Also colour grade and use speed ramps where music allows".
+- Done in v02: title THE AVIATORS BIKE RALLY; ElevenLabs dubstep (build, two drops); ride shots run 2.6x and snap to
+  0.5x on the snare (frames picked along a speed curve from the 60 fps originals, no zoom); grade with contrast, cool
+  shadows and a light vignette, still not golden.
+- Take-away (our reading): event and rally recaps want a visible grade, ramps and bass music; the "subtle premium" rule
+  stays for Windchasers ads.
