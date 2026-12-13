@@ -9,6 +9,8 @@ Execution is done by the full-time GTM agent and its sub-agents: start with [han
 
 | File | Date | From | Who uses it |
 |---|---|---|---|
+| [knowledge-base/axlrate-handbook-v3.pdf](knowledge-base/axlrate-handbook-v3.pdf) | v3 2026-12-14 | Every session 00-13 + the 12 Dec coach 1:1, as 16 modules with diagrams, sources as annexes | Z and the team. Rebuild: `python knowledge-base/handbook/build.py <n>` |
+| [coach-1on1-2026-12-12.md](coach-1on1-2026-12-12.md) | 2026-12-12 | Coach 1:1 (CVP, 7S, market trap, Goavega); transcript in transcripts/ | Z; GTM agent after Z answers the open questions |
 | [knowledge-base/](knowledge-base/) | v2 2026-12-09 | All sessions + method + pain model in one doc | Z and new team members. Rebuild: `python knowledge-base/build.py <n>`, then `node scripts/doc-pdf.mjs <md> --accent proxe` |
 | [pain-model.md](pain-model.md) | 2026-12-09 | Sessions 07-13, for Z's other agents | The outbound voice agent and every call/message/trial agent. Live copy: `arc_context.sales_pain_model` |
 | [session-13.md](session-13.md) | 2026-12-09 | Axlrate cohort call | Callers, demo prep, voice agent, first-email writers |
