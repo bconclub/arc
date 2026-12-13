@@ -96,3 +96,22 @@ buy or upgrade.
   cost 1,650 credits. Download menu per track: MP3 / MP4 / WAV.
 - The browser extension can drop for a minute; `list_connected_browsers` again and wait for the BCON Club browser
   (deviceId f28429cc) rather than using whichever browser is listed.
+
+## Event footage from Playbook, cut to a beat grid (14 Dec 2026, thread: WC Aviators Meetup event film)
+- **Playbook's website in the BCON Club Chrome has no access to the windchasers workspace** (signed in as brands@, zero
+  workspaces). Use the Playbook connector instead: `list_assets` (folder token, `nested_assets`, page 1..n, 100 a page),
+  `get_asset_download_urls` (25 a call, signed URLs for the untouched originals, valid about a day).
+- **Keep the URL lists out of the main context.** A 100-row page with `display_url` is about 30k tokens. Have a small
+  helper agent make the call and read the raw result from disk: oversize results land in the session's
+  `tool-results/toolu_*.txt`, the rest sit in `subagents/agent-*.jsonl`. Parse with a script (see EDITR
+  `content/windchasers/aviators-meetup/event-film/index_fetch.py` and `fetch_selects.py`).
+- **Index before downloading:** `display_url` is one poster frame per video. 790 posters make 20 contact sheets of 40;
+  look at those, pick the selects, download only them (90 clips = 13 GB of 134 GB, about 10 minutes), then make 540p
+  proxies and 8-frame strips to choose in-points. A poster does not show shake or what happens later in the clip.
+- **FX30 event clips are 60 fps Rec.709 4K, mostly shot vertical** (rotation flag): 0.5x slow motion is free at 30 fps.
+- **Cut on a measured grid, not by eye:** `beats.py` (numpy only) gives tempo, first beat, how many strong onsets sit on
+  the grid and the level of low/high bands per bar, which shows the drops and risers without hearing the track. Place
+  shots in beats in the EDL, turn beats into frames from absolute film time, render each shot to an exact frame count
+  and concat. `review.py` then detects the real cuts in the export and compares them with the grid.
+- **Two music options cost one extra render:** if both ElevenLabs variants share tempo, the same EDL moves by the beat
+  offset between their section starts.
