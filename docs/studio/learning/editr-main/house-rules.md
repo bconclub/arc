@@ -1,3 +1,5 @@
+> **Superseded 17 Nov 2026 (SFX):** ship with no one-shot effects until a researched sound pass has been heard and approved by Z (the 'SFX in every video' rule below is older). See skills/editr/SKILL.md section 7 for all resolved conflicts.
+
 # House rules (thread "EDITR Main", 2026-10-25)
 
 ## 1. One tool per asset (2026-10-10)

@@ -8,6 +8,11 @@ Started 2026-10-25 by Insta Daemon from the EDITR repo (`SOCIAL-EDITR.md`, `LEAR
 `content/social/REFERENCE-REELS.md`, `AUDIO-LIBRARY.md`, the code-films playbook), the agents' memory rules, and the
 live jobs (Team Mithai, Calvary "The Chai", Tesla trend, Coca-Cola, mods reel).
 
+## The EDITR skill
+Everything here, condensed into one Claude skill: [`../skills/editr/SKILL.md`](../skills/editr/SKILL.md) (core rules + pipeline) with
+`references/` (craft, formats, motion-design, brands, pitfalls). Installed at `~/.claude/skills/editr`. Update both when a
+lesson changes a rule.
+
 ## Read in this order
 | File | What it covers |
 |---|---|

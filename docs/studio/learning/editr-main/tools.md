@@ -2,6 +2,7 @@
 
 All browser work happens in the BCON Chrome via Claude in Chrome. The founder signs in; we never type credentials,
 buy or upgrade.
+- **Superseded 7 Dec 2026:** on this PC Claude in Chrome must use the **BCON Club** profile, deviceId f28429cc (CLAUDE.md). The note below is the older setup.
 - **Each machine has its own browser ID.** On the Windows PC at `C:\Builds\EDITR` it is **"BCON EDITR"**
   (deviceId `371f3d63...`, 2026-11-11); `f28429cc...` is the older BCON Club browser on another machine, and its
   downloads land on that machine, not this one. Don't pick from `list_connected_browsers` names ("Browser 1-4" mean
