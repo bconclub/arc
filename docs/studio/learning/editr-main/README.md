@@ -22,6 +22,7 @@ Other threads write their own folders next to this one; this folder holds what t
 | [reference-library.md](reference-library.md) | The rated template library on ARC at /dashboard/studio/references and how it was made |
 | [code-made-app-films.md](code-made-app-films.md) | Four Instagram references for code-made app films and explainer reels, and what we built |
 | [handoff.md](handoff.md) | Full state of the thread on 11 Nov 2026, for starting a new thread |
+| [genie-assure-story-films.md](genie-assure-story-films.md) | Genie Assure story films (14-15 Dec 2026): approved film as the spec, lip-sync, Kling vs Seedance credits, ComfyUI upload/queue mechanics, render pitfalls, client board |
 | [founder-feedback.md](founder-feedback.md) | The founder's corrections to this thread, dated, and what changed |
 
 When the founder shares a reference, the shared method is in [../02-references.md](../02-references.md): find why it
