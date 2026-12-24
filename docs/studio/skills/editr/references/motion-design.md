@@ -63,3 +63,21 @@ linkedin-editr/pipeline-and-tools, and EDITR `content/social/SKILL-UPGRADE-code-
 ## Keep improving
 After every motion-design job, write what worked and what Z rejected into ARC
 (`editr-main/code-made-app-films.md` or a new file) and add lasting rules here.
+
+## 3D toolkits worth knowing (from Z's link, 24 Dec 2026: wluha's "20 GitHub repos for 3D videos with Claude Code")
+Code-rendered 3D is ours and allowed (like three.js films); none of these replace ChatGPT stills or ComfyUI footage.
+Nothing here is installed. Installing any needs Z's yes.
+| Repo | Verdict for us |
+|---|---|
+| mrdoob/three.js | Already in use (3D logo films, Scafell). Keep as the default 3D engine |
+| ahujasid/mcp-for-blender (Blender MCP) | High: Claude drives Blender directly: real 3D product, logo and car shots with true physics and light. Needs Blender installed + the MCP connected |
+| NASA-AMMOS/3DTilesRendererJS | High for local stories: real Google 3D cities in the browser (a Bengaluru flythrough behind Genie Assure / PROXe / Windchasers); needs a Google Map Tiles key from Z |
+| vvoovv/blosm | Medium: real city blocks into Blender (pairs with Blender MCP) |
+| JSBSim-Team/jsbsim | Medium for Windchasers: real flight physics for plane shots |
+| bulletphysics/bullet3, projectchrono/chrono | Medium: crash and driving physics (a Genie Assure "what a hidden fault does" shot) |
+| taichi-dev/taichi | Low to medium: water, smoke, sand sims in Python |
+| princeton-vl/infinigen, TokisanGames/Terrain3D | Low: procedural nature and terrain |
+| OpenMoonRay, OpenUSD, OpenVDB, SPlisHSPlasH | Low: film-studio renderers and formats, heavy to set up |
+| eclipse-sumo/sumo | Low: traffic simulation (a Silk Board jam, if ever needed) |
+| google-deepmind/mujoco, nv-tlabs/kimodo | Low: body physics, text-to-motion |
+| kavan010/black_hole, OpenSpace, Stellarium | Low: space visuals (forward slash explainers at most) |
