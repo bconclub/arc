@@ -49,8 +49,8 @@ linkedin-editr/pipeline-and-tools, and EDITR `content/social/SKILL-UPGRADE-code-
 ## Libraries worth knowing (from Z's link, 22 Dec 2026: Aymen's "14 repos for motion design")
 | Repo | Verdict for us |
 |---|---|
-| remotion-dev/skills | High: Remotion's official agent skills; we use Remotion for PROXe (install only with Z's yes) |
-| airbnb/lottie-web | High: seekable After Effects / Lottie icons, ticks and badges inside our seek(t) pages |
+| remotion-dev/skills | INSTALLED 24 Dec as /remotion-best-practices |
+| airbnb/lottie-web | INSTALLED 24 Dec (EDITR lib/lottie + LottieSeek helper). High: seekable After Effects / Lottie icons, ticks and badges inside our seek(t) pages |
 | ManimCommunity/manim | Medium: maths, charts and number explainers (AI Wrap, growth charts) |
 | motiondivision/motion | Low to medium: springs inside React / Remotion |
 | motion-canvas | Low: overlaps our seek(t) renderer |
@@ -66,7 +66,7 @@ After every motion-design job, write what worked and what Z rejected into ARC
 
 ## 3D toolkits worth knowing (from Z's link, 24 Dec 2026: wluha's "20 GitHub repos for 3D videos with Claude Code")
 Code-rendered 3D is ours and allowed (like three.js films); none of these replace ChatGPT stills or ComfyUI footage.
-Nothing here is installed. Installing any needs Z's yes.
+Installed 24 Dec with Z's yes: Blender 5.3.1 + the Blender connector (see toolkit.md). The rest are not installed.
 | Repo | Verdict for us |
 |---|---|
 | mrdoob/three.js | Already in use (3D logo films, Scafell). Keep as the default 3D engine |

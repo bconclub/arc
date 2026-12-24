@@ -116,3 +116,15 @@ buy or upgrade.
   and concat. `review.py` then detects the real cuts in the export and compares them with the grid.
 - **Two music options cost one extra render:** if both ElevenLabs variants share tempo, the same EDL moves by the beat
   offset between their section starts.
+
+## Editor's toolkit installed 24 Dec 2026 (Z: "the best editor out there... whatever you need")
+Full detail: `../../skills/editr/references/toolkit.md`.
+- **EDITR kit** `C:\dev\tools\editr-kit\kit.py` (own venv): `shots`, `beats`, `energy`, `stems` (demucs), `lufs`, `silences`,
+  plus auto-editor, scenedetect, pysubs2. This is how we measure sound and pace, since we cannot hear.
+- **Lottie** in seek(t) pages: EDITR `lib/lottie/` (`lottie.min.js` + `lottie-seek.js`), test-rendered.
+- **Remotion official skills**: `/remotion-best-practices`.
+- **Blender 5.3.1 portable** on `D:\tools\` (headless `-b --python`, Cycles on the RTX 3060 Ti) + the Blender connector
+  (reporting off, safe mode on). The Windows installer hung on an admin prompt; the portable zip needs none.
+- **Videos move to D:.** A disk cleanup moves .mp4 files from C: to `D:\Videos-from-C\<same path>`. On 22 Dec that
+  emptied the Genie board's video folder, and the next deploy put the board live with every film 404 (found and fixed
+  24 Dec). Board films now live in `D:\Genie-board-videos`; deploy only with `genie-assure/site/deploy.sh`.

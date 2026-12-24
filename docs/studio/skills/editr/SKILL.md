@@ -17,6 +17,8 @@ Detail files next to this one:
 - `references/motion-design.md`: code-made films and motion graphics.
 - `references/brands.md`: per-brand rules.
 - `references/pitfalls.md`: ffmpeg, render, ComfyUI and browser traps.
+- `references/toolkit.md`: what is installed on this PC (EDITR kit for shots, beats, stems and loudness; Lottie; Blender;
+  Remotion skills) and where videos get moved (D:).
 
 ---
 
@@ -33,8 +35,12 @@ Detail files next to this one:
    each price covers before it reaches an end card.
 4. **Say which agent owns the job.** Start Studio on localhost:4401 first and keep `now.json` current (`now.py`,
    `log.py`). The Episodes Hub runs on :4460.
-5. **Check balances before promising:** ComfyUI `/billing/balance`, and ElevenLabs credits.
-6. **Say the intent back in one line** if the ask is unclear, then finish end to end without "OK to proceed?" stops,
+5. **A missing video is on D:.** A cleanup moves .mp4 files from C: to `D:\Videos-from-C\<same path>`. Look there
+   before rebuilding, and never deploy a site whose videos may have been moved (use the site's deploy script).
+6. **Measure, don't guess, sound and pace.** We cannot hear. Run the EDITR kit (`shots`, `beats`, `energy`, `stems`, `lufs`) on
+   references and on our own mixes (references/toolkit.md).
+7. **Check balances before promising:** ComfyUI `/billing/balance`, and ElevenLabs credits.
+8. **Say the intent back in one line** if the ask is unclear, then finish end to end without "OK to proceed?" stops,
    within budget. Every option you offer must already be built and watchable.
 
 ## 1. Hard rules (never break)
@@ -120,7 +126,8 @@ Detail files next to this one:
 ## 4. Motion design (references/motion-design.md)
 Motion graphics, meaning launch films, promos, feature reveals, kinetic type, stings, explainers, app films, and code
 built proof or end screens, go through the **/motionmaxxing** skill. It owns the idea-first method, measured curves and
-review gates. Remotion work (all PROXe) follows its own rules. This skill still owns brand rules, copy, voice, music,
+review gates. Remotion work (all PROXe) follows /remotion-best-practices. Exact 3D (logos, products, car parts) can be built in Blender
+and Lottie animations play inside our pages (references/toolkit.md). This skill still owns brand rules, copy, voice, music,
 versions and delivery. Mixed films are cut here: AI footage from section 2, screens from /motionmaxxing. Every
 motion-design job writes its lessons into ARC, and lasting rules come back here, so the craft keeps improving (Z, 22 Dec).
 
