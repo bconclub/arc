@@ -68,3 +68,6 @@
   cost figure had conditions, so one was labelled on screen and the other left out.
 - Engine bug: a canvas with only `inset:0` does not stretch. The film grain covered the top-left quarter and left a seam on
   bright shots. Give canvas layers an explicit width and height, and check one bright frame at full size.
+- GPT-Ada v01 (24 Dec): Z said the "this video was made by" opening "is not a punch good enough" and asked to "start with a
+  genuine question, like what is GPT Ada? What can it do?" v02 opens on that question over the hero frame, flashes three
+  answers, then shows the drawing turning real. Take-away: for a "what is this" topic, ask the viewer's own question first.
