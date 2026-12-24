@@ -22,6 +22,7 @@ lesson changes a rule.
 | [04-motion-and-cost.md](04-motion-and-cost.md) | Stills to motion: models, prices, low-res tests, first-last frames, checking takes |
 | [05-edit-text-sound.md](05-edit-text-sound.md) | The cut: hook, captions, safe zones, end cards, music, voice, editing a client's real footage |
 | [06-tools.md](06-tools.md) | How to pull a reel, analyse audio, split shots, drive ChatGPT / ComfyUI / ElevenLabs / Drive |
+| [08-sound-and-transitions.md](08-sound-and-transitions.md) | THE STANDARD (25 Dec 2026): sound layers under the voice, transitions, cliffhangers, measured against 20 films, trailers and ads; the checks to run before the founder sees a cut |
 | [07-founder-feedback.md](07-founder-feedback.md) | Dated corrections from the founder, in their words, and what changed |
 
 ## Other agents' sections

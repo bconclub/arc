@@ -17,6 +17,8 @@ Detail files next to this one:
 - `references/motion-design.md`: code-made films and motion graphics.
 - `references/brands.md`: per-brand rules.
 - `references/pitfalls.md`: ffmpeg, render, ComfyUI and browser traps.
+- `references/sound-and-transitions.md`: THE STANDARD for sound layers, transitions and cliffhangers, with the checks to
+  run before Z sees a cut (25 Dec 2026). Read it before any edit.
 - `references/toolkit.md`: what is installed on this PC (EDITR kit for shots, beats, stems and loudness; Lottie; Blender;
   Remotion skills) and where videos get moved (D:).
 
@@ -84,15 +86,21 @@ Detail files next to this one:
    Indian" voices; founder reels use Z's clone "Z". Type your own tags (Auto-tag adds coughs and capitals). Write
    numbers as words and names as they are said. Splice fixes into the liked take; don't re-record. Listen for
    homophones and names the voice can't say. Re-transcribe the delivered file as the check.
-6. **Music (ElevenLabs Music).** Make it to the film's length. Voices on top (voices -16 LUFS, music about -31, master
-   -14, true peak -1.5). Default is one track, untouched, ending with the film. Open on a punch (title frame held about
-   0.4 s with a hit). Clean stop on a beat; no gimmick endings. No stacked one-shot SFX ("90s game sound"): ship with no
-   effects unless a researched pass has been heard and approved.
-7. **Edit.** Captions match the approved film's style; otherwise 1-3 words on the spoken burst, Montserrat, thin dark
-   outline, no box, short blur in and out. Two text moments per ad (hook and end card); never narrate the picture.
-   Safe zones: top ~14% and bottom ~35% clear, x < ~930. Grade from the approved film, on live action only. Blend shot
-   to shot. The ending keeps moving; end card held 3-4 s. Ads are hook + meat + CTA modules.
-8. **QA.** Frame every 1 s, every 0.3 s around fixes, and each shot's first frame at full size. Check frame 0 and the
+6. **Sound is layers, not voice + music** (references/sound-and-transitions.md). Every film has: the voice in its room
+   (never stripped to digital silence), a quiet bed per location that changes on the picture cut, a few real sounds
+   with a visible cause, one or two swells that lead INTO a line or cut and end before it, and music that is not wall
+   to wall (it drops out so a line lands alone, and returns). Up to five different kinds of sound at once, never three
+   of the same kind in a second: stacked whoosh + click + thump is the "90s game" sound. Voices on top (voices -16 LUFS,
+   master -14, true peak -1.5). Music from ElevenLabs Music, auditioned by Z; real sounds recorded or CC0, never from
+   ElevenLabs. Until Z approves a layered pass by ear, send A = clean and B = layered.
+7. **Edit.** Watch and measure the references all the way through first (`layers.py`, `shots`, `beats`); one frame of a
+   reference tells you nothing. The voice carries the cut: cut mid-sentence or pre-lap the next line, never in a silent
+   hole; tighten holes to a breath. One transition language per film, made from real movement, exit answered by entry;
+   no digital blur smear as glue. Show each named thing on its word (cutaway or graphic). Cuts on the beat for the whole
+   film. Open on one question, answer it near the end, cut on the question, face before the reveal. Captions match the
+   approved film's style; two text moments per ad; safe zones top ~14% and bottom ~35% clear, x < ~930. Grade from the
+   approved film, on live action only. End card held 3-4 s. Ads are hook + meat + CTA modules.
+8. **QA.** Run the checks table in references/sound-and-transitions.md section 5. Frame every 1 s, every 0.3 s around fixes, and each shot's first frame at full size. Check frame 0 and the
    end frame. Transcribe the final mix. Check picture vs audio duration, stereo 48 kHz, loudness and peaks. Check every
    text against its source.
 9. **Deliver.** Put the version on everything: `<Brand>_<Story>_<Lang>_<v>.mp4`, `VERSIONS.md` in the brand folder,

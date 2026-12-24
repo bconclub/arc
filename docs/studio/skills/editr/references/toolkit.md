@@ -46,3 +46,12 @@ A missing video is almost always there. Finals are also copied to `D:\EDITR-fina
 must read from D: or copy them back first. Never deploy a site folder whose videos may have been moved: the Genie
 board went live with every film 404 this way. Its films' permanent home is `D:\Genie-board-videos`, and its deploy
 script (`ARC/genie-assure/site/deploy.sh`) restores, checks and verifies.
+
+## Study tools (25 Dec 2026)
+- `C:/dev/tools/editr-kit/layers.py <video> [--keep]`: splits voice from everything else and reports what plays under the
+  voice (music / ambience / near silence), how the background moves into and out of each line, and how cuts sit against
+  the lines. Writes a picture. About 2x real time on CPU. Its small-effects count does not work under music: ignore it.
+- `C:/dev/tools/editr-kit/study.py <video>`: loudness curve, quiet stretches, hits, risers, cut rate, how the clip ends.
+- `C:/dev/tools/editr-kit/venv/Scripts/yt-dlp`: current downloader for study copies of references (YouTube, Instagram
+  reels). Study only, to `D:\tools\study`; never reuse the footage or audio in our films.
+- Copies of the three scripts are in EDITR `lib/`.
