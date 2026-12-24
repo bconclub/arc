@@ -55,3 +55,16 @@
   shadows and a light vignette, still not golden.
 - Take-away (our reading): event and rally recaps want a visible grade, ramps and bass music; the "subtle premium" rule
   stays for Windchasers ads.
+
+## 21-24 Dec 2026: forward slash reels (thread: EDITR Main fork (forward slash))
+- Story reel, sound (21 Dec): added risers were "completely wrong", and changing the music to fix them was wrong too:
+  "Background music was fine". Take-away: when Z names one sound problem, touch only that sound. Never swap the track.
+- AI Wrap 008 v01 (22 Dec): "The music and all is completely off... The designing doesn't look good. Not enticing."
+  16 of 22 shots sat in strips on black, no face in the hook, new music. v02 was approved for posting: footage fills 9:16,
+  people first, brand-colour sweep with the real logo per story, the liked music track again.
+- Single-story reel from a viral reference (24 Dec): Z sent an all-graphics Short. We kept its topic, not its look, and led
+  with what a viewer can see. Script went to Z first; he answered "Render". Result still with Z, so not yet a proven format.
+- Method: check a viral video's numbers at the company's own pages. "Designed a processor" was simulation only, and the big
+  cost figure had conditions, so one was labelled on screen and the other left out.
+- Engine bug: a canvas with only `inset:0` does not stretch. The film grain covered the top-left quarter and left a seam on
+  bright shots. Give canvas layers an explicit width and height, and check one bright frame at full size.
