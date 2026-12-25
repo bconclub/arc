@@ -1,5 +1,9 @@
 # Sound: voiceover, music, mix
 
+> **Read [08-sound-and-transitions.md](../08-sound-and-transitions.md) first (25 Dec 2026).** It is the current standard for sound
+> layers, transitions and cliffhangers. Where the older sections below differ (whoosh on every wipe, a hit on every slam,
+> ducking), 08 and Z's newest words win.
+
 ## Voiceover (ElevenLabs Text to Speech)
 - The voice carries the story; captions repeat it for sound-off. Script from the brand's own words, no invented claims.
 - ~2.4 words per second: 60-65 words fill 26s and leave room for a 0.8s thumbnail hold and an end card.

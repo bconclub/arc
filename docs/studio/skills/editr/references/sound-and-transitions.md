@@ -134,3 +134,22 @@ Measured against its three reference reels (Avyanna Aviation), which the editor 
 
 Lesson for every job: watch the references all the way through and measure them before cutting. A single frame of a
 reference tells you nothing about its pace, its cuts or its sound.
+
+## 7. Learned building the first film to this standard (25 Dec 2026, same reel; Z has not heard it yet)
+
+- **The place is already in the camera file.** The raw clips hold real room sound (-39 to -54 dB in quiet moments); our
+  noise cleaner had taken it to -65 to -82 dB. Find a quiet half second per location in the RAW audio and shape a steady
+  bed from it, so no download is needed. Check raw and cleaned audio line up before mixing them.
+- **Look for the exit in the footage first.** In this reel the shoot already had a pan to a boy on his phone, a stand-up
+  into the lens, a walk past the lens and a get-up. Watch every raw take to its last frame before inventing a transition.
+- **Let the music's own stops land on the lines.** Map the track at 50-100 ms steps, find where it drops out and comes back,
+  then choose the ENTRY point so those fall on the question and the answer. The track stays whole.
+- **Do not trust `kit.py beats` alone.** It read a 150 BPM track as 99.4. Check it against the energy map before snapping cuts.
+- **Find a riser's crest and place the crest,** not the start of the file, in the gap before the line.
+- **Read the brand's newest SPEC log right before building.** This build first used a track Z had already rejected.
+- **One owner per filename.** Two sessions wrote the same `build_v04.py` minutes apart. Work in your own subfolder with your
+  own output tag when another session is on the same reel.
+- **Do not hold every frame in memory.** A 34 s 720p reel ran the PC out of memory; render two shots at a time.
+
+Open conflict, Z to decide: section 2 says music may drop out, but Z's standing rule is one track, untouched. Until Z
+decides, never cut or mute the track; use a track that has stops written into it.
