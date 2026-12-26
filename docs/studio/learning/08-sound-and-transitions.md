@@ -117,7 +117,7 @@ BBC Sound Effects in ads (their licence forbids it), sound effects from ElevenLa
 | Cutaways | Each named thing shown on its word |
 | First 2 s | The question is asked by picture, voice and caption |
 
-Then send two mixes until Z has approved a layered pass by ear (his 17 Nov rule): A = clean (voice + music), B = layered.
+Two versions for Z means two different ideas, not two mixes of one cut (Z, 26 Dec, section 8).
 
 ## 6. Case: Windchasers New Year reel v03 (the example Z gave)
 
@@ -153,3 +153,22 @@ reference tells you nothing about its pace, its cuts or its sound.
 
 Open conflict, Z to decide: section 2 says music may drop out, but Z's standing rule is one track, untouched. Until Z
 decides, never cut or mute the track; use a track that has stops written into it.
+
+## 8. Read the kind of video first (Z, 26 Dec 2026, on the section 7 build)
+
+Z's words: "I think it's like a fun video... why are you creating two videos of the same? If you're creating videos, create two
+different angles so we can see which one we should lean towards... You haven't learned anything. Go back and learn."
+
+- **Name the kind of video before using this file.** The section 7 build used serious-film craft (motivated exits, room tone, one
+  riser) on a playful offer reel. It met the checks and still missed. Serious film, comedy, offer, explainer and recap need
+  different cutting. Sections 2 to 5 are finishing craft, not the idea.
+- **Two versions means two ideas,** each with its own hook, line order, music, text style and ending. A clean and a layered mix of
+  one cut is not a choice. This replaces "send A clean and B layered" in section 5; the sound mix is our job.
+- **Watch the look of the references, not only their timing.** The three Avyanna reels put big coloured words around the presenter
+  on almost every phrase, with picture cards. We had measured their sound and cuts and still shipped small caption pills.
+- **Comedy, from what the footage gave us:** open on the joke; make it readable with the sound off; keep the awkward pause and
+  put something in it (we had been cutting out Rida's 1.6 s stare); cut tighter for the deadpan; save a visual reveal for the last line.
+- **Search every take for the visual joke,** including frames after the line. A clip shot for one line can pay off another.
+- **A soft-focus take can still give its voice** over another picture.
+
+Status: two new versions built 26 Dec (newyear-rida/editr-main-angles). Z has not judged them yet, so these notes are not proven.
