@@ -209,3 +209,28 @@ has figured it out, we need to do this for the GTM content."
   rebuilt as an HTML string per frame so every element moves (dash-offset dots on wires, waveform bars, typing, a ring
   that fills, a chart that draws). `cam.setViewOffset` shifts the subject aside so panel and type get their own half.
   A card is "showing a message"; a panel where something travels, fills, types or draws is animation.
+
+## Two repo lists, and what they change for our code films (27 Dec 2026, thread: EDITR Main)
+Z sent two X posts (@stopslopai "20 repos", @0xCarrera "14 repos"). Read, not installed or run. Most of both lists we
+already have or don't need (GSAP, three.js, Remotion, Whisper, FFmpeg, Blender, the Lottie motion skill, unslop).
+- **HyperFrames (HeyGen, Apache-2.0, commercial use fine)** is the one that matters. It is the style Z asked for, and it
+  publishes its guides and the source of its own launch films (`heygen-com/hyperframes-launches`).
+- **onetake** has the best idea and a licence we can't use: noncommercial only, paid licence for client or business work.
+  Take the principle, never the code. **video-shotcraft** (Apache-2.0) is a library of shot recipes for Remotion.
+  **papercraft** (MIT) is a pop-up paper look, a possible style for one film, not a default.
+
+Rules to apply (their numbers, in our words):
+1. **Every beat grows out of the one before.** At each join, something on screen survives and becomes the next thing (a
+   button grows into the next world, a phone is carried across). Beats that only replace each other read as slides, even
+   with perfect rhythm. Check each join: what carried over? If nothing, redesign it.
+2. **Use 3-5 kinds of transition in a film,** each caused by something on screen; at most a third hard cuts.
+3. **A landed title is dead still.** Motion passes to the next object. Vary how titles enter; never the same way each time.
+4. **Ease by role:** arrivals land on a long tail, camera moves ease both ways, exits speed up and run 40-50% shorter.
+5. **Reading time:** about 0.5 s plus 0.3 s a word; the last line at least 2 s.
+6. **9:16 safe area:** words and product between y 288 and 1248, x 120 to 888. Stricter than our top 14%.
+7. **Review like a stranger:** one sentence per beat frame, then cover the words. Do the pictures still tell the story?
+8. HeyGen says its effects-heavy films drew about a tenth of the views of ones built on a real result (their claim, no
+   data shown). Real screens doing real work beat effects.
+
+**Measured on our Smart Sites v05:** titles start near y 235, above both safe lines; five of the scenes use the same layout
+(title on top, object below) and titles enter the same way; the key scene shares nothing with the scenes around it.
