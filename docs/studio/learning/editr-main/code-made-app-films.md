@@ -234,3 +234,16 @@ Rules to apply (their numbers, in our words):
 
 **Measured on our Smart Sites v05:** titles start near y 235, above both safe lines; five of the scenes use the same layout
 (title on top, object below) and titles enter the same way; the key scene shares nothing with the scenes around it.
+
+### Third list, about realistic 3D (@0xrivvian, "20 repos", 27 Dec 2026, thread: EDITR Main)
+Read, not installed or run. The PC has an 8 GB graphics card and is short of space on C:, which rules several out.
+- **Worth having: Blender Skills** (`EL4CTEO/blender-skills`, MIT): 28 skills and 45 checking tools for the Blender 5.3 we
+  already have. For phones, products, car parts. Needs Z's yes to install.
+- **Worth a test: Blender Anything** (`TiElixir/blender-anything`, MIT): phone video of a real place in, measured 3D set out.
+- **Style ideas:** `alchaincyf/huashu-art-motion` (MIT, 35 art styles), `gokayfem/shader-skills` (MIT, light and clouds).
+- **Can't use for client work:** LivePortrait (its face models are non-commercial, and Z rejected AI talking faces),
+  AudioCraft (model weights are CC-BY-NC; music stays in ElevenLabs).
+- **Won't run here:** SAM 3D needs Linux and a 32 GB card.
+- The linked handbook repeats our method (picture depends only on t, stills first, contact sheet, fresh reviewer). Two lines
+  worth keeping: judge the story in plain grey before adding light and materials; for 3D, check every contact point by name
+  (floating objects) and compare the hero object across shots. It also says code-made faces fail and AI copy is weak.
